@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { createNewGame, checkMatch } from '../utils/gameLogic.js'
 import { calculateScore } from '../utils/scoreUtils.js'
+import { play, setVolume } from '../utils/audioManager.js'
 
 function detectMatch(grid, i1, i2) {
   return checkMatch(grid[i1], grid[i2])
@@ -30,11 +31,15 @@ const useGameStore = create(
         volume:            80,
         animations:        true,
         darkMode:          false,
+        highContrast:      false,
         defaultDifficulty: 'easy',
       },
 
       // ── Leaderboard ───────────────────────────────────────────────────────
       leaderboard: { easy: [], hard: [] },
+
+      // ── Performance history (adaptive difficulty) ─────────────────────────
+      performanceHistory: [],
 
       // ── Actions ───────────────────────────────────────────────────────────
       startGame: (difficulty, emojiList) => {
@@ -67,6 +72,7 @@ const useGameStore = create(
 
         const newFlipped = [...flipped, index]
         set({ flipped: newFlipped })
+        play('flip')
 
         if (newFlipped.length < 2) return
 
@@ -79,26 +85,36 @@ const useGameStore = create(
           const won = newMatched.length === grid.length
 
           set({ matched: newMatched, flipped: [], mismatched: [], gameState: won ? 'won' : 'playing' })
+          play(won ? 'win' : 'match')
 
           if (won) {
             const finalTime  = get().timer
             const difficulty = get().difficulty
+            const pairCount  = grid.length / 2
             const score      = calculateScore(newMoves, finalTime)
             const board      = get().leaderboard[difficulty] ?? []
             const isHighScore = board.length < 10 || score > (board[board.length - 1]?.score ?? 0)
             const result     = { moves: newMoves, time: finalTime, score, timestamp: Date.now(), isHighScore }
+            const perf       = {
+              difficulty,
+              accuracy:        pairCount / newMoves,
+              avgTimePerMatch: finalTime / pairCount,
+              timestamp:       result.timestamp,
+            }
 
             set(state => {
               const updated = [...(state.leaderboard[difficulty] ?? []), result]
                 .sort((a, b) => a.moves - b.moves || a.time - b.time)
                 .slice(0, 10)
               return {
-                leaderboard: { ...state.leaderboard, [difficulty]: updated },
-                lastResult:  result,
+                leaderboard:        { ...state.leaderboard, [difficulty]: updated },
+                lastResult:         result,
+                performanceHistory: [...state.performanceHistory.slice(-19), perf],
               }
             })
           }
         } else {
+          play('mismatch')
           set({ mismatched: [i1, i2] })
           setTimeout(() => set({ flipped: [], mismatched: [] }), 800)
         }
@@ -115,8 +131,10 @@ const useGameStore = create(
       resetGame: () =>
         set({ gameState: 'idle', grid: [], flipped: [], matched: [], mismatched: [], moves: 0, timer: 0 }),
 
-      updateSettings: (patch) =>
-        set(state => ({ settings: { ...state.settings, ...patch } })),
+      updateSettings: (patch) => {
+        if (patch.volume !== undefined) setVolume(patch.volume)
+        set(state => ({ settings: { ...state.settings, ...patch } }))
+      },
 
       setTheme: (id, customColors = null) =>
         set({ currentThemeId: id, customColors }),
@@ -127,10 +145,11 @@ const useGameStore = create(
     {
       name: 'pairzy-data',
       partialize: (state) => ({
-        leaderboard:    state.leaderboard,
-        settings:       state.settings,
-        currentThemeId: state.currentThemeId,
-        customColors:   state.customColors,
+        leaderboard:        state.leaderboard,
+        settings:           state.settings,
+        currentThemeId:     state.currentThemeId,
+        customColors:       state.customColors,
+        performanceHistory: state.performanceHistory,
       }),
     }
   )

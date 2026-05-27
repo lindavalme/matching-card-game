@@ -1,11 +1,13 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import useGameStore from '../store/gameStore.js'
 import useNavigationStore from '../store/navigationStore.js'
 import Card from './Card.jsx'
 import PauseOverlay from './PauseOverlay.jsx'
+import MatchBurst from './MatchBurst.jsx'
 import { getGridSize } from '../utils/gameLogic.js'
 import { formatTime } from '../utils/scoreUtils.js'
+import { selectActiveTheme } from '../config/themes.js'
 
 function StarProgress({ filled }) {
   return (
@@ -27,12 +29,18 @@ export default function GameBoard() {
     gameState, grid, flipped, matched, mismatched,
     moves, timer, difficulty, flipCard, tickTimer, pause, resume,
   } = useGameStore()
+  const theme = useGameStore(selectActiveTheme)
   const { navigate } = useNavigationStore()
 
-  const cols      = getGridSize(difficulty)
-  const gridCols  = cols === 3 ? 'grid-cols-3' : 'grid-cols-4'
+  const cols         = getGridSize(difficulty)
+  const gridCols     = cols === 3 ? 'grid-cols-3' : 'grid-cols-4'
   const matchedPairs = matched.length / 2
   const starsFilled  = Math.min(3, Math.floor(matchedPairs / 2))
+
+  const gridRef        = useRef(null)
+  const [bursts, setBursts] = useState([])
+  const prevMatchedRef = useRef([])
+  const [focusIndex, setFocusIndex] = useState(0)
 
   // Tick timer every second while playing
   useEffect(() => {
@@ -41,16 +49,43 @@ export default function GameBoard() {
     return () => clearInterval(id)
   }, [gameState])
 
-  // Escape key toggles pause
+  // Detect new matches → fire confetti burst
   useEffect(() => {
+    if (matched.length > prevMatchedRef.current.length) {
+      setBursts(prev => [...prev, { key: Date.now(), indices: matched.slice(-2) }])
+    }
+    prevMatchedRef.current = matched
+  }, [matched])
+
+  // Keyboard: Escape = pause toggle, arrows = move focus, Space/Enter = flip
+  useEffect(() => {
+    const DIRS = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }
+
     function onKey(e) {
-      if (e.key !== 'Escape') return
-      if (gameState === 'playing') pause()
-      else if (gameState === 'paused') resume()
+      if (e.key === 'Escape') {
+        if (gameState === 'playing') pause()
+        else if (gameState === 'paused') resume()
+        return
+      }
+      if (gameState !== 'playing' || grid.length === 0) return
+
+      if (DIRS[e.key] !== undefined) {
+        e.preventDefault()
+        setFocusIndex(prev => {
+          const next = ((prev + DIRS[e.key]) % grid.length + grid.length) % grid.length
+          document.querySelector(`[data-card-index="${next}"]`)?.focus()
+          return next
+        })
+      } else if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault()
+        if (!matched.includes(focusIndex) && !flipped.includes(focusIndex)) {
+          flipCard(focusIndex)
+        }
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [gameState, pause, resume])
+  }, [gameState, grid.length, cols, focusIndex, matched, flipped, pause, resume, flipCard])
 
   // Navigate to win screen after last match animation finishes (~650ms)
   useEffect(() => {
@@ -75,16 +110,10 @@ export default function GameBoard() {
           <StarProgress filled={starsFilled} />
         ) : (
           <div className="flex gap-4">
-            <span
-              className="text-sm text-charcoal-500"
-              style={{ fontFamily: 'var(--font-numeric)' }}
-            >
+            <span className="text-sm text-charcoal-500" style={{ fontFamily: 'var(--font-numeric)' }}>
               👟 {moves}
             </span>
-            <span
-              className="text-sm text-charcoal-500"
-              style={{ fontFamily: 'var(--font-numeric)' }}
-            >
+            <span className="text-sm text-charcoal-500" style={{ fontFamily: 'var(--font-numeric)' }}>
               ⏱ {formatTime(timer)}
             </span>
           </div>
@@ -94,7 +123,7 @@ export default function GameBoard() {
       {/* Grid */}
       <main className="flex-1 flex items-center justify-center p-6">
         {grid.length > 0 ? (
-          <div className={`grid ${gridCols} gap-4`}>
+          <div ref={gridRef} className={`grid ${gridCols} gap-4`}>
             {grid.map((card, index) => (
               <Card
                 key={card.id}
@@ -104,6 +133,7 @@ export default function GameBoard() {
                 isMismatched={mismatched.includes(index)}
                 index={index}
                 onClick={flipCard}
+                onFocus={() => setFocusIndex(index)}
               />
             ))}
           </div>
@@ -111,6 +141,18 @@ export default function GameBoard() {
           <p className="text-charcoal-400">Loading…</p>
         )}
       </main>
+
+      {/* Per-match confetti bursts */}
+      {bursts.map(burst => (
+        <MatchBurst
+          key={burst.key}
+          indices={burst.indices}
+          cols={cols}
+          gridRef={gridRef}
+          colors={theme.particles.colors}
+          onDone={() => setBursts(prev => prev.filter(b => b.key !== burst.key))}
+        />
+      ))}
 
       {/* Pause overlay */}
       <AnimatePresence>

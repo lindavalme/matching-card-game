@@ -31,6 +31,10 @@ export default function App() {
     document.documentElement.classList.toggle('dark', settings.darkMode)
   }, [settings.darkMode])
 
+  useEffect(() => {
+    document.documentElement.classList.toggle('high-contrast', settings.highContrast ?? false)
+  }, [settings.highContrast])
+
   return (
     <MotionConfig reducedMotion={settings.animations ? 'never' : 'always'}>
       <div className="min-h-screen" style={{ backgroundColor: 'var(--color-bg-page)' }}>

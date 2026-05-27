@@ -1,9 +1,11 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import useNavigationStore from '../store/navigationStore.js'
 import useGameStore from '../store/gameStore.js'
 import { selectActiveTheme } from '../config/themes.js'
 import { formatTime } from '../utils/scoreUtils.js'
 import ParticleCanvas from '../components/ParticleCanvas.jsx'
+import { getSuggestion } from '../utils/adaptiveDifficulty.js'
 
 function StatCard({ label, value }) {
   return (
@@ -26,11 +28,13 @@ function StatCard({ label, value }) {
 
 export default function WinScreen() {
   const { navigate, navigateFresh } = useNavigationStore()
-  const { lastResult, difficulty } = useGameStore()
+  const { lastResult, difficulty, performanceHistory } = useGameStore()
   const theme = useGameStore(selectActiveTheme)
+  const [suggestionDismissed, setSuggestionDismissed] = useState(false)
 
   // Fallback if navigated directly without a result
-  const result = lastResult ?? { moves: 0, time: 0, score: 0, isHighScore: false }
+  const result     = lastResult ?? { moves: 0, time: 0, score: 0, isHighScore: false }
+  const suggestion = getSuggestion(performanceHistory, difficulty)
 
   return (
     <div
@@ -111,6 +115,38 @@ export default function WinScreen() {
         >
           Play Again 🎉
         </motion.button>
+
+        {/* Adaptive difficulty suggestion */}
+        {suggestion && !suggestionDismissed && (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.5, duration: 0.4 }}
+            className="w-full flex items-center justify-between gap-3 px-4 py-3 bg-indigo-50 border-2 border-indigo-200 rounded-2xl"
+          >
+            <span className="text-sm text-indigo-700 font-semibold" style={{ fontFamily: 'var(--font-display)' }}>
+              {suggestion === 'harder'
+                ? 'Ready for Big Bear? 🐻'
+                : 'Want to try Baby Bear? 🐻'}
+            </span>
+            <div className="flex gap-2 shrink-0">
+              <button
+                onClick={() => navigateFresh('tap-to-start', { difficulty: suggestion === 'harder' ? 'hard' : 'easy' })}
+                className="px-3 py-1.5 bg-indigo-500 text-white rounded-xl text-xs font-bold"
+                style={{ fontFamily: 'var(--font-display)' }}
+              >
+                Try it!
+              </button>
+              <button
+                onClick={() => setSuggestionDismissed(true)}
+                className="px-3 py-1.5 text-indigo-400 rounded-xl text-xs"
+                aria-label="Dismiss suggestion"
+              >
+                ✕
+              </button>
+            </div>
+          </motion.div>
+        )}
 
         {/* Secondary CTAs — fade in after 3 s so celebration lands first */}
         <motion.div
