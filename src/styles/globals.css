@@ -281,6 +281,29 @@
   --color-border-strong:     #443F66;
 }
 
+/* ─── HIGH CONTRAST ──────────────────────────────────────────────────────── */
+.high-contrast {
+  --color-bg-page:           #FFFFFF;
+  --color-bg-surface:        #FFFFFF;
+  --color-bg-surface-raised: #F0F0F0;
+  --color-text-primary:      #000000;
+  --color-text-secondary:    #1A1A1A;
+  --color-border-default:    #000000;
+  --color-border-strong:     #000000;
+  --color-card-back:         #0000CC;
+  --color-card-matched-border: #007700;
+  --color-card-active-border:  #CC0000;
+  --shadow-card:             0 4px 0 0 #000000;
+  --shadow-card-matched:     0 4px 0 0 #007700;
+}
+
+.high-contrast button:focus-visible,
+.high-contrast [role="button"]:focus-visible,
+.high-contrast [tabindex]:focus-visible {
+  outline: 4px solid #000000;
+  outline-offset: 3px;
+}
+
 /* ─── REDUCED MOTION ─────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   :root {

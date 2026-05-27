@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 
-export default function Card({ emoji, isFlipped, isMatched, isMismatched, index, onClick }) {
+export default function Card({ emoji, isFlipped, isMatched, isMismatched, index, onClick, onFocus }) {
   const showFront = isFlipped || isMatched
 
   return (
@@ -24,7 +24,9 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
         <button
           className="absolute inset-0 bg-indigo-500 text-white text-4xl font-bold flex items-center justify-center rounded-2xl shadow-card cursor-pointer"
           style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
+          data-card-index={index}
           onClick={() => onClick(index)}
+          onFocus={onFocus}
           disabled={showFront}
           tabIndex={showFront ? -1 : 0}
           aria-label={`Card ${index + 1}: face down`}
