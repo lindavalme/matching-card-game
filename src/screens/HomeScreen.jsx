@@ -1,0 +1,128 @@
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import useNavigationStore from '../store/navigationStore.js'
+import useGameStore from '../store/gameStore.js'
+
+function GridPreview({ cols, rows, selected }) {
+  return (
+    <div
+      className="grid gap-1"
+      style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }}
+      aria-hidden="true"
+    >
+      {Array.from({ length: cols * rows }).map((_, i) => (
+        <div
+          key={i}
+          className={`w-3 h-3 rounded-sm transition-colors ${
+            selected ? 'bg-indigo-400' : 'bg-charcoal-200'
+          }`}
+        />
+      ))}
+    </div>
+  )
+}
+
+function DifficultyTile({ cols, rows, label, selected, onSelect }) {
+  return (
+    <button
+      onClick={onSelect}
+      className={`flex-1 flex flex-col items-center gap-3 p-4 rounded-2xl border-4 transition-all duration-150 ${
+        selected
+          ? 'border-coral-500 bg-coral-50'
+          : 'border-charcoal-100 bg-white hover:border-charcoal-300'
+      }`}
+      aria-pressed={selected}
+    >
+      <GridPreview cols={cols} rows={rows} selected={selected} />
+      <span
+        className={`text-sm font-semibold ${selected ? 'text-coral-500' : 'text-charcoal-500'}`}
+        style={{ fontFamily: 'var(--font-display)' }}
+      >
+        {label}
+      </span>
+    </button>
+  )
+}
+
+export default function HomeScreen() {
+  const { navigate } = useNavigationStore()
+  const { settings } = useGameStore()
+  const [selectedDifficulty, setSelectedDifficulty] = useState(settings.defaultDifficulty ?? 'easy')
+
+  function handlePlay() {
+    navigate('tap-to-start', { difficulty: selectedDifficulty })
+  }
+
+  return (
+    <div
+      className="min-h-screen flex flex-col px-6 py-6"
+      style={{ backgroundColor: 'var(--color-bg-page)' }}
+    >
+      {/* Top bar — parent zone only */}
+      <div className="flex justify-end gap-3 mb-2">
+        <button
+          onClick={() => navigate('leaderboard')}
+          className="w-10 h-10 flex items-center justify-center rounded-xl text-xl text-charcoal-400 hover:bg-charcoal-100 transition-colors"
+          aria-label="Leaderboard"
+        >
+          🏆
+        </button>
+        <button
+          onClick={() => navigate('settings')}
+          className="w-10 h-10 flex items-center justify-center rounded-xl text-xl text-charcoal-400 hover:bg-charcoal-100 transition-colors"
+          aria-label="Settings"
+        >
+          ⚙️
+        </button>
+      </div>
+
+      {/* Title */}
+      <div className="flex-1 flex flex-col items-center justify-center gap-8">
+        <h1
+          className="text-display-lg text-indigo-500 text-center"
+          style={{ fontFamily: 'var(--font-display)' }}
+        >
+          Pairzy
+        </h1>
+
+        {/* Difficulty selector */}
+        <div className="flex gap-3 w-full max-w-xs">
+          <DifficultyTile
+            cols={3} rows={3}
+            label="Baby Bear 🐻"
+            selected={selectedDifficulty === 'easy'}
+            onSelect={() => setSelectedDifficulty('easy')}
+          />
+          <DifficultyTile
+            cols={4} rows={4}
+            label="Big Bear 🐻"
+            selected={selectedDifficulty === 'hard'}
+            onSelect={() => setSelectedDifficulty('hard')}
+          />
+        </div>
+
+        {/* Play button */}
+        <motion.button
+          animate={{ scale: [1, 1.04, 1] }}
+          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+          whileTap={{ scale: 0.96 }}
+          onClick={handlePlay}
+          className="w-full max-w-xs py-6 bg-coral-500 text-white rounded-3xl text-4xl font-extrabold shadow-btn-primary active:translate-y-1"
+          style={{ fontFamily: 'var(--font-display)' }}
+          aria-label="Play"
+        >
+          Play! 🐾
+        </motion.button>
+
+        {/* Theme selector CTA */}
+        <button
+          onClick={() => navigate('theme-selector')}
+          className="text-sm text-charcoal-400 hover:text-indigo-500 transition-colors underline underline-offset-2"
+          style={{ fontFamily: 'var(--font-body)' }}
+        >
+          Change theme
+        </button>
+      </div>
+    </div>
+  )
+}

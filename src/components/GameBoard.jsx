@@ -1,30 +1,94 @@
 import { useEffect } from 'react'
+import { AnimatePresence } from 'framer-motion'
 import useGameStore from '../store/gameStore.js'
+import useNavigationStore from '../store/navigationStore.js'
 import Card from './Card.jsx'
+import PauseOverlay from './PauseOverlay.jsx'
 import { getGridSize } from '../utils/gameLogic.js'
+import { formatTime } from '../utils/scoreUtils.js'
 
-export default function GameBoard({ difficulty }) {
-  const { gameState, grid, flipped, matched, moves, startGame, flipCard } = useGameStore()
-  const cols = getGridSize(difficulty)
-  const gridCols = cols === 3 ? 'grid-cols-3' : 'grid-cols-4'
+function StarProgress({ filled }) {
+  return (
+    <div className="flex gap-1" aria-label={`${filled} of 3 stars`} role="img">
+      {[0, 1, 2].map(i => (
+        <span
+          key={i}
+          className={`text-2xl transition-all duration-300 ${i < filled ? 'text-lemon-500 scale-110' : 'text-charcoal-200'}`}
+        >
+          ★
+        </span>
+      ))}
+    </div>
+  )
+}
 
+export default function GameBoard() {
+  const {
+    gameState, grid, flipped, matched, mismatched,
+    moves, timer, difficulty, flipCard, tickTimer, pause, resume,
+  } = useGameStore()
+  const { navigate } = useNavigationStore()
+
+  const cols      = getGridSize(difficulty)
+  const gridCols  = cols === 3 ? 'grid-cols-3' : 'grid-cols-4'
+  const matchedPairs = matched.length / 2
+  const starsFilled  = Math.min(3, Math.floor(matchedPairs / 2))
+
+  // Tick timer every second while playing
   useEffect(() => {
-    startGame(difficulty)
-  }, [difficulty])
+    if (gameState !== 'playing') return
+    const id = setInterval(tickTimer, 1000)
+    return () => clearInterval(id)
+  }, [gameState])
+
+  // Escape key toggles pause
+  useEffect(() => {
+    function onKey(e) {
+      if (e.key !== 'Escape') return
+      if (gameState === 'playing') pause()
+      else if (gameState === 'paused') resume()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [gameState, pause, resume])
+
+  // Navigate to win screen after last match animation finishes (~650ms)
+  useEffect(() => {
+    if (gameState !== 'won') return
+    const id = setTimeout(() => navigate('win'), 700)
+    return () => clearTimeout(id)
+  }, [gameState])
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg-page)' }}>
+    <div className="relative min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg-page)' }}>
       {/* Header */}
       <header className="flex items-center justify-between px-6 py-4 border-b border-charcoal-100">
-        <h1
-          className="text-2xl font-bold text-indigo-500"
-          style={{ fontFamily: 'var(--font-display)' }}
+        <button
+          onClick={pause}
+          className="w-11 h-11 flex items-center justify-center rounded-xl text-charcoal-400 hover:bg-charcoal-100 transition-colors text-xl"
+          aria-label="Pause game"
         >
-          Pairzy
-        </h1>
-        <span className="text-xs text-charcoal-400 uppercase tracking-wide" style={{ fontFamily: 'var(--font-body)' }}>
-          {difficulty === 'easy' ? 'Baby Bear 🐻' : 'Big Bear 🐻'}
-        </span>
+          ⏸
+        </button>
+
+        {difficulty === 'easy' ? (
+          <StarProgress filled={starsFilled} />
+        ) : (
+          <div className="flex gap-4">
+            <span
+              className="text-sm text-charcoal-500"
+              style={{ fontFamily: 'var(--font-numeric)' }}
+            >
+              👟 {moves}
+            </span>
+            <span
+              className="text-sm text-charcoal-500"
+              style={{ fontFamily: 'var(--font-numeric)' }}
+            >
+              ⏱ {formatTime(timer)}
+            </span>
+          </div>
+        )}
       </header>
 
       {/* Grid */}
@@ -37,6 +101,7 @@ export default function GameBoard({ difficulty }) {
                 emoji={card.emoji}
                 isFlipped={flipped.includes(index)}
                 isMatched={matched.includes(index)}
+                isMismatched={mismatched.includes(index)}
                 index={index}
                 onClick={flipCard}
               />
@@ -47,27 +112,10 @@ export default function GameBoard({ difficulty }) {
         )}
       </main>
 
-      {/* Stats row */}
-      <footer className="px-6 py-4 text-center">
-        <p
-          className="text-sm text-charcoal-500"
-          style={{ fontFamily: 'var(--font-body)' }}
-        >
-          Moves:{' '}
-          <span
-            className="font-bold text-indigo-500"
-            style={{ fontFamily: 'var(--font-numeric)' }}
-          >
-            {moves}
-          </span>
-        </p>
-
-        {gameState === 'won' && (
-          <p className="mt-2 text-lg font-bold text-coral-500" style={{ fontFamily: 'var(--font-display)' }}>
-            🎉 You win! {moves} moves
-          </p>
-        )}
-      </footer>
+      {/* Pause overlay */}
+      <AnimatePresence>
+        {gameState === 'paused' && <PauseOverlay key="pause" />}
+      </AnimatePresence>
     </div>
   )
 }

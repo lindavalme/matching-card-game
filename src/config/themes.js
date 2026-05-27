@@ -119,3 +119,14 @@ export const THEMES = {
 export function getTheme(id) {
   return THEMES[id] ?? THEMES.animals;
 }
+
+/**
+ * Zustand selector — returns the active theme object from store state.
+ * Handles both built-in themes and custom color themes.
+ */
+export function selectActiveTheme(state) {
+  if (state.currentThemeId === 'custom' && state.customColors) {
+    return generateCustomTheme(state.customColors.primary, state.customColors.secondary);
+  }
+  return getTheme(state.currentThemeId);
+}

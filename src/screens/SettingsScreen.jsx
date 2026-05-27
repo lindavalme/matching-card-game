@@ -1,0 +1,204 @@
+import { motion } from 'framer-motion'
+import useNavigationStore from '../store/navigationStore.js'
+import useGameStore from '../store/gameStore.js'
+
+function SectionHeader({ title }) {
+  return (
+    <h2
+      className="text-xs font-semibold uppercase tracking-widest text-charcoal-400 mb-3"
+      style={{ fontFamily: 'var(--font-body)' }}
+    >
+      {title}
+    </h2>
+  )
+}
+
+function ToggleRow({ label, description, checked, onChange }) {
+  const id = label.toLowerCase().replace(/\s+/g, '-')
+  return (
+    <label
+      htmlFor={id}
+      className="flex items-center justify-between py-3 cursor-pointer select-none"
+    >
+      <div>
+        <p className="text-body-md text-charcoal-800" style={{ fontFamily: 'var(--font-body)' }}>
+          {label}
+        </p>
+        {description && (
+          <p className="text-xs text-charcoal-400 mt-0.5" style={{ fontFamily: 'var(--font-body)' }}>
+            {description}
+          </p>
+        )}
+      </div>
+      <div className="relative ml-4 shrink-0">
+        <input
+          id={id}
+          type="checkbox"
+          className="sr-only"
+          checked={checked}
+          onChange={e => onChange(e.target.checked)}
+        />
+        <div
+          className={`w-12 h-7 rounded-full transition-colors duration-200 ${
+            checked ? 'bg-indigo-500' : 'bg-charcoal-200'
+          }`}
+        >
+          <div
+            className={`absolute top-1 w-5 h-5 rounded-full bg-white shadow-soft transition-transform duration-200 ${
+              checked ? 'translate-x-6' : 'translate-x-1'
+            }`}
+          />
+        </div>
+      </div>
+    </label>
+  )
+}
+
+function DifficultySelector({ value, onChange }) {
+  return (
+    <div className="flex gap-2 py-2">
+      {[
+        { id: 'easy', label: 'Baby Bear 🐻' },
+        { id: 'hard', label: 'Big Bear 🐻' },
+      ].map(opt => (
+        <button
+          key={opt.id}
+          onClick={() => onChange(opt.id)}
+          aria-pressed={value === opt.id}
+          className={`flex-1 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+            value === opt.id
+              ? 'bg-indigo-500 text-white shadow-btn-secondary'
+              : 'bg-white text-charcoal-500 border-2 border-charcoal-100 hover:border-charcoal-300'
+          }`}
+          style={{ fontFamily: 'var(--font-display)' }}
+        >
+          {opt.label}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+export default function SettingsScreen() {
+  const { goBack, navigate } = useNavigationStore()
+  const { settings, updateSettings, resetLeaderboard } = useGameStore()
+
+  function handleResetLeaderboard() {
+    if (window.confirm('Reset all leaderboard scores? This cannot be undone.')) {
+      resetLeaderboard()
+    }
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg-page)' }}>
+      {/* Header */}
+      <header className="flex items-center gap-3 px-4 py-4 border-b border-charcoal-100">
+        <button
+          onClick={goBack}
+          className="w-11 h-11 flex items-center justify-center rounded-xl text-charcoal-400 hover:bg-charcoal-100 transition-colors text-xl"
+          aria-label="Go back"
+        >
+          ←
+        </button>
+        <h1
+          className="text-heading-md text-charcoal-900"
+          style={{ fontFamily: 'var(--font-display)' }}
+        >
+          Settings ⚙️
+        </h1>
+      </header>
+
+      <main className="flex-1 px-4 py-6 space-y-8 overflow-y-auto pb-12">
+        {/* Gameplay */}
+        <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}>
+          <SectionHeader title="Gameplay" />
+          <div className="bg-white rounded-2xl px-4 shadow-soft">
+            <p className="text-body-sm text-charcoal-500 pt-3 pb-1" style={{ fontFamily: 'var(--font-body)' }}>
+              Default difficulty
+            </p>
+            <DifficultySelector
+              value={settings.defaultDifficulty}
+              onChange={v => updateSettings({ defaultDifficulty: v })}
+            />
+            <div className="pb-1" />
+          </div>
+        </motion.section>
+
+        {/* Audio */}
+        <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+          <SectionHeader title="Audio" />
+          <div className="bg-white rounded-2xl px-4 shadow-soft">
+            <div className="py-4 flex items-center gap-4">
+              <span className="text-xl" aria-hidden="true">🔈</span>
+              <input
+                type="range"
+                min="0" max="100"
+                value={settings.volume}
+                onChange={e => updateSettings({ volume: Number(e.target.value) })}
+                className="flex-1 accent-indigo-500"
+                aria-label={`Volume: ${settings.volume}%`}
+              />
+              <span
+                className="text-sm text-charcoal-400 w-10 text-right"
+                style={{ fontFamily: 'var(--font-numeric)' }}
+              >
+                {settings.volume}%
+              </span>
+            </div>
+          </div>
+        </motion.section>
+
+        {/* Display */}
+        <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
+          <SectionHeader title="Display" />
+          <div className="bg-white rounded-2xl px-4 shadow-soft divide-y divide-charcoal-50">
+            <ToggleRow
+              label="Dark Mode"
+              checked={settings.darkMode}
+              onChange={v => updateSettings({ darkMode: v })}
+            />
+            <ToggleRow
+              label="Animations"
+              description="Turn off for a simpler experience"
+              checked={settings.animations}
+              onChange={v => updateSettings({ animations: v })}
+            />
+            <div className="py-3">
+              <button
+                onClick={() => navigate('color-picker')}
+                className="flex items-center justify-between w-full text-left"
+              >
+                <span className="text-body-md text-charcoal-800" style={{ fontFamily: 'var(--font-body)' }}>
+                  Custom Theme Colors 🎨
+                </span>
+                <span className="text-charcoal-300 text-lg">›</span>
+              </button>
+            </div>
+          </div>
+        </motion.section>
+
+        {/* Danger zone */}
+        <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+          <div className="border-t-2 border-charcoal-100 pt-8">
+            <SectionHeader title="Danger Zone" />
+            <div className="bg-coral-50 rounded-2xl px-4 py-6 flex flex-col items-center gap-3">
+              <p
+                className="text-sm text-charcoal-500 text-center"
+                style={{ fontFamily: 'var(--font-body)' }}
+              >
+                This will permanently delete all saved scores.
+              </p>
+              <button
+                onClick={handleResetLeaderboard}
+                className="px-6 py-3 border-2 border-coral-400 text-coral-600 rounded-xl font-semibold text-sm hover:bg-coral-100 transition-colors"
+                style={{ fontFamily: 'var(--font-display)' }}
+              >
+                Reset Leaderboard
+              </button>
+            </div>
+          </div>
+        </motion.section>
+      </main>
+    </div>
+  )
+}

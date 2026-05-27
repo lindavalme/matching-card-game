@@ -1,35 +1,61 @@
-export default function Card({ emoji, isFlipped, isMatched, index, onClick }) {
-  if (isMatched) {
-    return (
-      <div
-        className="bg-mint-100 border-4 border-mint-500 text-4xl flex items-center justify-center w-24 h-24 rounded-2xl shadow-card-matched select-none"
-        role="img"
-        aria-label={`Card ${index + 1}: ${emoji}, matched`}
-      >
-        <span>{emoji} ✓</span>
-      </div>
-    )
-  }
+import { motion } from 'framer-motion'
 
-  if (isFlipped) {
-    return (
-      <div
-        className="bg-white border-4 border-coral-500 text-4xl flex items-center justify-center w-24 h-24 rounded-2xl scale-105 shadow-coral-tinted select-none"
-        role="img"
-        aria-label={`Card ${index + 1}: ${emoji}, revealed`}
-      >
-        {emoji}
-      </div>
-    )
-  }
+export default function Card({ emoji, isFlipped, isMatched, isMismatched, index, onClick }) {
+  const showFront = isFlipped || isMatched
 
   return (
-    <button
-      className="bg-indigo-500 text-white text-4xl font-bold flex items-center justify-center w-24 h-24 rounded-2xl shadow-card cursor-pointer hover:scale-105 transition-transform duration-150"
-      onClick={() => onClick(index)}
-      aria-label={`Card ${index + 1}: face down`}
+    <motion.div
+      className="w-24 h-24 relative"
+      style={{ perspective: '800px' }}
+      whileHover={!showFront ? { scale: 1.06 } : {}}
+      animate={isMismatched ? { x: [-8, 8, -6, 6, 0] } : { x: 0 }}
+      transition={isMismatched
+        ? { duration: 0.35, ease: 'easeInOut' }
+        : { type: 'spring', stiffness: 300, damping: 20 }
+      }
     >
-      ?
-    </button>
+      {/* Card inner — rotates on Y axis for the 3D flip */}
+      <motion.div
+        animate={{ rotateY: showFront ? 180 : 0 }}
+        transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
+        style={{ width: '100%', height: '100%', position: 'relative', transformStyle: 'preserve-3d' }}
+      >
+        {/* Back face */}
+        <button
+          className="absolute inset-0 bg-indigo-500 text-white text-4xl font-bold flex items-center justify-center rounded-2xl shadow-card cursor-pointer"
+          style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
+          onClick={() => onClick(index)}
+          disabled={showFront}
+          tabIndex={showFront ? -1 : 0}
+          aria-label={`Card ${index + 1}: face down`}
+          aria-hidden={showFront || undefined}
+        >
+          ?
+        </button>
+
+        {/* Front face — pre-rotated 180° so it faces forward after the flip */}
+        <motion.div
+          initial={{ rotateY: 180, scale: 1 }}
+          animate={{
+            rotateY: 180,
+            scale: isMatched ? [1, 1.14, 1] : 1,
+          }}
+          transition={{
+            scale: { duration: 0.3, delay: 0.3, ease: [0.34, 1.56, 0.64, 1] },
+          }}
+          className={`absolute inset-0 flex items-center justify-center rounded-2xl text-4xl select-none ${
+            isMatched
+              ? 'bg-mint-100 border-4 border-mint-500 shadow-card-matched'
+              : 'bg-white border-4 border-coral-500 shadow-coral-tinted'
+          }`}
+          style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
+          role="img"
+          aria-label={`Card ${index + 1}: ${emoji}${isMatched ? ', matched' : ''}`}
+          aria-hidden={!showFront || undefined}
+        >
+          {emoji}{isMatched ? ' ✓' : ''}
+        </motion.div>
+      </motion.div>
+    </motion.div>
   )
 }
