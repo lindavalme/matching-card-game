@@ -1,0 +1,96 @@
+import { motion } from 'framer-motion'
+import useNavigationStore from '../store/navigationStore.js'
+import useGameStore from '../store/gameStore.js'
+
+function ThemeTile({ emoji, name, description, selected, disabled, onSelect }) {
+  return (
+    <button
+      onClick={onSelect}
+      disabled={disabled}
+      className={`w-full flex items-center gap-4 p-4 rounded-2xl border-4 text-left transition-all ${
+        disabled
+          ? 'border-charcoal-100 bg-charcoal-50 opacity-50 cursor-not-allowed'
+          : selected
+            ? 'border-coral-500 bg-coral-50'
+            : 'border-charcoal-100 bg-white hover:border-charcoal-300'
+      }`}
+      aria-pressed={selected && !disabled}
+    >
+      <span className="text-4xl shrink-0" aria-hidden="true">{emoji}</span>
+      <div className="flex-1 min-w-0">
+        <p
+          className={`font-semibold ${disabled ? 'text-charcoal-400' : selected ? 'text-coral-600' : 'text-charcoal-800'}`}
+          style={{ fontFamily: 'var(--font-display)' }}
+        >
+          {name}
+        </p>
+        <p
+          className="text-xs text-charcoal-400 mt-0.5"
+          style={{ fontFamily: 'var(--font-body)' }}
+        >
+          {description}
+        </p>
+      </div>
+      {selected && !disabled && (
+        <span className="text-sm font-bold text-coral-500 shrink-0" style={{ fontFamily: 'var(--font-display)' }}>
+          Selected ✓
+        </span>
+      )}
+    </button>
+  )
+}
+
+export default function ThemeSelectorScreen() {
+  const { goBack } = useNavigationStore()
+  const { currentThemeId, setTheme } = useGameStore()
+
+  return (
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg-page)' }}>
+      {/* Header */}
+      <header className="flex items-center gap-3 px-4 py-4 border-b border-charcoal-100">
+        <button
+          onClick={goBack}
+          className="w-11 h-11 flex items-center justify-center rounded-xl text-charcoal-400 hover:bg-charcoal-100 transition-colors text-xl"
+          aria-label="Go back"
+        >
+          ←
+        </button>
+        <h1
+          className="text-heading-md text-charcoal-900"
+          style={{ fontFamily: 'var(--font-display)' }}
+        >
+          Choose a Theme
+        </h1>
+      </header>
+
+      <main className="flex-1 px-4 py-6 flex flex-col gap-4">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.05 }}
+        >
+          <ThemeTile
+            emoji="🐾"
+            name="Animals"
+            description="🐶 🐱 🐰 🐻 🦊 🐼 🐸 🐯"
+            selected={currentThemeId === 'animals'}
+            onSelect={() => setTheme('animals')}
+          />
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+        >
+          <ThemeTile
+            emoji="🚀"
+            name="More coming soon..."
+            description="New themes are on the way!"
+            disabled
+          />
+        </motion.div>
+      </main>
+    </div>
+  )
+}

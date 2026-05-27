@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { createNewGame, checkMatch } from '../utils/gameLogic.js'
+import { calculateScore } from '../utils/scoreUtils.js'
 
 function detectMatch(grid, i1, i2) {
   return checkMatch(grid[i1], grid[i2])
@@ -9,25 +10,51 @@ function detectMatch(grid, i1, i2) {
 const useGameStore = create(
   persist(
     (set, get) => ({
-      // ── State ──────────────────────────────────────────────────────────────
-      gameState:   'idle',   // 'idle' | 'playing' | 'won'
-      grid:        [],
-      flipped:     [],
-      matched:     [],
-      moves:       0,
-      difficulty:  'easy',
-      gameHistory: [],       // persisted — used for future leaderboard
+      // ── Game state ────────────────────────────────────────────────────────
+      gameState:  'idle',   // 'idle' | 'playing' | 'paused' | 'won'
+      grid:       [],
+      flipped:    [],
+      matched:    [],
+      mismatched: [],
+      moves:      0,
+      timer:      0,
+      difficulty: 'easy',
+      lastResult: null,
 
-      // ── Actions ────────────────────────────────────────────────────────────
-      startGame: (difficulty) => {
+      // ── Theme ─────────────────────────────────────────────────────────────
+      currentThemeId: 'animals',
+      customColors:   null,   // { primary, secondary } when themeId === 'custom'
+
+      // ── Settings ──────────────────────────────────────────────────────────
+      settings: {
+        volume:            80,
+        animations:        true,
+        darkMode:          false,
+        defaultDifficulty: 'easy',
+      },
+
+      // ── Leaderboard ───────────────────────────────────────────────────────
+      leaderboard: { easy: [], hard: [] },
+
+      // ── Actions ───────────────────────────────────────────────────────────
+      startGame: (difficulty, emojiList) => {
         set({
           gameState:  'playing',
-          grid:       createNewGame(difficulty),
+          grid:       createNewGame(difficulty, emojiList),
           flipped:    [],
           matched:    [],
+          mismatched: [],
           moves:      0,
+          timer:      0,
           difficulty,
+          lastResult: null,
         })
+      },
+
+      tickTimer: () => {
+        if (get().gameState === 'playing') {
+          set(state => ({ timer: state.timer + 1 }))
+        }
       },
 
       flipCard: (index) => {
@@ -36,7 +63,7 @@ const useGameStore = create(
         if (gameState !== 'playing') return
         if (flipped.includes(index)) return
         if (matched.includes(index)) return
-        if (flipped.length >= 2) return   // block input while mismatch resolves
+        if (flipped.length >= 2) return
 
         const newFlipped = [...flipped, index]
         set({ flipped: newFlipped })
@@ -51,24 +78,60 @@ const useGameStore = create(
           const newMatched = [...get().matched, i1, i2]
           const won = newMatched.length === grid.length
 
-          set({ matched: newMatched, flipped: [], gameState: won ? 'won' : 'playing' })
+          set({ matched: newMatched, flipped: [], mismatched: [], gameState: won ? 'won' : 'playing' })
 
           if (won) {
-            const result = { difficulty: get().difficulty, moves: newMoves, timestamp: Date.now() }
-            set((state) => ({ gameHistory: [...state.gameHistory, result] }))
+            const finalTime  = get().timer
+            const difficulty = get().difficulty
+            const score      = calculateScore(newMoves, finalTime)
+            const board      = get().leaderboard[difficulty] ?? []
+            const isHighScore = board.length < 10 || score > (board[board.length - 1]?.score ?? 0)
+            const result     = { moves: newMoves, time: finalTime, score, timestamp: Date.now(), isHighScore }
+
+            set(state => {
+              const updated = [...(state.leaderboard[difficulty] ?? []), result]
+                .sort((a, b) => a.moves - b.moves || a.time - b.time)
+                .slice(0, 10)
+              return {
+                leaderboard: { ...state.leaderboard, [difficulty]: updated },
+                lastResult:  result,
+              }
+            })
           }
         } else {
-          setTimeout(() => set({ flipped: [] }), 800)
+          set({ mismatched: [i1, i2] })
+          setTimeout(() => set({ flipped: [], mismatched: [] }), 800)
         }
       },
 
+      pause: () => {
+        if (get().gameState === 'playing') set({ gameState: 'paused' })
+      },
+
+      resume: () => {
+        if (get().gameState === 'paused') set({ gameState: 'playing' })
+      },
+
       resetGame: () =>
-        set({ gameState: 'idle', grid: [], flipped: [], matched: [], moves: 0 }),
+        set({ gameState: 'idle', grid: [], flipped: [], matched: [], mismatched: [], moves: 0, timer: 0 }),
+
+      updateSettings: (patch) =>
+        set(state => ({ settings: { ...state.settings, ...patch } })),
+
+      setTheme: (id, customColors = null) =>
+        set({ currentThemeId: id, customColors }),
+
+      resetLeaderboard: () =>
+        set({ leaderboard: { easy: [], hard: [] } }),
     }),
     {
-      name: 'pairzy-game-history',
-      // Only persist completed game history, not transient UI state
-      partialize: (state) => ({ gameHistory: state.gameHistory }),
+      name: 'pairzy-data',
+      partialize: (state) => ({
+        leaderboard:    state.leaderboard,
+        settings:       state.settings,
+        currentThemeId: state.currentThemeId,
+        customColors:   state.customColors,
+      }),
     }
   )
 )

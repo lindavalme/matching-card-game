@@ -14,9 +14,9 @@ export function getGridSize(difficulty) {
 }
 
 // Easy → 3-col grid, 6 pairs (12 cards). Hard → 4×4 grid, 8 pairs (16 cards).
-export function createNewGame(difficulty) {
+export function createNewGame(difficulty, emojiList = ANIMALS_EMOJIS) {
   const pairCount = difficulty === 'easy' ? 6 : 8
-  const emojis = ANIMALS_EMOJIS.slice(0, pairCount)
+  const emojis = emojiList.slice(0, pairCount)
   const cards = emojis.flatMap((emoji, i) => [
     { id: `${i}-a`, emoji, pairId: i },
     { id: `${i}-b`, emoji, pairId: i },

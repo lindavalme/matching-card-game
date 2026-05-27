@@ -1,0 +1,140 @@
+import { motion } from 'framer-motion'
+import useNavigationStore from '../store/navigationStore.js'
+import useGameStore from '../store/gameStore.js'
+import { selectActiveTheme } from '../config/themes.js'
+import { formatTime } from '../utils/scoreUtils.js'
+import ParticleCanvas from '../components/ParticleCanvas.jsx'
+
+function StatCard({ label, value }) {
+  return (
+    <div className="flex flex-col items-center gap-1 py-3 px-2 bg-white rounded-2xl shadow-soft flex-1">
+      <span
+        className="text-xs text-charcoal-400"
+        style={{ fontFamily: 'var(--font-body)' }}
+      >
+        {label}
+      </span>
+      <span
+        className="text-numeric text-charcoal-900"
+        style={{ fontFamily: 'var(--font-numeric)' }}
+      >
+        {value}
+      </span>
+    </div>
+  )
+}
+
+export default function WinScreen() {
+  const { navigate, navigateFresh } = useNavigationStore()
+  const { lastResult, difficulty } = useGameStore()
+  const theme = useGameStore(selectActiveTheme)
+
+  // Fallback if navigated directly without a result
+  const result = lastResult ?? { moves: 0, time: 0, score: 0, isHighScore: false }
+
+  return (
+    <div
+      className="relative min-h-screen flex flex-col"
+      style={{ backgroundColor: 'var(--color-bg-page)' }}
+    >
+      {/* Particle burst — sits behind everything */}
+      <ParticleCanvas colors={theme.particles.colors} />
+
+      {/* Pairzy header */}
+      <header className="relative z-10 px-6 py-4 border-b border-charcoal-100">
+        <h2
+          className="text-2xl font-bold text-indigo-500"
+          style={{ fontFamily: 'var(--font-display)' }}
+        >
+          Pairzy
+        </h2>
+      </header>
+
+      {/* Content */}
+      <main className="relative z-10 flex-1 flex flex-col items-center justify-center gap-6 px-6 pb-10">
+        {/* Hero emoji cluster */}
+        <motion.div
+          initial={{ scale: 0.5, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: 'spring', stiffness: 260, damping: 14 }}
+          className="text-7xl text-center select-none"
+          aria-hidden="true"
+        >
+          🎉🐶✨
+        </motion.div>
+
+        {/* Headline */}
+        <motion.h1
+          initial={{ y: 16, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.2, duration: 0.4 }}
+          className="text-display-md text-coral-500 text-center"
+          style={{ fontFamily: 'var(--font-display)' }}
+        >
+          You Win!
+        </motion.h1>
+
+        {/* High score badge */}
+        {result.isHighScore && (
+          <motion.div
+            initial={{ scale: 0, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ delay: 0.35, type: 'spring', stiffness: 300 }}
+            className="px-4 py-1.5 bg-lemon-400 text-charcoal-900 rounded-full text-sm font-bold shadow-soft"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            New High Score! ⭐
+          </motion.div>
+        )}
+
+        {/* Stat cards */}
+        <motion.div
+          initial={{ y: 16, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.4, duration: 0.4 }}
+          className="flex gap-3 w-full"
+        >
+          <StatCard label="⏱ Time"  value={formatTime(result.time)} />
+          <StatCard label="👟 Moves" value={result.moves} />
+          <StatCard label="⭐ Score" value={result.score} />
+        </motion.div>
+
+        {/* Play Again (primary) */}
+        <motion.button
+          initial={{ y: 16, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.55, duration: 0.4 }}
+          whileTap={{ scale: 0.97 }}
+          onClick={() => navigateFresh('tap-to-start', { difficulty })}
+          className="w-full py-5 bg-coral-500 text-white rounded-2xl text-2xl font-extrabold shadow-btn-primary active:translate-y-0.5"
+          style={{ fontFamily: 'var(--font-display)' }}
+        >
+          Play Again 🎉
+        </motion.button>
+
+        {/* Secondary CTAs — fade in after 3 s so celebration lands first */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 3, duration: 0.5 }}
+          className="flex gap-3 w-full"
+        >
+          <button
+            onClick={() => navigate('leaderboard')}
+            className="flex-1 py-3 border-2 border-charcoal-200 rounded-xl text-sm font-semibold text-charcoal-600 hover:border-indigo-300 transition-colors"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            View Scores
+          </button>
+          <button
+            onClick={() => navigate('theme-selector')}
+            className="flex-1 py-3 border-2 border-charcoal-200 rounded-xl text-sm font-semibold text-charcoal-600 hover:border-indigo-300 transition-colors"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            Change Theme
+          </button>
+        </motion.div>
+      </main>
+    </div>
+  )
+}
