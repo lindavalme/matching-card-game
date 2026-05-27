@@ -1,0 +1,29 @@
+const ANIMALS_EMOJIS = ['🐶', '🐱', '🐰', '🐻', '🦊', '🐼', '🐸', '🐯']
+
+export function shuffleCards(cards) {
+  const result = [...cards]
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[result[i], result[j]] = [result[j], result[i]]
+  }
+  return result
+}
+
+export function getGridSize(difficulty) {
+  return difficulty === 'easy' ? 3 : 4
+}
+
+// Easy → 3-col grid, 6 pairs (12 cards). Hard → 4×4 grid, 8 pairs (16 cards).
+export function createNewGame(difficulty) {
+  const pairCount = difficulty === 'easy' ? 6 : 8
+  const emojis = ANIMALS_EMOJIS.slice(0, pairCount)
+  const cards = emojis.flatMap((emoji, i) => [
+    { id: `${i}-a`, emoji, pairId: i },
+    { id: `${i}-b`, emoji, pairId: i },
+  ])
+  return shuffleCards(cards)
+}
+
+export function checkMatch(card1, card2) {
+  return card1.pairId === card2.pairId
+}

@@ -1,0 +1,368 @@
+@import "tailwindcss";
+
+/* ─── TAILWIND v4 THEME — maps token values to utility classes ───────────── */
+@theme {
+  /* Coral scale */
+  --color-coral-50:  #FFF0EB;
+  --color-coral-100: #FFD9CE;
+  --color-coral-200: #FFBBA6;
+  --color-coral-300: #FF9A7E;
+  --color-coral-400: #FB8162;
+  --color-coral-500: #F96B3F;
+  --color-coral-600: #E04D20;
+  --color-coral-700: #B33A14;
+  --color-coral-800: #8A2A0C;
+  --color-coral-900: #621D07;
+
+  /* Indigo scale (overrides Tailwind default) */
+  --color-indigo-50:  #ECEFFE;
+  --color-indigo-100: #CDD2FC;
+  --color-indigo-200: #A8B0F8;
+  --color-indigo-300: #7F8EF5;
+  --color-indigo-400: #6070F0;
+  --color-indigo-500: #3D4FE0;
+  --color-indigo-600: #2535C4;
+  --color-indigo-700: #1A2499;
+  --color-indigo-800: #111870;
+  --color-indigo-900: #0A0E4A;
+
+  /* Lemon scale */
+  --color-lemon-50:  #FFFBE8;
+  --color-lemon-100: #FFF3BD;
+  --color-lemon-200: #FFE980;
+  --color-lemon-300: #FFDD52;
+  --color-lemon-400: #FFD53E;
+  --color-lemon-500: #FFD53E;
+  --color-lemon-600: #E6B800;
+  --color-lemon-700: #B38E00;
+  --color-lemon-800: #7A6000;
+  --color-lemon-900: #4A3A00;
+
+  /* Mint scale */
+  --color-mint-50:  #E8FBF5;
+  --color-mint-100: #C7F2E3;
+  --color-mint-200: #93E6CB;
+  --color-mint-300: #55D5AD;
+  --color-mint-400: #33CC9B;
+  --color-mint-500: #22D9A0;
+  --color-mint-600: #17B882;
+  --color-mint-700: #0D8F63;
+  --color-mint-800: #096645;
+  --color-mint-900: #054028;
+
+  /* Charcoal scale */
+  --color-charcoal-50:  #F5F4FA;
+  --color-charcoal-100: #D9D6EC;
+  --color-charcoal-200: #B8B3D8;
+  --color-charcoal-300: #9C96B8;
+  --color-charcoal-400: #7A7399;
+  --color-charcoal-500: #5E5880;
+  --color-charcoal-600: #443F66;
+  --color-charcoal-700: #2E2952;
+  --color-charcoal-800: #1C1640;
+  --color-charcoal-900: #1C1640;
+
+  /* Cream scale */
+  --color-cream-50:  #FFFCF5;
+  --color-cream-100: #FFF8EE;
+  --color-cream-200: #FFFDF7;
+
+  /* Semantic flat colors */
+  --color-primary:    #F96B3F;
+  --color-secondary:  #3D4FE0;
+  --color-accent:     #FFD53E;
+  --color-success:    #22D9A0;
+  --color-background: #FFFDF7;
+  --color-surface:    #FFFFFF;
+  --color-error:      #E04D20;
+
+  /* Font families */
+  --font-display: 'Baloo 2', cursive;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'Space Mono', monospace;
+
+  /* Border radius */
+  --radius-none: 0px;
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-2xl:  32px;
+  --radius-full: 9999px;
+
+  /* Box shadows — colored, Pudding Parade signature */
+  --shadow-card:             0 6px 0 0 #1A2499;
+  --shadow-card-hover:       0 8px 0 0 #1A2499, 0 12px 16px 0 rgba(61,79,224,0.25);
+  --shadow-card-matched:     0 6px 0 0 #0D8F63, 0 10px 20px 2px rgba(34,217,160,0.35);
+  --shadow-card-pressed:     0 2px 0 0 #1A2499;
+  --shadow-btn-primary:      0 5px 0 0 #B33A14;
+  --shadow-btn-secondary:    0 5px 0 0 #1A2499;
+  --shadow-panel:            0 8px 32px 0 rgba(28,22,64,0.12), 0 2px 8px 0 rgba(28,22,64,0.06);
+  --shadow-celebration-glow: 0 0 32px 8px rgba(255,213,62,0.6), 0 0 64px 16px rgba(249,107,63,0.3);
+  --shadow-soft:             0 2px 8px rgba(0,0,0,0.08);
+  --shadow-medium:           0 4px 16px rgba(0,0,0,0.12);
+  --shadow-strong:           0 8px 24px rgba(0,0,0,0.16);
+  --shadow-coral-tinted:     0 4px 12px rgba(255,107,107,0.2);
+}
+
+/* ─── RUNTIME CSS VARIABLES ─────────────────────────────────────────────── */
+:root {
+  /* Color — Primitive: Coral */
+  --color-coral-50:   #FFF0EB;
+  --color-coral-100:  #FFD9CE;
+  --color-coral-200:  #FFBBA6;
+  --color-coral-300:  #FF9A7E;
+  --color-coral-400:  #FB8162;
+  --color-coral-500:  #F96B3F;
+  --color-coral-600:  #E04D20;
+  --color-coral-700:  #B33A14;
+  --color-coral-800:  #8A2A0C;
+  --color-coral-900:  #621D07;
+
+  /* Color — Primitive: Indigo */
+  --color-indigo-50:  #ECEFFE;
+  --color-indigo-100: #CDD2FC;
+  --color-indigo-200: #A8B0F8;
+  --color-indigo-300: #7F8EF5;
+  --color-indigo-400: #6070F0;
+  --color-indigo-500: #3D4FE0;
+  --color-indigo-600: #2535C4;
+  --color-indigo-700: #1A2499;
+  --color-indigo-800: #111870;
+  --color-indigo-900: #0A0E4A;
+
+  /* Color — Primitive: Lemon */
+  --color-lemon-50:   #FFFBE8;
+  --color-lemon-100:  #FFF3BD;
+  --color-lemon-200:  #FFE980;
+  --color-lemon-300:  #FFDD52;
+  --color-lemon-400:  #FFD53E;
+  --color-lemon-500:  #FFD53E;
+  --color-lemon-600:  #E6B800;
+  --color-lemon-700:  #B38E00;
+  --color-lemon-800:  #7A6000;
+  --color-lemon-900:  #4A3A00;
+
+  /* Color — Primitive: Mint */
+  --color-mint-50:    #E8FBF5;
+  --color-mint-100:   #C7F2E3;
+  --color-mint-200:   #93E6CB;
+  --color-mint-300:   #55D5AD;
+  --color-mint-400:   #33CC9B;
+  --color-mint-500:   #22D9A0;
+  --color-mint-600:   #17B882;
+  --color-mint-700:   #0D8F63;
+  --color-mint-800:   #096645;
+  --color-mint-900:   #054028;
+
+  /* Color — Primitive: Charcoal */
+  --color-charcoal-50:  #F5F4FA;
+  --color-charcoal-100: #D9D6EC;
+  --color-charcoal-200: #B8B3D8;
+  --color-charcoal-300: #9C96B8;
+  --color-charcoal-400: #7A7399;
+  --color-charcoal-500: #5E5880;
+  --color-charcoal-600: #443F66;
+  --color-charcoal-700: #2E2952;
+  --color-charcoal-800: #1C1640;
+  --color-charcoal-900: #1C1640;
+
+  /* Color — Primitive: Cream */
+  --color-cream-50:   #FFFCF5;
+  --color-cream-100:  #FFF8EE;
+  --color-cream-200:  #FFFDF7;
+
+  /* Color — Semantic: Brand */
+  --color-primary:          var(--color-coral-500);
+  --color-primary-hover:    var(--color-coral-400);
+  --color-primary-pressed:  var(--color-coral-600);
+  --color-primary-shadow:   var(--color-coral-700);
+  --color-secondary:        var(--color-indigo-500);
+  --color-secondary-hover:  var(--color-indigo-400);
+  --color-secondary-pressed:var(--color-indigo-600);
+  --color-secondary-shadow: var(--color-indigo-700);
+  --color-accent:           var(--color-lemon-500);
+  --color-accent-dark:      var(--color-lemon-600);
+
+  /* Color — Semantic: Feedback */
+  --color-success:          var(--color-mint-500);
+  --color-success-bg:       var(--color-mint-100);
+  --color-success-shadow:   var(--color-mint-700);
+  --color-error:            var(--color-coral-600);
+
+  /* Color — Semantic: Background */
+  --color-bg-page:          var(--color-cream-200);
+  --color-bg-surface:       #FFFFFF;
+  --color-bg-surface-raised:var(--color-cream-50);
+  --color-bg-overlay:       var(--color-charcoal-900);
+
+  /* Color — Semantic: Card */
+  --color-card-back:          var(--color-indigo-500);
+  --color-card-back-pattern:  var(--color-indigo-600);
+  --color-card-front:         #FFFFFF;
+  --color-card-matched:       var(--color-mint-100);
+  --color-card-matched-border:var(--color-mint-500);
+  --color-card-active-border: var(--color-primary);
+  --color-card-shadow:        var(--color-indigo-700);
+
+  /* Color — Semantic: Text */
+  --color-text-primary:   var(--color-charcoal-900);
+  --color-text-secondary: var(--color-charcoal-500);
+  --color-text-disabled:  var(--color-charcoal-300);
+  --color-text-on-primary:#FFFFFF;
+  --color-text-on-dark:   #FFFFFF;
+  --color-text-on-accent: var(--color-charcoal-900);
+  --color-text-link:      var(--color-indigo-500);
+
+  /* Color — Semantic: Border */
+  --color-border-default: var(--color-charcoal-100);
+  --color-border-strong:  var(--color-charcoal-300);
+  --color-border-focus:   var(--color-indigo-500);
+
+  /* Typography */
+  --font-display:  'Baloo 2', cursive;
+  --font-body:     'DM Sans', sans-serif;
+  --font-numeric:  'Space Mono', monospace;
+
+  /* Spacing */
+  --space-0:   0px;  --space-1:   4px;  --space-2:   8px;  --space-3:   12px;
+  --space-4:   16px; --space-5:   20px; --space-6:   24px; --space-7:   32px;
+  --space-8:   40px; --space-9:   48px; --space-10:  64px; --space-11:  80px;
+  --space-12:  96px;
+
+  /* Border Radius */
+  --radius-none: 0px; --radius-sm: 8px;  --radius-md: 12px; --radius-lg: 16px;
+  --radius-xl: 24px;  --radius-2xl: 32px; --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-card:             0 6px 0 0 #1A2499;
+  --shadow-card-hover:       0 8px 0 0 #1A2499, 0 12px 16px 0 rgba(61,79,224,0.25);
+  --shadow-card-matched:     0 6px 0 0 #0D8F63, 0 10px 20px 2px rgba(34,217,160,0.35);
+  --shadow-card-pressed:     0 2px 0 0 #1A2499;
+  --shadow-button-primary:   0 5px 0 0 #B33A14;
+  --shadow-button-secondary: 0 5px 0 0 #1A2499;
+  --shadow-panel:            0 8px 32px 0 rgba(28,22,64,0.12), 0 2px 8px 0 rgba(28,22,64,0.06);
+  --shadow-celebration-glow: 0 0 32px 8px rgba(255,213,62,0.6), 0 0 64px 16px rgba(249,107,63,0.3);
+
+  /* Animation */
+  --duration-instant: 80ms;  --duration-fast: 150ms; --duration-normal: 300ms;
+  --duration-slow: 500ms;    --duration-xslow: 800ms;
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in:      cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:     cubic-bezier(0, 0, 0.2, 1);
+  --stagger-delay: 60ms;
+}
+
+/* ─── DARK MODE ──────────────────────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg-page:           #13111F;
+    --color-bg-surface:        #1E1B30;
+    --color-bg-surface-raised: #252140;
+    --color-bg-overlay:        #0A0820;
+    --color-text-primary:      #F0EEF8;
+    --color-text-secondary:    #A09BBF;
+    --color-text-disabled:     #5E5880;
+    --color-border-default:    #2E2952;
+    --color-border-strong:     #443F66;
+  }
+}
+
+.dark {
+  --color-bg-page:           #13111F;
+  --color-bg-surface:        #1E1B30;
+  --color-bg-surface-raised: #252140;
+  --color-bg-overlay:        #0A0820;
+  --color-text-primary:      #F0EEF8;
+  --color-text-secondary:    #A09BBF;
+  --color-text-disabled:     #5E5880;
+  --color-border-default:    #2E2952;
+  --color-border-strong:     #443F66;
+}
+
+/* ─── REDUCED MOTION ─────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0.01ms; --duration-fast: 0.01ms;
+    --duration-normal:  0.01ms; --duration-slow: 0.01ms;
+    --duration-xslow:   0.01ms; --stagger-delay: 0ms;
+  }
+}
+
+.reduce-motion,
+.reduce-motion * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* ─── BASE RESET ─────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-page);
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+button,
+[role="button"] {
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+[role="button"]:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-border-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+img, svg, canvas { display: block; max-width: 100%; }
+
+/* ─── TYPOGRAPHY UTILITIES ───────────────────────────────────────────────── */
+.font-display  { font-family: var(--font-display); }
+.font-body     { font-family: var(--font-body); }
+.font-numeric  { font-family: var(--font-numeric); }
+
+.text-display-xl { font-family: var(--font-display); font-weight: 800; font-size: 72px; line-height: 1.1; }
+.text-display-lg { font-family: var(--font-display); font-weight: 800; font-size: 56px; line-height: 1.15; }
+.text-display-md { font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: 1.2; }
+.text-heading-lg { font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 1.25; }
+.text-heading-md { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.3; }
+.text-heading-sm { font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 1.35; }
+.text-heading-xs { font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 1.4; }
+.text-body-lg    { font-family: var(--font-body); font-weight: 400; font-size: 18px; line-height: 1.55; }
+.text-body-md    { font-family: var(--font-body); font-weight: 400; font-size: 16px; line-height: 1.5; }
+.text-body-sm    { font-family: var(--font-body); font-weight: 500; font-size: 14px; line-height: 1.5; }
+.text-label      { font-family: var(--font-body); font-weight: 500; font-size: 12px; line-height: 1.4; letter-spacing: 0.01em; }
+.text-numeric    { font-family: var(--font-numeric); font-weight: 700; font-size: 24px; line-height: 1.2; }
+.text-numeric-lg { font-family: var(--font-numeric); font-weight: 700; font-size: 32px; line-height: 1.15; }
+.text-numeric-sm { font-family: var(--font-numeric); font-weight: 700; font-size: 18px; line-height: 1.25; }
