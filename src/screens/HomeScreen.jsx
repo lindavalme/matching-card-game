@@ -26,7 +26,7 @@ function DifficultyTile({ cols, rows, label, selected, onSelect }) {
   return (
     <button
       onClick={onSelect}
-      className={`flex-1 flex flex-col items-center gap-3 p-4 rounded-2xl border-4 transition-all duration-150 ${
+      className={`flex-1 flex flex-col items-center gap-3 p-4 min-h-28 rounded-2xl border-4 transition-all duration-150 ${
         selected
           ? 'border-coral-500 bg-coral-50'
           : 'border-charcoal-100 bg-white hover:border-charcoal-300'
@@ -58,25 +58,7 @@ export default function HomeScreen() {
       className="min-h-screen flex flex-col px-6 py-6"
       style={{ backgroundColor: 'var(--color-bg-page)' }}
     >
-      {/* Top bar — parent zone only */}
-      <div className="flex justify-end gap-3 mb-2">
-        <button
-          onClick={() => navigate('leaderboard')}
-          className="w-10 h-10 flex items-center justify-center rounded-xl text-xl text-charcoal-400 hover:bg-charcoal-100 transition-colors"
-          aria-label="Leaderboard"
-        >
-          🏆
-        </button>
-        <button
-          onClick={() => navigate('settings')}
-          className="w-10 h-10 flex items-center justify-center rounded-xl text-xl text-charcoal-400 hover:bg-charcoal-100 transition-colors"
-          aria-label="Settings"
-        >
-          ⚙️
-        </button>
-      </div>
-
-      {/* Title */}
+      {/* Title + content */}
       <div className="flex-1 flex flex-col items-center justify-center gap-8">
         <h1
           className="text-display-lg text-indigo-500 text-center"
@@ -86,7 +68,7 @@ export default function HomeScreen() {
         </h1>
 
         {/* Difficulty selector */}
-        <div className="flex gap-3 w-full max-w-xs">
+        <div className="flex gap-3 w-full">
           <DifficultyTile
             cols={3} rows={3}
             label="Baby Bear 🐻"
@@ -107,7 +89,7 @@ export default function HomeScreen() {
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
           whileTap={{ scale: 0.96 }}
           onClick={handlePlay}
-          className="w-full max-w-xs py-6 bg-coral-500 text-white rounded-3xl text-4xl font-extrabold shadow-btn-primary active:translate-y-1"
+          className="w-full py-6 bg-coral-500 text-white rounded-3xl text-4xl font-extrabold shadow-btn-primary active:translate-y-1"
           style={{ fontFamily: 'var(--font-display)' }}
           aria-label="Play"
         >
@@ -121,6 +103,24 @@ export default function HomeScreen() {
           style={{ fontFamily: 'var(--font-body)' }}
         >
           Change theme
+        </button>
+      </div>
+
+      {/* Parent bar — muted, bottom of screen */}
+      <div className="flex justify-center gap-8 py-3">
+        <button
+          onClick={() => navigate('leaderboard')}
+          className="w-11 h-11 flex items-center justify-center text-charcoal-300 hover:text-charcoal-400 transition-colors text-xl"
+          aria-label="Leaderboard"
+        >
+          🏆
+        </button>
+        <button
+          onClick={() => navigate('settings')}
+          className="w-11 h-11 flex items-center justify-center text-charcoal-300 hover:text-charcoal-400 transition-colors text-xl"
+          aria-label="Settings"
+        >
+          ⚙️
         </button>
       </div>
     </div>

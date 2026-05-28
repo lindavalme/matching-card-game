@@ -8,7 +8,7 @@ function Tab({ label, active, onClick }) {
   return (
     <button
       onClick={onClick}
-      className={`flex-1 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+      className={`flex-1 py-3 rounded-xl text-sm font-semibold transition-all ${
         active
           ? 'bg-indigo-500 text-white shadow-btn-secondary'
           : 'text-charcoal-400 hover:text-charcoal-600'
@@ -31,7 +31,7 @@ export default function LeaderboardScreen() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg-page)' }}>
       {/* Header */}
-      <header className="flex items-center gap-3 px-4 py-4 border-b border-charcoal-100">
+      <header className="flex items-center gap-3 px-6 py-4 border-b border-charcoal-100">
         <button
           onClick={goBack}
           className="w-11 h-11 flex items-center justify-center rounded-xl text-charcoal-400 hover:bg-charcoal-100 transition-colors text-xl"
@@ -48,7 +48,7 @@ export default function LeaderboardScreen() {
       </header>
 
       {/* Tabs */}
-      <div className="flex gap-2 px-4 pt-4 pb-2">
+      <div className="flex gap-2 px-6 pt-4 pb-2">
         <Tab label="Baby Bear 🐻" active={tab === 'easy'} onClick={() => setTab('easy')} />
         <Tab label="Big Bear 🐻"  active={tab === 'hard'} onClick={() => setTab('hard')} />
       </div>
@@ -71,14 +71,14 @@ export default function LeaderboardScreen() {
           </p>
           <button
             onClick={() => navigate('home')}
-            className="mt-2 px-6 py-3 bg-coral-500 text-white rounded-xl font-bold shadow-btn-primary"
+            className="mt-2 px-6 py-4 bg-coral-500 text-white rounded-xl font-bold shadow-btn-primary"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             Play Now
           </button>
         </div>
       ) : (
-        <ol className="flex-1 px-4 py-2 space-y-1" aria-label={`${tab === 'easy' ? 'Baby Bear' : 'Big Bear'} leaderboard`}>
+        <ol className="flex-1 px-6 py-2 space-y-1 overflow-hidden" aria-label={`${tab === 'easy' ? 'Baby Bear' : 'Big Bear'} leaderboard`}>
           {entries.map((entry, i) => {
             const isYou = lastResult?.timestamp === entry.timestamp
             return (
@@ -87,10 +87,10 @@ export default function LeaderboardScreen() {
                 initial={{ opacity: 0, x: -8 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.04 }}
-                className={`flex items-center gap-3 py-3 px-3 rounded-xl transition-colors ${
+                className={`flex items-center gap-3 py-3 rounded-xl transition-colors ${
                   isYou
-                    ? 'border-l-4 border-coral-500 bg-coral-50 pl-2'
-                    : 'bg-white'
+                    ? 'border-l-4 border-coral-500 bg-coral-50 pr-3 pl-3'
+                    : 'bg-white pr-3 pl-4'
                 }`}
               >
                 <span

@@ -5,12 +5,15 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
 
   return (
     <motion.div
-      className="w-24 h-24 relative"
+      className="w-full aspect-square relative"
       style={{ perspective: '800px' }}
       whileHover={!showFront ? { scale: 1.06 } : {}}
-      animate={isMismatched ? { x: [-8, 8, -6, 6, 0] } : { x: 0 }}
+      animate={isMismatched
+        ? { x: [-14, 14, -10, 10, -6, 6, 0], backgroundColor: ['#FECACA', '#FECACA', 'transparent'] }
+        : { x: 0, backgroundColor: 'transparent' }
+      }
       transition={isMismatched
-        ? { duration: 0.35, ease: 'easeInOut' }
+        ? { duration: 0.45, ease: 'easeInOut' }
         : { type: 'spring', stiffness: 300, damping: 20 }
       }
     >

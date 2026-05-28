@@ -5,7 +5,7 @@ import useGameStore from '../store/gameStore.js'
 function SectionHeader({ title }) {
   return (
     <h2
-      className="text-xs font-semibold uppercase tracking-widest text-charcoal-400 mb-3"
+      className="text-xs font-semibold uppercase tracking-widest text-charcoal-400 mb-3 px-4"
       style={{ fontFamily: 'var(--font-body)' }}
     >
       {title}
@@ -65,7 +65,7 @@ function DifficultySelector({ value, onChange }) {
           key={opt.id}
           onClick={() => onChange(opt.id)}
           aria-pressed={value === opt.id}
-          className={`flex-1 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+          className={`flex-1 py-3 rounded-xl text-sm font-semibold transition-all ${
             value === opt.id
               ? 'bg-indigo-500 text-white shadow-btn-secondary'
               : 'bg-white text-charcoal-500 border-2 border-charcoal-100 hover:border-charcoal-300'
@@ -92,7 +92,7 @@ export default function SettingsScreen() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg-page)' }}>
       {/* Header */}
-      <header className="flex items-center gap-3 px-4 py-4 border-b border-charcoal-100">
+      <header className="flex items-center gap-3 px-6 py-4 border-b border-charcoal-100">
         <button
           onClick={goBack}
           className="w-11 h-11 flex items-center justify-center rounded-xl text-charcoal-400 hover:bg-charcoal-100 transition-colors text-xl"
@@ -108,7 +108,7 @@ export default function SettingsScreen() {
         </h1>
       </header>
 
-      <main className="flex-1 px-4 py-6 space-y-8 overflow-y-auto pb-12">
+      <main className="flex-1 px-6 py-6 space-y-8 overflow-y-auto pb-12">
         {/* Gameplay */}
         <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}>
           <SectionHeader title="Gameplay" />

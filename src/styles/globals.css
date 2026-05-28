@@ -254,21 +254,6 @@
   --stagger-delay: 60ms;
 }
 
-/* ─── DARK MODE ──────────────────────────────────────────────────────────── */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg-page:           #13111F;
-    --color-bg-surface:        #1E1B30;
-    --color-bg-surface-raised: #252140;
-    --color-bg-overlay:        #0A0820;
-    --color-text-primary:      #F0EEF8;
-    --color-text-secondary:    #A09BBF;
-    --color-text-disabled:     #5E5880;
-    --color-border-default:    #2E2952;
-    --color-border-strong:     #443F66;
-  }
-}
-
 .dark {
   --color-bg-page:           #13111F;
   --color-bg-surface:        #1E1B30;

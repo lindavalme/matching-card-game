@@ -18,7 +18,7 @@ export default function TapToStartScreen() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg-page)' }}>
       {/* Back button */}
-      <div className="px-4 pt-4">
+      <div className="px-6 pt-6">
         <button
           onClick={goBack}
           className="w-11 h-11 flex items-center justify-center rounded-xl text-charcoal-400 hover:bg-charcoal-100 transition-colors text-xl"

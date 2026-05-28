@@ -47,7 +47,7 @@ export default function ThemeSelectorScreen() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg-page)' }}>
       {/* Header */}
-      <header className="flex items-center gap-3 px-4 py-4 border-b border-charcoal-100">
+      <header className="flex items-center gap-3 px-6 py-4 border-b border-charcoal-100">
         <button
           onClick={goBack}
           className="w-11 h-11 flex items-center justify-center rounded-xl text-charcoal-400 hover:bg-charcoal-100 transition-colors text-xl"
@@ -63,7 +63,7 @@ export default function ThemeSelectorScreen() {
         </h1>
       </header>
 
-      <main className="flex-1 px-4 py-6 flex flex-col gap-4">
+      <main className="flex-1 px-6 py-6 flex flex-col gap-4">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}

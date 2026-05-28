@@ -70,7 +70,7 @@ export default function ColorPickerScreen() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg-page)' }}>
       {/* Header */}
-      <header className="flex items-center gap-3 px-4 py-4 border-b border-charcoal-100">
+      <header className="flex items-center gap-3 px-6 py-4 border-b border-charcoal-100">
         <button
           onClick={goBack}
           className="w-11 h-11 flex items-center justify-center rounded-xl text-charcoal-400 hover:bg-charcoal-100 transition-colors text-xl"
@@ -86,7 +86,7 @@ export default function ColorPickerScreen() {
         </h1>
       </header>
 
-      <main className="flex-1 px-4 py-6 space-y-6 overflow-y-auto pb-24">
+      <main className="flex-1 px-6 py-6 space-y-6 overflow-y-auto pb-24">
         {/* Live preview */}
         <section>
           <p
@@ -201,10 +201,10 @@ export default function ColorPickerScreen() {
       </main>
 
       {/* Save button — fixed to bottom */}
-      <div className="fixed bottom-0 left-0 right-0 px-4 pb-6 pt-3 bg-gradient-to-t from-cream-100 to-transparent">
+      <div className="fixed bottom-0 left-0 right-0 px-6 pb-6 pt-3 bg-gradient-to-t from-cream-100 to-transparent">
         <button
           onClick={handleSave}
-          className="w-full py-4 bg-coral-500 text-white rounded-2xl text-xl font-bold shadow-btn-primary"
+          className="w-full py-5 bg-coral-500 text-white rounded-2xl text-xl font-bold shadow-btn-primary"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           Save Theme

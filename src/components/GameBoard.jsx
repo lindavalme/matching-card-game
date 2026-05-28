@@ -98,32 +98,33 @@ export default function GameBoard() {
     <div className="relative min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg-page)' }}>
       {/* Header */}
       <header className="flex items-center justify-between px-6 py-4 border-b border-charcoal-100">
-        <button
-          onClick={pause}
-          className="w-11 h-11 flex items-center justify-center rounded-xl text-charcoal-400 hover:bg-charcoal-100 transition-colors text-xl"
-          aria-label="Pause game"
-        >
-          ⏸
-        </button>
-
         {difficulty === 'easy' ? (
           <StarProgress filled={starsFilled} />
         ) : (
           <div className="flex gap-4">
-            <span className="text-sm text-charcoal-500" style={{ fontFamily: 'var(--font-numeric)' }}>
+            <span className="text-base text-charcoal-500" style={{ fontFamily: 'var(--font-numeric)' }}>
               👟 {moves}
             </span>
-            <span className="text-sm text-charcoal-500" style={{ fontFamily: 'var(--font-numeric)' }}>
+            <span className="text-base text-charcoal-500" style={{ fontFamily: 'var(--font-numeric)' }}>
               ⏱ {formatTime(timer)}
             </span>
           </div>
         )}
+
+        <button
+          onClick={pause}
+          className="w-11 h-11 flex flex-col items-center justify-center rounded-xl text-charcoal-400 hover:bg-charcoal-100 transition-colors"
+          aria-label="Pause (parent)"
+        >
+          <span className="text-xl leading-none">⏸</span>
+          <span className="text-xs text-charcoal-400 leading-none mt-0.5" style={{ fontFamily: 'var(--font-body)' }}>Pause</span>
+        </button>
       </header>
 
       {/* Grid */}
-      <main className="flex-1 flex items-center justify-center p-6">
+      <main className="flex-1 min-h-0 flex items-center justify-center px-4 py-3">
         {grid.length > 0 ? (
-          <div ref={gridRef} className={`grid ${gridCols} gap-4`}>
+          <div ref={gridRef} className={`grid ${gridCols} gap-3 w-full max-w-xs`}>
             {grid.map((card, index) => (
               <Card
                 key={card.id}

@@ -9,7 +9,7 @@ import { getSuggestion } from '../utils/adaptiveDifficulty.js'
 
 function StatCard({ label, value }) {
   return (
-    <div className="flex flex-col items-center gap-1 py-3 px-2 bg-white rounded-2xl shadow-soft flex-1">
+    <div className="flex flex-col items-center gap-1 py-3 px-4 bg-white rounded-2xl shadow-soft flex-1">
       <span
         className="text-xs text-charcoal-400"
         style={{ fontFamily: 'var(--font-body)' }}
@@ -61,10 +61,21 @@ export default function WinScreen() {
           initial={{ scale: 0.5, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ type: 'spring', stiffness: 260, damping: 14 }}
-          className="text-7xl text-center select-none"
+          className="text-8xl text-center select-none"
           aria-hidden="true"
         >
           🎉🐶✨
+        </motion.div>
+
+        {/* Theme emoji row */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.3, duration: 0.4 }}
+          className="text-3xl text-center select-none flex gap-3"
+          aria-hidden="true"
+        >
+          {theme.cards.slice(0, 4).map((e, i) => <span key={i}>{e}</span>)}
         </motion.div>
 
         {/* Headline */}
@@ -72,7 +83,7 @@ export default function WinScreen() {
           initial={{ y: 16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.2, duration: 0.4 }}
-          className="text-display-md text-coral-500 text-center"
+          className="text-display-lg text-coral-500 text-center"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           You Win!
@@ -91,11 +102,11 @@ export default function WinScreen() {
           </motion.div>
         )}
 
-        {/* Stat cards */}
+        {/* Stat cards — fade in after 3 s so celebration lands first */}
         <motion.div
-          initial={{ y: 16, opacity: 0 }}
+          initial={{ y: 12, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.4, duration: 0.4 }}
+          transition={{ delay: 3, duration: 0.5 }}
           className="flex gap-3 w-full"
         >
           <StatCard label="⏱ Time"  value={formatTime(result.time)} />
@@ -132,7 +143,7 @@ export default function WinScreen() {
             <div className="flex gap-2 shrink-0">
               <button
                 onClick={() => navigateFresh('tap-to-start', { difficulty: suggestion === 'harder' ? 'hard' : 'easy' })}
-                className="px-3 py-1.5 bg-indigo-500 text-white rounded-xl text-xs font-bold"
+                className="px-4 py-2 bg-indigo-500 text-white rounded-xl text-xs font-bold"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 Try it!
@@ -157,17 +168,24 @@ export default function WinScreen() {
         >
           <button
             onClick={() => navigate('leaderboard')}
-            className="flex-1 py-3 border-2 border-charcoal-200 rounded-xl text-sm font-semibold text-charcoal-600 hover:border-indigo-300 transition-colors"
+            className="flex-1 py-4 border-2 border-charcoal-200 rounded-xl text-sm font-semibold text-charcoal-600 hover:border-indigo-300 transition-colors"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             View Scores
           </button>
           <button
             onClick={() => navigate('theme-selector')}
-            className="flex-1 py-3 border-2 border-charcoal-200 rounded-xl text-sm font-semibold text-charcoal-600 hover:border-indigo-300 transition-colors"
+            className="flex-1 py-4 border-2 border-charcoal-200 rounded-xl text-sm font-semibold text-charcoal-600 hover:border-indigo-300 transition-colors"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             Change Theme
+          </button>
+          <button
+            onClick={() => navigate('home')}
+            className="flex-1 py-4 border-2 border-charcoal-200 rounded-xl text-sm font-semibold text-charcoal-600 hover:border-indigo-300 transition-colors"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            🏠 Home
           </button>
         </motion.div>
       </main>
