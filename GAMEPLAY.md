@@ -14,9 +14,9 @@ Pairzy is a single-player memory card game. Cards are placed face-down in a grid
 
 | Level | Name | Grid | Pairs | Stats Shown |
 |---|---|---|---|---|
-| Easy | Baby Bear 🐻 | 3×4 (12 cards) | 6 | Star progress only |
-| Hard | Mama Bear 🐻 | 4×4 (16 cards) | 8 | Moves + Timer |
-| Hardest | Papa Bear 🐻 | 4×6 (24 cards) | 12 | Moves + Timer |
+| Easy | Baby 🐻 | 3×4 (12 cards) | 6 | Star progress only |
+| Hard | Mama 🐻 | 4×4 (16 cards) | 8 | Moves + Timer |
+| Hardest | Papa 🐻 | 4×6 (24 cards) | 12 | Moves + Timer |
 
 ### Choosing Difficulty
 Difficulty is selected on the Home Screen before each game via visual grid previews. The last-used difficulty is saved and pre-selected on the next visit.
@@ -35,13 +35,13 @@ Difficulty is selected on the Home Screen before each game via visual grid previ
 
 ## Progress Indicators
 
-### Easy Mode (Baby Bear)
+### Easy Mode (Baby)
 No moves or timer shown. Instead, a 3-star progress indicator (★★★) fills at the top:
 - 1st star: 2 pairs matched
 - 2nd star: 4 pairs matched
 - 3rd star: all 6 pairs matched (game complete)
 
-### Hard and Hardest Modes (Mama Bear / Papa Bear)
+### Hard and Hardest Modes (Mama / Papa)
 A persistent stats bar shows:
 - Moves counter
 - Elapsed time (starts when grid appears, pauses with Escape, stops on win)
@@ -57,13 +57,13 @@ The timer counts whole seconds and is stored as an integer in game state.
 - **Stops** automatically when the last pair is matched.
 - **Resets** to 0 when a new game begins.
 
-The final elapsed time is used in the score formula and saved to the Leaderboard. The timer is only visible during Hard and Hardest modes — Easy mode (Baby Bear) shows the star progress indicator instead.
+The final elapsed time is used in the score formula and saved to the Leaderboard. The timer is only visible during Hard and Hardest modes — Easy mode (Baby) shows the star progress indicator instead.
 
 ---
 
 ## Leaderboard
 
-- Top 10 entries stored per difficulty level (Baby Bear / Mama Bear / Papa Bear), persisted in localStorage.
+- Top 10 entries stored per difficulty level (Baby / Mama / Papa), persisted in localStorage.
 - Sort order: **fewest moves first**, fastest time as tiebreaker. No composite score — Moves and Time are the only metrics.
 - The current session's row is highlighted with a coral left accent bar.
 - Empty state shows a large 🏆 and a "Play Now" prompt.

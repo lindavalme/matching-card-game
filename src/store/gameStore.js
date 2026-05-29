@@ -129,8 +129,6 @@ const useGameStore = create(
         if (get().gameState === 'paused') set({ gameState: 'playing' })
       },
 
-      setPendingDifficulty: (difficulty) => set({ difficulty }),
-
       resetGame: () =>
         set({ gameState: 'idle', grid: [], flipped: [], matched: [], mismatched: [], moves: 0, timer: 0 }),
 

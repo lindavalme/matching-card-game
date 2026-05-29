@@ -70,9 +70,9 @@ palette, typography, spacing, shape language, and aesthetic direction.
   - Particle reference (visual shape reference for confetti/star effects)
 
 #### Page 2: Screens
-1. Game Board — 3×4 layout (Easy / Baby Bear)
-2. Game Board — 4×4 layout (Hard / Mama Bear)
-3. Game Board — 4×6 layout (Hardest / Papa Bear)
+1. Game Board — 3×4 layout (Easy / Baby)
+2. Game Board — 4×4 layout (Hard / Mama)
+3. Game Board — 4×6 layout (Hardest / Papa)
 4. Theme Selector (Animals + Custom Color options)
 5. Custom Color Picker (primary + secondary color selection)
 6. Win / Celebration Screen
@@ -90,7 +90,7 @@ palette, typography, spacing, shape language, and aesthetic direction.
 
 ### Gameplay
 - Animals theme with emoji cards: 🐶 🐱 🐰 🐻 🦊 🐼 🐸 🐯
-- 3×4 grid (Easy / Baby Bear), 4×4 grid (Hard / Mama Bear), 4×6 grid (Hardest / Papa Bear)
+- 3×4 grid (Easy / Baby), 4×4 grid (Hard / Mama), 4×6 grid (Hardest / Papa)
 - Card flip mechanic (flip two, check for match, flip back or lock matched)
 - Move counter and session timer
 
@@ -276,15 +276,14 @@ The app is named **Pairzy**. All references to "Pudding Parade" or any earlier g
 The app has exactly these screens in this order:
 
 1. Home Screen
-2. Tap-to-Start Screen
-3. Game Board (3×4 — Easy / Baby Bear)
-4. Game Board (4×4 — Hard / Mama Bear)
-5. Game Board (4×6 — Hardest / Papa Bear)
-6. Win Screen
-7. Leaderboard (populated + empty state)
-8. Theme Selector (main flow — curated themes only)
-9. Settings (parent zone)
-10. Custom Color Picker (accessible from Settings only)
+2. Game Board (3×4 — Easy / Baby)
+3. Game Board (4×4 — Hard / Mama)
+4. Game Board (4×6 — Hardest / Papa)
+5. Win Screen
+6. Leaderboard (populated + empty state)
+7. Theme Selector (main flow — curated themes only)
+8. Settings (parent zone)
+9. Custom Color Picker (accessible from Settings only)
 
 ### Navigation Architecture
 
@@ -292,7 +291,7 @@ The app has exactly these screens in this order:
 - Every screen except Home has a back button (← top left, 44×44px minimum).
 - Settings and Leaderboard accessible only via small parent-zone icons (⚙️ 🏆) in top corner of Home screen — not prominent in main child-facing flow.
 - Custom Color Picker accessible from Settings only, never from main game flow.
-- Win Screen → Play Again loops to Tap-to-Start.
+- Win Screen → Play Again starts a new game at the same difficulty.
 - Win Screen → View Scores navigates to Leaderboard.
 - Win Screen → Change Theme navigates to Theme Selector.
 - Theme Selector also accessible from Home (secondary CTA).
@@ -301,27 +300,18 @@ The app has exactly these screens in this order:
 
 - Dominant element: oversized Play button (~40% screen visual weight), coral, Baloo 2 ExtraBold, bounce/pulse animation, "Play! 🐾"
 - Difficulty selection: visual grid previews (not text labels) with animal tier names:
-  - Easy = "Baby Bear 🐻" (shows 3×4 grid)
-  - Hard = "Mama Bear 🐻" (shows 4×4 grid)
-  - Hardest = "Papa Bear 🐻" (shows 4×6 grid)
+  - Easy = "Baby 🐻" (shows 3×4 grid)
+  - Hard = "Mama 🐻" (shows 4×4 grid)
+  - Hardest = "Papa 🐻" (shows 4×6 grid)
 - Parent zone: small ⚙️ and 🏆 icons in top corner only
 - Warm cream background
 - No reading required; toddler can operate independently
-
-### Tap-to-Start Screen
-
-- Replaces countdown (no 3-2-1 timer — creates anxiety for toddlers)
-- Full-screen tap target: "Let's Go! 🐾" in Baloo 2 ExtraBold
-- Shows selected difficulty (Baby Bear / Mama Bear / Papa Bear) above CTA
-- Tapping anywhere starts game
-- Warm cream background
 
 ### Game Board — Stats & Progress
 
 - Easy / 3×4 mode: no stats bar. Replace with 3-star progress indicator (★★★) at top — one star fills per 2 pairs matched (6 pairs total = 3 stars). Only progress feedback during play.
 - Hard / 4×4 mode: persistent stats bar shows exactly two elements: 👟 Moves and ⏱ Time only.
 - Score and Streak surface only as animated pop-up events on match — never in persistent bar.
-- Grid size label appears only on Tap-to-Start, then disappears.
 - No unlabeled progress bars; if shown, must be labeled (e.g. "6 of 8 pairs found").
 
 ### Card States
@@ -405,8 +395,8 @@ The app has exactly these screens in this order:
 
 - Tracks per session: accuracy %, avg time per match, error streaks
 - After each game, evaluates last 3 sessions:
-  - Accuracy > 85% + fast time → suggest "Ready for Mama Bear? 🐻" (or "Papa Bear? 🐻" if already on Hard)
-  - Accuracy < 50% → suggest "Want to try Baby Bear? 🐻"
+  - Accuracy > 85% + fast time → suggest "Ready for Mama? 🐻" (or "Papa? 🐻" if already on Hard)
+  - Accuracy < 50% → suggest "Want to try Baby? 🐻"
 - Non-intrusive suggestion on Win screen only, never forced
 - Performance history in localStorage across sessions
 

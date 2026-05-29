@@ -76,20 +76,20 @@ export default function HomeScreen() {
         {/* Difficulty selector */}
         <div className="flex gap-3 w-full">
           <DifficultyTile
-            cols={3} rows={3}
-            label="Baby Bear 🐻"
+            cols={3} rows={4}
+            label="Baby 🐻"
             selected={selectedDifficulty === 'easy'}
             onSelect={() => setSelectedDifficulty('easy')}
           />
           <DifficultyTile
             cols={4} rows={4}
-            label="Mama Bear 🐻"
+            label="Mama 🐻"
             selected={selectedDifficulty === 'hard'}
             onSelect={() => setSelectedDifficulty('hard')}
           />
           <DifficultyTile
             cols={4} rows={6}
-            label="Papa Bear 🐻"
+            label="Papa 🐻"
             selected={selectedDifficulty === 'hardest'}
             onSelect={() => setSelectedDifficulty('hardest')}
           />

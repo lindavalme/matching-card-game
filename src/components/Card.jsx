@@ -50,7 +50,7 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
           }}
           className={`absolute inset-0 flex items-center justify-center rounded-2xl select-none ${
             isMatched
-              ? 'text-5xl bg-mint-100 border-4 border-mint-500 shadow-card-matched card-matched-shimmer overflow-hidden relative'
+              ? 'text-5xl bg-mint-100 border-4 border-mint-500 shadow-card-matched card-matched-shimmer overflow-hidden'
               : 'text-4xl bg-white border-4 shadow-coral-tinted'
           }`}
           style={{

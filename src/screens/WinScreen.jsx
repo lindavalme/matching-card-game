@@ -95,18 +95,18 @@ export default function WinScreen() {
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.35, type: 'spring', stiffness: 300 }}
-            className="px-4 py-1.5 bg-lemon-400 text-charcoal-900 rounded-full text-sm font-bold shadow-soft"
+            className="px-4 py-1.5 bg-lemon-400 dark:bg-lemon-300 text-charcoal-900 rounded-full text-sm font-bold shadow-soft"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             New High Score! ⭐
           </motion.div>
         )}
 
-        {/* Stat cards — fade in after 3 s so celebration lands first */}
+        {/* Stat cards */}
         <motion.div
           initial={{ y: 12, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 3, duration: 0.5 }}
+          transition={{ delay: 1.8, duration: 0.4 }}
           className="flex gap-3 w-full"
         >
           <StatCard label="⏱ Time"  value={formatTime(result.time)} />
@@ -131,7 +131,7 @@ export default function WinScreen() {
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.5, duration: 0.4 }}
+            transition={{ delay: 1.2, duration: 0.4 }}
             className="w-full flex items-center justify-between gap-3 px-4 py-3 bg-indigo-50 border-2 border-indigo-200 rounded-2xl"
           >
             <span className="text-sm text-indigo-700 font-semibold" style={{ fontFamily: 'var(--font-display)' }}>
@@ -164,11 +164,11 @@ export default function WinScreen() {
           </motion.div>
         )}
 
-        {/* Secondary CTAs — fade in after 3 s so celebration lands first */}
+        {/* Secondary CTAs */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 3, duration: 0.5 }}
+          transition={{ delay: 1.8, duration: 0.4 }}
           className="flex gap-3 w-full"
         >
           <button

@@ -116,6 +116,15 @@ export default function GameBoard() {
     <div className="relative min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg-page)' }}>
       {/* Header */}
       <header className="flex items-center justify-between px-6 py-5 border-b border-charcoal-100 dark:border-charcoal-700">
+        <button
+          onClick={pause}
+          className="w-12 h-12 flex flex-col items-center justify-center rounded-xl bg-charcoal-50 dark:bg-charcoal-800 text-charcoal-600 dark:text-charcoal-300 hover:bg-charcoal-100 transition-colors"
+          aria-label="Pause (parent)"
+        >
+          <span className="text-xl leading-none">⏸</span>
+          <span className="text-xs text-charcoal-500 dark:text-charcoal-300 leading-none mt-0.5" style={{ fontFamily: 'var(--font-body)' }}>Pause</span>
+        </button>
+
         {difficulty === 'easy' ? (
           <div className="bg-charcoal-50 dark:bg-charcoal-800 rounded-xl px-4 py-2">
             <StarProgress filled={starsFilled} />
@@ -126,15 +135,6 @@ export default function GameBoard() {
             <StatChip label="Time" value={formatTime(timer)} />
           </div>
         )}
-
-        <button
-          onClick={pause}
-          className="w-12 h-12 flex flex-col items-center justify-center rounded-xl bg-charcoal-50 dark:bg-charcoal-800 text-charcoal-600 dark:text-charcoal-300 hover:bg-charcoal-100 transition-colors"
-          aria-label="Pause (parent)"
-        >
-          <span className="text-xl leading-none">⏸</span>
-          <span className="text-xs text-charcoal-500 dark:text-charcoal-300 leading-none mt-0.5" style={{ fontFamily: 'var(--font-body)' }}>Pause</span>
-        </button>
       </header>
 
       {/* Grid */}

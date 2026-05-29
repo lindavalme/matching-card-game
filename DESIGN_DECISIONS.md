@@ -143,9 +143,9 @@ Space Mono Bold inside badges ensures consistent width as values update.
 ### Mobile-First, 390×844
 
 All screens designed at 390×844 (iPhone 14). The grid math works out to:
-- **3×4 (Baby Bear / Easy):** ~104px cards × 3 + 12px gaps × 2 = 336px → 27px margins each side
-- **4×4 (Mama Bear / Hard):** ~78px cards × 4 + 10px gaps × 3 = 342px → 24px margins each side
-- **4×6 (Papa Bear / Hardest):** ~78px cards × 4 + 8px gaps × 3 = 336px → 27px margins each side
+- **3×4 (Baby / Easy):** ~104px cards × 3 + 12px gaps × 2 = 336px → 27px margins each side
+- **4×4 (Mama / Hard):** ~78px cards × 4 + 10px gaps × 3 = 342px → 24px margins each side
+- **4×6 (Papa / Hardest):** ~78px cards × 4 + 8px gaps × 3 = 336px → 27px margins each side
 
 All card sizes meet or exceed the 60px minimum tap target from the brief.
 
@@ -153,9 +153,9 @@ All card sizes meet or exceed the 60px minimum tap target from the brief.
 
 | # | Screen | Purpose |
 |---|--------|---------|
-| 01 | Game Board 3×4 | Core gameplay — Baby Bear (Easy) |
-| 02 | Game Board 4×4 | Core gameplay — Mama Bear (Hard) |
-| 03 | Game Board 4×6 | Core gameplay — Papa Bear (Hardest) |
+| 01 | Game Board 3×4 | Core gameplay — Baby (Easy) |
+| 02 | Game Board 4×4 | Core gameplay — Mama (Hard) |
+| 03 | Game Board 4×6 | Core gameplay — Papa (Hardest) |
 | 04 | Theme Selector | Choose Animals or Custom Color |
 | 05 | Custom Color Picker | Color wheel + presets + live preview |
 | 06 | Win / Celebration | Reward moment — highest emotional payoff |
@@ -327,7 +327,7 @@ The fix was to eliminate the composite score rather than align it with rank. The
 
 **Sort by moves, not score** — the leaderboard ranks by `moves ASC`, with `time ASC` as the tiebreaker, even though a numeric score is calculated and displayed. This is an intentional divergence. A 6-year-old understands "fewer moves = better" immediately and directly. A composite score is opaque — why did a 12-move game in 2 minutes beat a 13-move game in 30 seconds? Moves first makes the ranking legible to the game's primary audience.
 
-**Separate boards per difficulty** — Baby Bear, Mama Bear, and Papa Bear each have their own top-10 list. The grids are different sizes (6 pairs vs 8 pairs vs 12 pairs), so scores are not directly comparable. A 900 on Baby Bear required far less work than a 900 on Papa Bear. Mixing them would either inflate Easy scores or discourage Hardest players.
+**Separate boards per difficulty** — Baby, Mama, and Papa each have their own top-10 list. The grids are different sizes (6 pairs vs 8 pairs vs 12 pairs), so scores are not directly comparable. A 900 on Baby required far less work than a 900 on Papa. Mixing them would either inflate Easy scores or discourage Hardest players.
 
 **Top 10 cap** — each board stores exactly the top 10 entries. localStorage space is finite, and an unbounded archive creates no gameplay value — a player motivated to beat their own record cares about rank, not history. Slicing to 10 keeps the board scannable at a glance.
 
@@ -343,11 +343,11 @@ The algorithm evaluates the last 3 sessions at the current difficulty level and 
 
 **Accuracy, not score** — the metric is `pairsFound / totalMoves`, which measures matching efficiency: how often the player's second flip was the right one. A player who blazes through the grid guessing randomly will have low accuracy even with a fast time. A player who plays carefully and slowly can have high accuracy with a high time. Accuracy isolates the memory skill being developed; score conflates it with speed.
 
-**"Suggest harder" thresholds: accuracy > 85% AND avgTimePerMatch < 8s** — 85% accuracy means near-perfect recall across a full game. At 6 pairs (Baby Bear), 85% means at most 1 avoidable mismatch. The time condition (8 seconds per match on average) gates out players who are accurate but very slow — slow accuracy might mean the child is thinking hard, not that the difficulty is genuinely too easy. Both conditions must be true simultaneously to avoid false promotions from lucky games.
+**"Suggest harder" thresholds: accuracy > 85% AND avgTimePerMatch < 8s** — 85% accuracy means near-perfect recall across a full game. At 6 pairs (Baby), 85% means at most 1 avoidable mismatch. The time condition (8 seconds per match on average) gates out players who are accurate but very slow — slow accuracy might mean the child is thinking hard, not that the difficulty is genuinely too easy. Both conditions must be true simultaneously to avoid false promotions from lucky games.
 
 **"Suggest easier" threshold: accuracy < 50%** — below 50% means the player is guessing more than remembering. The card grid has stopped functioning as a memory exercise and has become frustrating trial-and-error. This is a single-condition threshold (no time requirement) because struggling is unambiguous in a way that excelling is not.
 
-**Directional limits** — there is no "suggest harder" from Papa Bear (Hardest) and no "suggest easier" from Baby Bear (Easy). The algorithm is bounded by the three difficulty levels that exist. This prevents the system from suggesting impossible or non-existent difficulties.
+**Directional limits** — there is no "suggest harder" from Papa (Hardest) and no "suggest easier" from Baby (Easy). The algorithm is bounded by the three difficulty levels that exist. This prevents the system from suggesting impossible or non-existent difficulties.
 
 **Non-intrusive placement** — the suggestion is a single dismissible banner that appears on the Win Screen after a short delay, never during play. The player can ignore it, dismiss it, or tap to switch. It is never forced, never blocks the UI, and never appears more than once per game session.
 
@@ -355,7 +355,7 @@ The algorithm evaluates the last 3 sessions at the current difficulty level and 
 
 ## Accessibility Commitments
 
-- **Tap targets:** ~104px (Baby Bear / 3×4), ~78px (Mama Bear / 4×4), ≥60px (Papa Bear / 4×6). All meet the 60px minimum.
+- **Tap targets:** ~104px (Baby / 3×4), ~78px (Mama / 4×4), ≥60px (Papa / 4×6). All meet the 60px minimum.
 - **Contrast:** Primary text on page background = 14.8:1 (AAA). White on Indigo = 8.1:1 (AAA). Lemon on Indigo = 9.4:1 (AAA).
 - **State communication:** Never color alone. Each card state uses border weight + fill + optional badge.
 - **Motion:** All animations wrapped in `prefers-reduced-motion` check. Reduced motion replaces 3D flips with opacity transitions.

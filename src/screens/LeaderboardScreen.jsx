@@ -43,7 +43,7 @@ export default function LeaderboardScreen() {
           className="text-heading-md text-charcoal-900 dark:text-charcoal-100"
           style={{ fontFamily: 'var(--font-display)' }}
         >
-          Scores 🏆
+          🏆 Scores
         </h1>
       </header>
 

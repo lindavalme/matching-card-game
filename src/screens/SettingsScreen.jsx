@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { motion } from 'framer-motion'
 import useNavigationStore from '../store/navigationStore.js'
 import useGameStore from '../store/gameStore.js'
@@ -58,9 +59,9 @@ function DifficultySelector({ value, onChange }) {
   return (
     <div className="flex gap-2 py-2">
       {[
-        { id: 'easy',    label: 'Baby Bear 🐻' },
-        { id: 'hard',    label: 'Mama Bear 🐻' },
-        { id: 'hardest', label: 'Papa Bear 🐻' },
+        { id: 'easy',    label: 'Baby 🐻' },
+        { id: 'hard',    label: 'Mama 🐻' },
+        { id: 'hardest', label: 'Papa 🐻' },
       ].map(opt => (
         <button
           key={opt.id}
@@ -83,6 +84,7 @@ function DifficultySelector({ value, onChange }) {
 export default function SettingsScreen() {
   const { goBack, navigate } = useNavigationStore()
   const { settings, updateSettings, resetLeaderboard } = useGameStore()
+  const prevVolume = useRef(settings.volume > 0 ? settings.volume : 80)
 
   function handleResetLeaderboard() {
     if (window.confirm('Reset all leaderboard scores? This cannot be undone.')) {
@@ -105,7 +107,7 @@ export default function SettingsScreen() {
           className="text-heading-md text-charcoal-900 dark:text-charcoal-100"
           style={{ fontFamily: 'var(--font-display)' }}
         >
-          Settings ⚙️
+          ⚙️ Settings
         </h1>
       </header>
 
@@ -130,12 +132,29 @@ export default function SettingsScreen() {
           <SectionHeader title="Audio" />
           <div className="rounded-xl px-4 shadow-soft" style={{ backgroundColor: 'var(--color-bg-surface)' }}>
             <div className="py-4 px-5 flex items-center gap-4">
-              <span className="text-xl" aria-hidden="true">🔈</span>
+              <button
+                onClick={() => {
+                  if (settings.volume > 0) {
+                    prevVolume.current = settings.volume
+                    updateSettings({ volume: 0 })
+                  } else {
+                    updateSettings({ volume: prevVolume.current })
+                  }
+                }}
+                className="text-xl leading-none w-8 h-8 flex items-center justify-center rounded-lg hover:bg-charcoal-100 dark:hover:bg-charcoal-700 transition-colors"
+                aria-label={settings.volume === 0 ? 'Unmute' : 'Mute'}
+              >
+                {settings.volume === 0 ? '🔇' : '🔊'}
+              </button>
               <input
                 type="range"
                 min="0" max="100"
                 value={settings.volume}
-                onChange={e => updateSettings({ volume: Number(e.target.value) })}
+                onChange={e => {
+                  const v = Number(e.target.value)
+                  if (v > 0) prevVolume.current = v
+                  updateSettings({ volume: v })
+                }}
                 className="flex-1 accent-indigo-500"
                 aria-label={`Volume: ${settings.volume}%`}
               />
@@ -171,7 +190,7 @@ export default function SettingsScreen() {
                 className="flex items-center justify-between w-full text-left"
               >
                 <span className="text-body-md text-charcoal-800 dark:text-charcoal-100" style={{ fontFamily: 'var(--font-body)' }}>
-                  Custom Theme Colors 🎨
+                  Custom Colors
                 </span>
                 <span className="text-charcoal-400 text-lg">›</span>
               </button>
