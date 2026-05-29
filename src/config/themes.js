@@ -45,6 +45,44 @@ export const animalsTheme = {
 };
 
 // ---------------------------------------------------------------------------
+// NaNaBooBoo theme (Phase 1 — hardcoded Supabase URLs)
+// ---------------------------------------------------------------------------
+
+export const nanaboobooTheme = {
+  id: 'nanabooboo',
+  name: 'NaNaBooBoo',
+  emoji: '👧🏾',
+  faceType: 'image',
+  // Fill in each URL after uploading PNGs to the card-faces bucket in Supabase.
+  // Need at least 6 for Baby mode, 8 for Mama, 12 for Papa.
+  cards: [
+    'https://yowhigeaycnkvcqsuhxu.supabase.co/storage/v1/object/public/card-faces/nanabooboo/face-01.png',
+    'https://yowhigeaycnkvcqsuhxu.supabase.co/storage/v1/object/public/card-faces/nanabooboo/face-02.png',
+    'https://yowhigeaycnkvcqsuhxu.supabase.co/storage/v1/object/public/card-faces/nanabooboo/face-03.png',
+    'https://yowhigeaycnkvcqsuhxu.supabase.co/storage/v1/object/public/card-faces/nanabooboo/face-04.png',
+    'https://yowhigeaycnkvcqsuhxu.supabase.co/storage/v1/object/public/card-faces/nanabooboo/face-05.png',
+    'https://yowhigeaycnkvcqsuhxu.supabase.co/storage/v1/object/public/card-faces/nanabooboo/face-06.png',
+    'https://yowhigeaycnkvcqsuhxu.supabase.co/storage/v1/object/public/card-faces/nanabooboo/face-07.png',
+    'https://yowhigeaycnkvcqsuhxu.supabase.co/storage/v1/object/public/card-faces/nanabooboo/face-08.png',
+    'https://yowhigeaycnkvcqsuhxu.supabase.co/storage/v1/object/public/card-faces/nanabooboo/face-09.png',
+    'https://yowhigeaycnkvcqsuhxu.supabase.co/storage/v1/object/public/card-faces/nanabooboo/face-10.png',
+    'https://yowhigeaycnkvcqsuhxu.supabase.co/storage/v1/object/public/card-faces/nanabooboo/face-11.png',
+    'https://yowhigeaycnkvcqsuhxu.supabase.co/storage/v1/object/public/card-faces/nanabooboo/face-12.png',
+  ],
+  colors: tokens.color,
+  particles: {
+    type: 'burst',
+    colors: ['#F97316', '#FB923C', '#FCD34D', '#FFFFFF'],
+  },
+  sounds: {
+    flip:  'flip',
+    match: 'match',
+    win:   'win',
+  },
+  background: tokens.color.bg.page,
+};
+
+// ---------------------------------------------------------------------------
 // Custom theme skeleton (user-configured)
 // ---------------------------------------------------------------------------
 
@@ -109,6 +147,7 @@ export function generateCustomTheme(primaryHex, secondaryHex) {
 
 export const THEMES = {
   animals: animalsTheme,
+  nanabooboo:  nanaboobooTheme,
   custom:  customThemeDefaults,
 };
 

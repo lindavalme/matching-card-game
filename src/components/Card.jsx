@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 
 export default function Card({ emoji, isFlipped, isMatched, isMismatched, index, onClick, onFocus }) {
   const showFront = isFlipped || isMatched
+  const isImageUrl = typeof emoji === 'string' && emoji.startsWith('http')
 
   return (
     <motion.div
@@ -62,7 +63,10 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
           aria-label={`Card ${index + 1}: ${emoji}${isMatched ? ', matched' : ''}`}
           aria-hidden={!showFront || undefined}
         >
-          {emoji}
+          {isImageUrl
+            ? <img src={emoji} alt="" className="w-4/5 h-4/5 object-contain" draggable={false} />
+            : emoji
+          }
           {isMatched && (
             <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-mint-500 flex items-center justify-center text-white text-xs leading-none select-none" aria-hidden="true">
               ✓

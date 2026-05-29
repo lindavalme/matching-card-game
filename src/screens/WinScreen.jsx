@@ -56,16 +56,6 @@ export default function WinScreen() {
 
       {/* Content */}
       <main className="relative z-10 flex-1 flex flex-col items-center justify-center gap-6 px-6 pb-10">
-        {/* Hero emoji cluster */}
-        <motion.div
-          initial={{ scale: 0.5, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ type: 'spring', stiffness: 260, damping: 14 }}
-          className="text-8xl text-center select-none"
-          aria-hidden="true"
-        >
-          🎉🐶✨
-        </motion.div>
 
         {/* Theme emoji row */}
         <motion.div
@@ -75,7 +65,22 @@ export default function WinScreen() {
           className="text-3xl text-center select-none flex gap-3"
           aria-hidden="true"
         >
-          {theme.cards.slice(0, 4).map((e, i) => <span key={i}>{e}</span>)}
+          {theme.cards.slice(0, 4).map((e, i) =>
+            e.startsWith('http')
+              ? <img key={i} src={e} alt="" className="w-8 h-8 object-contain" draggable={false} />
+              : <span key={i}>{e}</span>
+          )}
+        </motion.div>
+
+        {/* Hero emoji cluster */}
+        <motion.div
+          initial={{ scale: 0.5, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: 'spring', stiffness: 260, damping: 14 }}
+          className="text-8xl text-center select-none"
+          aria-hidden="true"
+        >
+          🎉🐶✨
         </motion.div>
 
         {/* Headline */}
@@ -109,8 +114,8 @@ export default function WinScreen() {
           transition={{ delay: 1.8, duration: 0.4 }}
           className="flex gap-3 w-full"
         >
-          <StatCard label="⏱ Time"  value={formatTime(result.time)} />
-          <StatCard label="👟 Moves" value={result.moves} />
+          <StatCard label="⏰ Time"  value={formatTime(result.time)} />
+          <StatCard label="🔄 Moves" value={result.moves} />
         </motion.div>
 
         {/* Play Again (primary) */}
