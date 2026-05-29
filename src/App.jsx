@@ -29,9 +29,6 @@ export default function App() {
     document.documentElement.classList.toggle('dark', settings.darkMode)
   }, [settings.darkMode])
 
-  useEffect(() => {
-    document.documentElement.classList.toggle('high-contrast', settings.highContrast ?? false)
-  }, [settings.highContrast])
 
   useEffect(() => {
     const root = document.documentElement
