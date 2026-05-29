@@ -137,8 +137,8 @@ export default function WinScreen() {
           >
             <span className="text-sm text-indigo-700 font-semibold" style={{ fontFamily: 'var(--font-display)' }}>
               {suggestion === 'harder'
-                ? 'Ready for Big Bear? 🐻'
-                : 'Want to try Baby Bear? 🐻'}
+                ? difficulty === 'hard' ? 'Ready for Papa Bear? 🐻' : 'Ready for Mama Bear? 🐻'
+                : difficulty === 'hardest' ? 'Want to try Mama Bear? 🐻' : 'Want to try Baby Bear? 🐻'}
             </span>
             <div className="flex gap-2 shrink-0">
               <button

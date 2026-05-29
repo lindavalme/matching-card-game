@@ -8,7 +8,7 @@ export default function TapToStartScreen() {
   const { startGame } = useGameStore()
   const theme = useGameStore(selectActiveTheme)
   const difficulty = screenParams.difficulty ?? 'easy'
-  const label = difficulty === 'easy' ? 'Baby Bear 🐻' : 'Big Bear 🐻'
+  const label = difficulty === 'easy' ? 'Baby Bear 🐻' : difficulty === 'hard' ? 'Mama Bear 🐻' : 'Papa Bear 🐻'
 
   function handleTap() {
     startGame(difficulty, theme.cards)

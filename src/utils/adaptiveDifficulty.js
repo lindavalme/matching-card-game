@@ -13,7 +13,13 @@ export function getSuggestion(history, currentDifficulty) {
   if (currentDifficulty === 'easy' && avgAccuracy > 0.85 && avgTimePerMatch < 8) {
     return 'harder'
   }
+  if (currentDifficulty === 'hard' && avgAccuracy > 0.85 && avgTimePerMatch < 8) {
+    return 'harder'
+  }
   if (currentDifficulty === 'hard' && avgAccuracy < 0.5) {
+    return 'easier'
+  }
+  if (currentDifficulty === 'hardest' && avgAccuracy < 0.5) {
     return 'easier'
   }
   return null

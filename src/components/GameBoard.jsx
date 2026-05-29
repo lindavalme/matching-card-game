@@ -34,6 +34,7 @@ export default function GameBoard() {
 
   const cols         = getGridSize(difficulty)
   const gridCols     = cols === 3 ? 'grid-cols-3' : 'grid-cols-4'
+  const gap          = difficulty === 'hardest' ? 'gap-2' : 'gap-3'
   const matchedPairs = matched.length / 2
   const starsFilled  = Math.min(3, Math.floor(matchedPairs / 2))
 
@@ -124,7 +125,7 @@ export default function GameBoard() {
       {/* Grid */}
       <main className="flex-1 min-h-0 flex items-center justify-center px-4 py-3">
         {grid.length > 0 ? (
-          <div ref={gridRef} className={`grid ${gridCols} gap-3 w-full max-w-xs`}>
+          <div ref={gridRef} className={`grid ${gridCols} ${gap} w-full`}>
             {grid.map((card, index) => (
               <Card
                 key={card.id}
