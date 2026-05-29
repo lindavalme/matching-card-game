@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
+import { SpeedInsights } from "@vercel/speed-insights/react"
 import useNavigationStore from './store/navigationStore.js'
 import useGameStore from './store/gameStore.js'
 import HomeScreen from './screens/HomeScreen.jsx'
