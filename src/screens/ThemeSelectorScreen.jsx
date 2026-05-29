@@ -44,6 +44,11 @@ export default function ThemeSelectorScreen() {
   const { goBack } = useNavigationStore()
   const { currentThemeId, setTheme } = useGameStore()
 
+  function selectAndReturn(id) {
+    setTheme(id)
+    setTimeout(goBack, 350)
+  }
+
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg-page)' }}>
       {/* Header */}
@@ -74,7 +79,7 @@ export default function ThemeSelectorScreen() {
             name="Animals"
             description="🐶 🐱 🐰 🐻 🦊 🐼 🐸 🐯"
             selected={currentThemeId === 'animals'}
-            onSelect={() => setTheme('animals')}
+            onSelect={() => selectAndReturn('animals')}
           />
         </motion.div>
 
@@ -82,6 +87,20 @@ export default function ThemeSelectorScreen() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
+        >
+          <ThemeTile
+            emoji="👧🏾"
+            name="NaNaBooBoo"
+            description="The wonderful faces of our NaNa-Na 🩷"
+            selected={currentThemeId === 'nanabooboo'}
+            onSelect={() => selectAndReturn('nanabooboo')}
+          />
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15 }}
         >
           <ThemeTile
             emoji="🚀"
