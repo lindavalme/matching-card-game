@@ -104,7 +104,7 @@ export default function GameBoard() {
         ) : (
           <div className="flex gap-4">
             <span className="text-base text-charcoal-500 dark:text-charcoal-200" style={{ fontFamily: 'var(--font-numeric)' }}>
-              👟 {moves}
+              🔄 {moves}
             </span>
             <span className="text-base text-charcoal-500 dark:text-charcoal-200" style={{ fontFamily: 'var(--font-numeric)' }}>
               ⏱ {formatTime(timer)}

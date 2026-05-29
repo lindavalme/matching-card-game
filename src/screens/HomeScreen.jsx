@@ -35,7 +35,9 @@ function DifficultyTile({ cols, rows, label, selected, onSelect }) {
       style={selected ? {} : { backgroundColor: 'var(--color-bg-surface)' }}
       aria-pressed={selected}
     >
-      <GridPreview cols={cols} rows={rows} selected={selected} />
+      <div className="flex items-end justify-center h-24">
+        <GridPreview cols={cols} rows={rows} selected={selected} />
+      </div>
       <span
         className={`text-sm font-semibold ${selected ? 'text-coral-700' : 'text-charcoal-500 dark:text-charcoal-100'}`}
         style={{ fontFamily: 'var(--font-display)' }}

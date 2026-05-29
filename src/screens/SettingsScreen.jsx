@@ -164,12 +164,7 @@ export default function SettingsScreen() {
               checked={settings.animations}
               onChange={v => updateSettings({ animations: v })}
             />
-            <ToggleRow
-              label="High Contrast"
-              description="Bolder borders and stronger colors"
-              checked={settings.highContrast ?? false}
-              onChange={v => updateSettings({ highContrast: v })}
-            />
+
             <div className="py-4 px-5">
               <button
                 onClick={() => navigate('color-picker')}

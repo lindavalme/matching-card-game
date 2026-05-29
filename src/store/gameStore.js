@@ -31,7 +31,7 @@ const useGameStore = create(
         volume:            80,
         animations:        true,
         darkMode:          false,
-        highContrast:      false,
+
         defaultDifficulty: 'easy',
       },
 
