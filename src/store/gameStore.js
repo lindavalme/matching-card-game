@@ -132,6 +132,41 @@ const useGameStore = create(
       resetGame: () =>
         set({ gameState: 'idle', grid: [], flipped: [], matched: [], mismatched: [], moves: 0, timer: 0 }),
 
+      forceWin: () => {
+        const { grid, moves, timer, difficulty, leaderboard, gameState } = get()
+        if (!grid.length || (gameState !== 'playing' && gameState !== 'paused')) return
+        const allIndices  = grid.map((_, i) => i)
+        const newMoves    = Math.max(moves, 1)
+        const pairCount   = grid.length / 2
+        const board       = leaderboard[difficulty] ?? []
+        const lastEntry   = board[board.length - 1]
+        const isHighScore = board.length < 10 ||
+          newMoves < lastEntry?.moves ||
+          (newMoves === lastEntry?.moves && timer < lastEntry?.time)
+        const result = { moves: newMoves, time: timer, timestamp: Date.now(), isHighScore }
+        const perf   = {
+          difficulty,
+          accuracy:        pairCount / newMoves,
+          avgTimePerMatch: timer / pairCount,
+          timestamp:       result.timestamp,
+        }
+        set(state => {
+          const updated = [...(state.leaderboard[difficulty] ?? []), result]
+            .sort((a, b) => a.moves - b.moves || a.time - b.time)
+            .slice(0, 10)
+          return {
+            matched:            allIndices,
+            flipped:            [],
+            mismatched:         [],
+            gameState:          'won',
+            leaderboard:        { ...state.leaderboard, [difficulty]: updated },
+            lastResult:         result,
+            performanceHistory: [...state.performanceHistory.slice(-19), perf],
+          }
+        })
+        play('win')
+      },
+
       updateSettings: (patch) => {
         if (patch.volume !== undefined) setVolume(patch.volume)
         set(state => ({ settings: { ...state.settings, ...patch } }))
