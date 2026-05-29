@@ -11,7 +11,7 @@ function StatCard({ label, value }) {
   return (
     <div className="flex flex-col items-center gap-1 py-3 px-4 bg-white rounded-2xl shadow-soft flex-1">
       <span
-        className="text-xs text-charcoal-400"
+        className="text-xs text-charcoal-500"
         style={{ fontFamily: 'var(--font-body)' }}
       >
         {label}
@@ -83,7 +83,7 @@ export default function WinScreen() {
           initial={{ y: 16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.2, duration: 0.4 }}
-          className="text-display-lg text-coral-500 text-center"
+          className="text-display-lg text-coral-700 text-center"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           You Win!
@@ -174,21 +174,21 @@ export default function WinScreen() {
         >
           <button
             onClick={() => navigate('leaderboard')}
-            className="flex-1 py-4 border-2 border-charcoal-200 rounded-xl text-sm font-semibold text-charcoal-600 hover:border-indigo-300 transition-colors"
+            className="flex-1 py-4 border-2 border-charcoal-200 rounded-xl text-sm font-semibold text-charcoal-600 dark:text-charcoal-200 hover:border-indigo-300 transition-colors"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             View Scores
           </button>
           <button
             onClick={() => navigate('theme-selector')}
-            className="flex-1 py-4 border-2 border-charcoal-200 rounded-xl text-sm font-semibold text-charcoal-600 hover:border-indigo-300 transition-colors"
+            className="flex-1 py-4 border-2 border-charcoal-200 rounded-xl text-sm font-semibold text-charcoal-600 dark:text-charcoal-200 hover:border-indigo-300 transition-colors"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             Change Theme
           </button>
           <button
             onClick={() => navigate('home')}
-            className="flex-1 py-4 border-2 border-charcoal-200 rounded-xl text-sm font-semibold text-charcoal-600 hover:border-indigo-300 transition-colors"
+            className="flex-1 py-4 border-2 border-charcoal-200 rounded-xl text-sm font-semibold text-charcoal-600 dark:text-charcoal-200 hover:border-indigo-300 transition-colors"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             🏠 Home

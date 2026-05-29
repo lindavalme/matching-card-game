@@ -5,7 +5,7 @@ import useGameStore from '../store/gameStore.js'
 function SectionHeader({ title }) {
   return (
     <h2
-      className="text-xs font-semibold uppercase tracking-widest text-charcoal-400 mb-3 px-4"
+      className="text-xs font-semibold uppercase tracking-widest text-charcoal-500 dark:text-charcoal-200 mb-3 px-4"
       style={{ fontFamily: 'var(--font-body)' }}
     >
       {title}
@@ -140,7 +140,7 @@ export default function SettingsScreen() {
                 aria-label={`Volume: ${settings.volume}%`}
               />
               <span
-                className="text-sm text-charcoal-400 w-10 text-right"
+                className="text-sm text-charcoal-500 dark:text-charcoal-300 w-10 text-right"
                 style={{ fontFamily: 'var(--font-numeric)' }}
               >
                 {settings.volume}%

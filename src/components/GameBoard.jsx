@@ -15,7 +15,7 @@ function StarProgress({ filled }) {
       {[0, 1, 2].map(i => (
         <span
           key={i}
-          className={`text-2xl transition-all duration-300 ${i < filled ? 'text-lemon-500 scale-110' : 'text-charcoal-200'}`}
+          className={`text-2xl transition-all duration-300 ${i < filled ? 'text-lemon-700 scale-110' : 'text-charcoal-400'}`}
         >
           ★
         </span>
@@ -103,10 +103,10 @@ export default function GameBoard() {
           <StarProgress filled={starsFilled} />
         ) : (
           <div className="flex gap-4">
-            <span className="text-base text-charcoal-500" style={{ fontFamily: 'var(--font-numeric)' }}>
+            <span className="text-base text-charcoal-500 dark:text-charcoal-200" style={{ fontFamily: 'var(--font-numeric)' }}>
               👟 {moves}
             </span>
-            <span className="text-base text-charcoal-500" style={{ fontFamily: 'var(--font-numeric)' }}>
+            <span className="text-base text-charcoal-500 dark:text-charcoal-200" style={{ fontFamily: 'var(--font-numeric)' }}>
               ⏱ {formatTime(timer)}
             </span>
           </div>
@@ -114,11 +114,11 @@ export default function GameBoard() {
 
         <button
           onClick={pause}
-          className="w-11 h-11 flex flex-col items-center justify-center rounded-xl text-charcoal-400 hover:bg-charcoal-100 transition-colors"
+          className="w-11 h-11 flex flex-col items-center justify-center rounded-xl text-charcoal-500 dark:text-charcoal-300 hover:bg-charcoal-100 transition-colors"
           aria-label="Pause (parent)"
         >
           <span className="text-xl leading-none">⏸</span>
-          <span className="text-xs text-charcoal-400 leading-none mt-0.5" style={{ fontFamily: 'var(--font-body)' }}>Pause</span>
+          <span className="text-xs text-charcoal-500 dark:text-charcoal-300 leading-none mt-0.5" style={{ fontFamily: 'var(--font-body)' }}>Pause</span>
         </button>
       </header>
 

@@ -37,7 +37,7 @@ function DifficultyTile({ cols, rows, label, selected, onSelect }) {
     >
       <GridPreview cols={cols} rows={rows} selected={selected} />
       <span
-        className={`text-sm font-semibold ${selected ? 'text-coral-500' : 'text-charcoal-500'}`}
+        className={`text-sm font-semibold ${selected ? 'text-coral-700' : 'text-charcoal-500 dark:text-charcoal-100'}`}
         style={{ fontFamily: 'var(--font-display)' }}
       >
         {label}
@@ -109,7 +109,7 @@ export default function HomeScreen() {
         {/* Theme selector CTA */}
         <button
           onClick={() => navigate('theme-selector')}
-          className="text-sm text-charcoal-400 hover:text-indigo-500 transition-colors underline underline-offset-2"
+          className="text-sm text-charcoal-500 dark:text-charcoal-300 hover:text-indigo-500 transition-colors underline underline-offset-2"
           style={{ fontFamily: 'var(--font-body)' }}
         >
           Change theme
@@ -120,14 +120,14 @@ export default function HomeScreen() {
       <div className="flex justify-center gap-8 py-3">
         <button
           onClick={() => navigate('leaderboard')}
-          className="w-11 h-11 flex items-center justify-center text-charcoal-300 hover:text-charcoal-400 transition-colors text-xl"
+          className="w-11 h-11 flex items-center justify-center text-charcoal-400 hover:text-charcoal-500 dark:text-charcoal-300 transition-colors text-xl"
           aria-label="Leaderboard"
         >
           🏆
         </button>
         <button
           onClick={() => navigate('settings')}
-          className="w-11 h-11 flex items-center justify-center text-charcoal-300 hover:text-charcoal-400 transition-colors text-xl"
+          className="w-11 h-11 flex items-center justify-center text-charcoal-400 hover:text-charcoal-500 dark:text-charcoal-300 transition-colors text-xl"
           aria-label="Settings"
         >
           ⚙️
