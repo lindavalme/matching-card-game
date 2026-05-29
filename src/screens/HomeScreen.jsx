@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import useNavigationStore from '../store/navigationStore.js'
 import useGameStore from '../store/gameStore.js'
+import { selectActiveTheme } from '../config/themes.js'
 
 function GridPreview({ cols, rows, selected }) {
   return (
@@ -29,13 +30,14 @@ function DifficultyTile({ cols, rows, label, selected, onSelect }) {
       className={`flex-1 flex flex-col items-center gap-3 p-4 min-h-28 rounded-2xl border-4 transition-all duration-150 ${
         selected
           ? 'border-coral-500 bg-coral-50'
-          : 'border-charcoal-100 bg-white hover:border-charcoal-300'
+          : 'border-charcoal-100 hover:border-charcoal-300 dark:border-charcoal-700'
       }`}
+      style={selected ? {} : { backgroundColor: 'var(--color-bg-surface)' }}
       aria-pressed={selected}
     >
       <GridPreview cols={cols} rows={rows} selected={selected} />
       <span
-        className={`text-sm font-semibold ${selected ? 'text-coral-500' : 'text-charcoal-500'}`}
+        className={`text-sm font-semibold ${selected ? 'text-coral-700' : 'text-charcoal-500 dark:text-charcoal-100'}`}
         style={{ fontFamily: 'var(--font-display)' }}
       >
         {label}
@@ -46,11 +48,13 @@ function DifficultyTile({ cols, rows, label, selected, onSelect }) {
 
 export default function HomeScreen() {
   const { navigate } = useNavigationStore()
-  const { settings } = useGameStore()
+  const { settings, startGame } = useGameStore()
+  const theme = useGameStore(selectActiveTheme)
   const [selectedDifficulty, setSelectedDifficulty] = useState(settings.defaultDifficulty ?? 'easy')
 
   function handlePlay() {
-    navigate('tap-to-start', { difficulty: selectedDifficulty })
+    startGame(selectedDifficulty, theme.cards)
+    navigate('game')
   }
 
   return (
@@ -105,7 +109,7 @@ export default function HomeScreen() {
         {/* Theme selector CTA */}
         <button
           onClick={() => navigate('theme-selector')}
-          className="text-sm text-charcoal-400 hover:text-indigo-500 transition-colors underline underline-offset-2"
+          className="text-sm text-charcoal-500 dark:text-charcoal-300 hover:text-indigo-500 transition-colors underline underline-offset-2"
           style={{ fontFamily: 'var(--font-body)' }}
         >
           Change theme
@@ -116,14 +120,14 @@ export default function HomeScreen() {
       <div className="flex justify-center gap-8 py-3">
         <button
           onClick={() => navigate('leaderboard')}
-          className="w-11 h-11 flex items-center justify-center text-charcoal-300 hover:text-charcoal-400 transition-colors text-xl"
+          className="w-11 h-11 flex items-center justify-center text-charcoal-400 hover:text-charcoal-500 dark:text-charcoal-300 transition-colors text-xl"
           aria-label="Leaderboard"
         >
           🏆
         </button>
         <button
           onClick={() => navigate('settings')}
-          className="w-11 h-11 flex items-center justify-center text-charcoal-300 hover:text-charcoal-400 transition-colors text-xl"
+          className="w-11 h-11 flex items-center justify-center text-charcoal-400 hover:text-charcoal-500 dark:text-charcoal-300 transition-colors text-xl"
           aria-label="Settings"
         >
           ⚙️

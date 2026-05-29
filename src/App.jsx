@@ -3,7 +3,6 @@ import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
 import useNavigationStore from './store/navigationStore.js'
 import useGameStore from './store/gameStore.js'
 import HomeScreen from './screens/HomeScreen.jsx'
-import TapToStartScreen from './screens/TapToStartScreen.jsx'
 import GameBoard from './components/GameBoard.jsx'
 import WinScreen from './screens/WinScreen.jsx'
 import LeaderboardScreen from './screens/LeaderboardScreen.jsx'
@@ -13,7 +12,6 @@ import ColorPickerScreen from './screens/ColorPickerScreen.jsx'
 
 const SCREENS = {
   'home':           HomeScreen,
-  'tap-to-start':   TapToStartScreen,
   'game':           GameBoard,
   'win':            WinScreen,
   'leaderboard':    LeaderboardScreen,
@@ -24,7 +22,7 @@ const SCREENS = {
 
 export default function App() {
   const { currentScreen } = useNavigationStore()
-  const { settings } = useGameStore()
+  const { settings, currentThemeId, customColors } = useGameStore()
   const Screen = SCREENS[currentScreen] ?? HomeScreen
 
   useEffect(() => {
@@ -34,6 +32,17 @@ export default function App() {
   useEffect(() => {
     document.documentElement.classList.toggle('high-contrast', settings.highContrast ?? false)
   }, [settings.highContrast])
+
+  useEffect(() => {
+    const root = document.documentElement
+    if (currentThemeId === 'custom' && customColors) {
+      root.style.setProperty('--color-card-back',          customColors.secondary)
+      root.style.setProperty('--color-card-active-border', customColors.primary)
+    } else {
+      root.style.removeProperty('--color-card-back')
+      root.style.removeProperty('--color-card-active-border')
+    }
+  }, [currentThemeId, customColors])
 
   return (
     <MotionConfig reducedMotion={settings.animations ? 'never' : 'always'}>

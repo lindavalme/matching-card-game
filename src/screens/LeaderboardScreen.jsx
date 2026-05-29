@@ -40,7 +40,7 @@ export default function LeaderboardScreen() {
           ←
         </button>
         <h1
-          className="text-heading-md text-charcoal-900"
+          className="text-heading-md text-charcoal-900 dark:text-charcoal-100"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           Scores 🏆
@@ -91,18 +91,19 @@ export default function LeaderboardScreen() {
                 className={`flex items-center gap-3 py-3 rounded-xl transition-colors ${
                   isYou
                     ? 'border-l-4 border-coral-500 bg-coral-50 pr-3 pl-3'
-                    : 'bg-white pr-3 pl-4'
+                    : 'pr-3 pl-4'
                 }`}
+                style={isYou ? {} : { backgroundColor: 'var(--color-bg-surface)' }}
               >
                 <span
-                  className="text-heading-lg text-charcoal-900 w-7 shrink-0"
+                  className="text-heading-lg text-charcoal-900 dark:text-charcoal-100 w-7 shrink-0"
                   style={{ fontFamily: 'var(--font-numeric)' }}
                 >
                   {i + 1}
                 </span>
                 <div className="flex-1 min-w-0">
                   <span
-                    className="text-body-sm text-charcoal-500"
+                    className="text-body-sm text-charcoal-500 dark:text-charcoal-300"
                     style={{ fontFamily: 'var(--font-body)' }}
                   >
                     {formatTime(entry.time)} · {entry.moves} moves
@@ -112,7 +113,7 @@ export default function LeaderboardScreen() {
                   className={`px-3 py-1 rounded-full text-sm font-bold shrink-0 ${
                     isYou
                       ? 'bg-coral-500 text-white'
-                      : 'bg-charcoal-100 text-charcoal-700'
+                      : 'bg-charcoal-100 dark:bg-charcoal-700 text-charcoal-700 dark:text-charcoal-100'
                   }`}
                   style={{ fontFamily: 'var(--font-numeric)' }}
                 >

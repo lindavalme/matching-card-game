@@ -5,7 +5,7 @@ import useGameStore from '../store/gameStore.js'
 function SectionHeader({ title }) {
   return (
     <h2
-      className="text-xs font-semibold uppercase tracking-widest text-charcoal-400 mb-3 px-4"
+      className="text-xs font-semibold uppercase tracking-widest text-charcoal-500 dark:text-charcoal-200 mb-3 px-4"
       style={{ fontFamily: 'var(--font-body)' }}
     >
       {title}
@@ -21,11 +21,11 @@ function ToggleRow({ label, description, checked, onChange }) {
       className="flex items-center justify-between py-4 px-5 cursor-pointer select-none"
     >
       <div>
-        <p className="text-body-md text-charcoal-800" style={{ fontFamily: 'var(--font-body)' }}>
+        <p className="text-body-md text-charcoal-800 dark:text-charcoal-100" style={{ fontFamily: 'var(--font-body)' }}>
           {label}
         </p>
         {description && (
-          <p className="text-xs text-charcoal-400 mt-0.5" style={{ fontFamily: 'var(--font-body)' }}>
+          <p className="text-xs text-charcoal-500 dark:text-charcoal-300 mt-0.5" style={{ fontFamily: 'var(--font-body)' }}>
             {description}
           </p>
         )}
@@ -102,7 +102,7 @@ export default function SettingsScreen() {
           ←
         </button>
         <h1
-          className="text-heading-md text-charcoal-900"
+          className="text-heading-md text-charcoal-900 dark:text-charcoal-100"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           Settings ⚙️
@@ -113,8 +113,8 @@ export default function SettingsScreen() {
         {/* Gameplay */}
         <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}>
           <SectionHeader title="Gameplay" />
-          <div className="bg-white rounded-xl px-4 shadow-soft">
-            <p className="text-body-sm text-charcoal-500 pt-3 pb-1 px-5" style={{ fontFamily: 'var(--font-body)' }}>
+          <div className="rounded-xl px-4 shadow-soft" style={{ backgroundColor: 'var(--color-bg-surface)' }}>
+            <p className="text-body-sm text-charcoal-500 dark:text-charcoal-300 pt-3 pb-1 px-5" style={{ fontFamily: 'var(--font-body)' }}>
               Default difficulty
             </p>
             <DifficultySelector
@@ -128,7 +128,7 @@ export default function SettingsScreen() {
         {/* Audio */}
         <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
           <SectionHeader title="Audio" />
-          <div className="bg-white rounded-xl px-4 shadow-soft">
+          <div className="rounded-xl px-4 shadow-soft" style={{ backgroundColor: 'var(--color-bg-surface)' }}>
             <div className="py-4 px-5 flex items-center gap-4">
               <span className="text-xl" aria-hidden="true">🔈</span>
               <input
@@ -140,7 +140,7 @@ export default function SettingsScreen() {
                 aria-label={`Volume: ${settings.volume}%`}
               />
               <span
-                className="text-sm text-charcoal-400 w-10 text-right"
+                className="text-sm text-charcoal-500 dark:text-charcoal-300 w-10 text-right"
                 style={{ fontFamily: 'var(--font-numeric)' }}
               >
                 {settings.volume}%
@@ -152,7 +152,7 @@ export default function SettingsScreen() {
         {/* Display */}
         <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
           <SectionHeader title="Display" />
-          <div className="bg-white rounded-xl px-4 shadow-soft divide-y divide-charcoal-50">
+          <div className="rounded-xl px-4 shadow-soft divide-y divide-charcoal-50 dark:divide-charcoal-700" style={{ backgroundColor: 'var(--color-bg-surface)' }}>
             <ToggleRow
               label="Dark Mode"
               checked={settings.darkMode}
@@ -175,10 +175,10 @@ export default function SettingsScreen() {
                 onClick={() => navigate('color-picker')}
                 className="flex items-center justify-between w-full text-left"
               >
-                <span className="text-body-md text-charcoal-800" style={{ fontFamily: 'var(--font-body)' }}>
+                <span className="text-body-md text-charcoal-800 dark:text-charcoal-100" style={{ fontFamily: 'var(--font-body)' }}>
                   Custom Theme Colors 🎨
                 </span>
-                <span className="text-charcoal-300 text-lg">›</span>
+                <span className="text-charcoal-400 text-lg">›</span>
               </button>
             </div>
           </div>
@@ -197,7 +197,7 @@ export default function SettingsScreen() {
               </p>
               <button
                 onClick={handleResetLeaderboard}
-                className="px-6 py-3 border-2 border-coral-400 text-coral-600 rounded-xl font-semibold text-sm hover:bg-coral-100 transition-colors"
+                className="px-6 py-3 border-2 border-coral-400 text-coral-700 rounded-xl font-semibold text-sm hover:bg-coral-100 transition-colors"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 Reset Leaderboard
