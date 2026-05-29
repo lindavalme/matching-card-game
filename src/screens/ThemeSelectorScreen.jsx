@@ -1,6 +1,10 @@
 import { motion } from 'framer-motion'
 import useNavigationStore from '../store/navigationStore.js'
 import useGameStore from '../store/gameStore.js'
+import { nanaboobooTheme, ourFamilyTheme } from '../config/themes.js'
+import useImagePreloader from '../hooks/useImagePreloader.js'
+
+const ALL_IMAGE_URLS = [...nanaboobooTheme.cards, ...ourFamilyTheme.cards]
 
 function ThemeTile({ emoji, name, description, selected, disabled, onSelect }) {
   return (
@@ -43,6 +47,7 @@ function ThemeTile({ emoji, name, description, selected, disabled, onSelect }) {
 export default function ThemeSelectorScreen() {
   const { goBack } = useNavigationStore()
   const { currentThemeId, setTheme } = useGameStore()
+  useImagePreloader(ALL_IMAGE_URLS)
 
   function selectAndReturn(id) {
     setTheme(id)
@@ -117,10 +122,11 @@ export default function ThemeSelectorScreen() {
           transition={{ delay: 0.2 }}
         >
           <ThemeTile
-            emoji="🚀"
-            name="More coming soon..."
-            description="New themes are on the way!"
-            disabled
+            emoji="🍕"
+            name="Yummy Food"
+            description="🍕 🍔 🍟 🍦 🍩 🍪 🌮 🍎"
+            selected={currentThemeId === 'food'}
+            onSelect={() => selectAndReturn('food')}
           />
         </motion.div>
       </main>
