@@ -265,7 +265,7 @@ This section is the **authoritative spec** for the React build. It supersedes an
 
 ### App Name
 
-The app is named **Pairzy**. All references to "Pudding Parade" or any earlier game name refer to the visual/design language codename only; the shipped product is **Pairzy** throughout.
+The app is named **Twinzy**. All references to "Pudding Parade", "Pairzy", or any earlier game name refer to the visual/design language codename only; the shipped product is **Twinzy** throughout.
 
 ### 2-Player Mode Removed
 
@@ -324,7 +324,7 @@ The app has exactly these screens in this order:
 ### Win Screen
 
 - Same warm cream base as Game Board — no dark navy
-- Pairzy header bar at top for continuity
+- Twinzy header bar at top for continuity
 - Hero: large emoji cluster (🎉🐶✨) — no trophy
 - "You Win!" headline: Baloo 2 ExtraBold, coral, large
 - Stats summary: Time / Moves as two cards in row

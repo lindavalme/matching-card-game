@@ -44,13 +44,13 @@ export default function WinScreen() {
       {/* Particle burst — sits behind everything */}
       <ParticleCanvas colors={theme.particles.colors} />
 
-      {/* Pairzy header */}
+      {/* Twinzy header */}
       <header className="relative z-10 px-6 py-4 border-b border-charcoal-100">
         <h2
           className="text-2xl font-bold text-indigo-500"
           style={{ fontFamily: 'var(--font-display)' }}
         >
-          Pairzy
+          Twinzy
         </h2>
       </header>
 
