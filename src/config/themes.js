@@ -89,7 +89,7 @@ export const nanaboobooTheme = {
 export const ourFamilyTheme = {
   id: 'ourfamily',
   name: 'Our Family',
-  emoji: '👨‍👩‍👧‍👦',
+  emoji: '👨‍👩🥰',
   faceType: 'image',
   cards: [
     'https://yowhigeaycnkvcqsuhxu.supabase.co/storage/v1/object/public/card-faces/family/face-01.png',
