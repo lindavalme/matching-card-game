@@ -1,4 +1,4 @@
-# Pairzy
+# Twinzy
 
 A delightful matching card game for toddlers, built to showcase an end-to-end
 AI-assisted design-to-code workflow.
@@ -146,7 +146,7 @@ The design system is fully token-driven and theme-aware:
 
 ## Testing & Real-World Feedback
 
-Pairzy was tested extensively with a 3-year-old user during development.
+Twinzy was tested extensively with a 3-year-old user during development.
 UI/UX decisions reflect real toddler behavior and preferences, from card size
 to animation speed to information hierarchy.
 
