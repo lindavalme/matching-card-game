@@ -25,7 +25,7 @@ function ToggleRow({ label, description, checked, onChange }) {
           {label}
         </p>
         {description && (
-          <p className="text-xs text-charcoal-400 dark:text-charcoal-300 mt-0.5" style={{ fontFamily: 'var(--font-body)' }}>
+          <p className="text-xs text-charcoal-500 dark:text-charcoal-300 mt-0.5" style={{ fontFamily: 'var(--font-body)' }}>
             {description}
           </p>
         )}
@@ -102,7 +102,7 @@ export default function SettingsScreen() {
           ←
         </button>
         <h1
-          className="text-heading-md text-charcoal-900"
+          className="text-heading-md text-charcoal-900 dark:text-charcoal-100"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           Settings ⚙️
@@ -178,7 +178,7 @@ export default function SettingsScreen() {
                 <span className="text-body-md text-charcoal-800 dark:text-charcoal-100" style={{ fontFamily: 'var(--font-body)' }}>
                   Custom Theme Colors 🎨
                 </span>
-                <span className="text-charcoal-300 text-lg">›</span>
+                <span className="text-charcoal-400 text-lg">›</span>
               </button>
             </div>
           </div>
@@ -197,7 +197,7 @@ export default function SettingsScreen() {
               </p>
               <button
                 onClick={handleResetLeaderboard}
-                className="px-6 py-3 border-2 border-coral-400 text-coral-600 rounded-xl font-semibold text-sm hover:bg-coral-100 transition-colors"
+                className="px-6 py-3 border-2 border-coral-400 text-coral-700 rounded-xl font-semibold text-sm hover:bg-coral-100 transition-colors"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 Reset Leaderboard

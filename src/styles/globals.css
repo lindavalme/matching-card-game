@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Restrict dark: variants to the explicit .dark class only (not prefers-color-scheme) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ─── TAILWIND v4 THEME — maps token values to utility classes ───────────── */
 @theme {
   /* Coral scale */
