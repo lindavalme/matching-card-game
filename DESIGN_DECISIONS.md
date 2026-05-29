@@ -311,21 +311,15 @@ export function buildCustomTheme(primaryHex, secondaryHex) {
 
 ---
 
-## Scoring Formula
+## Leaderboard Metrics
 
-```
-score = max(0, 1000 − (moves × 10) − seconds)
-```
+Pairzy shows **Moves and Time** only — there is no composite score.
 
-**1000 base** — the player starts at 1000 and defends it, rather than accumulating points upward. This framing makes the score feel like something worth protecting rather than something to grind. It also maps intuitively to a percentage-like ceiling.
+An earlier iteration calculated `score = 1000 − (moves × 10) − seconds` and displayed it alongside the leaderboard, but the leaderboard sorted by moves first, then time. This created a legibility problem: a player with fewer moves could rank #1 while displaying a lower score than the #2 player. Rank and the displayed number disagreed.
 
-**−10 per move** — moves are penalized 10× more than time because memory skill is the game's core challenge. Finding pairs efficiently — remembering where you've seen each card — is what the game tests. Time just prevents the degenerate strategy of waiting indefinitely with the board memorized.
+The fix was to eliminate the composite score rather than align it with rank. The reason: a composite score requires the player to understand a formula. "Fewer moves = better" requires no explanation — it's the entire game. Time is shown as the tiebreaker, which is honest about its secondary role.
 
-**−1 per second** — time is penalized, but lightly. A child who plays slowly and carefully should not be punished relative to a fast guesser. The second-per-point penalty adds urgency and creates tiebreak separation between otherwise equal move counts, without dominating the score.
-
-**Floor at 0** — scores never go negative. A long, messy game lands at 0 rather than a discouraging negative number. This is especially important for the toddler use case: the number on screen is always a valid achievement.
-
-**Score is hidden during play** — the score never appears on the game board. Showing it mid-game would create anxiety, especially on Bad Bear and Mama Bear where children can see it decrement. The score surfaces only on the Win Screen and Leaderboard, where it functions as a retrospective reward rather than a live pressure gauge.
+**Why moves over time** — memory skill (remembering where you've seen each card) is what the game develops. A player who finds every pair on the first try demonstrates better recall than one who finds them in half the time through guessing. Ranking by moves rewards the skill being practiced. Time secondarily rewards attentiveness, without overriding memory accuracy.
 
 ---
 
@@ -337,7 +331,7 @@ score = max(0, 1000 − (moves × 10) − seconds)
 
 **Top 10 cap** — each board stores exactly the top 10 entries. localStorage space is finite, and an unbounded archive creates no gameplay value — a player motivated to beat their own record cares about rank, not history. Slicing to 10 keeps the board scannable at a glance.
 
-**"You" row detection via timestamp** — there are no user accounts or player names. The current session is identified by matching `lastResult.timestamp` (set the moment a game is won) against each leaderboard entry's stored timestamp. `Date.now()` resolution is sufficient for a local single-player game — two games can't complete at the same millisecond on the same device. The matched row gets a 4px coral left accent bar and an inverted score badge (white text on coral) so it stands out without requiring text labels.
+**"You" row detection via timestamp** — there are no user accounts or player names. The current session is identified by matching `lastResult.timestamp` (set the moment a game is won) against each leaderboard entry's stored timestamp. `Date.now()` resolution is sufficient for a local single-player game — two games can't complete at the same millisecond on the same device. The matched row gets a 4px coral left accent bar and a coral-50 background tint so it stands out without requiring text labels.
 
 ---
 

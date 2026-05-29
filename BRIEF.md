@@ -337,7 +337,7 @@ The app has exactly these screens in this order:
 - Pairzy header bar at top for continuity
 - Hero: large emoji cluster (🎉🐶✨) — no trophy
 - "You Win!" headline: Baloo 2 ExtraBold, coral, large
-- Stats summary: Time / Moves / Score as three cards in row
+- Stats summary: Time / Moves as two cards in row
 - Conditional "New High Score! ⭐" lemon pill — only when applicable
 - Particle burst: coral/indigo/lemon confetti, Canvas animation on entry
 - Primary CTA: "Play Again 🎉" — coral, full-width

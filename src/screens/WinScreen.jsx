@@ -33,7 +33,7 @@ export default function WinScreen() {
   const [suggestionDismissed, setSuggestionDismissed] = useState(false)
 
   // Fallback if navigated directly without a result
-  const result     = lastResult ?? { moves: 0, time: 0, score: 0, isHighScore: false }
+  const result     = lastResult ?? { moves: 0, time: 0, isHighScore: false }
   const suggestion = getSuggestion(performanceHistory, difficulty)
 
   return (
@@ -111,7 +111,6 @@ export default function WinScreen() {
         >
           <StatCard label="⏱ Time"  value={formatTime(result.time)} />
           <StatCard label="👟 Moves" value={result.moves} />
-          <StatCard label="⭐ Score" value={result.score} />
         </motion.div>
 
         {/* Play Again (primary) */}

@@ -49,9 +49,9 @@ export default function LeaderboardScreen() {
 
       {/* Tabs */}
       <div className="flex gap-2 px-6 pt-4 pb-2">
-        <Tab label="Baby Bear 🐻" active={tab === 'easy'}    onClick={() => setTab('easy')}    />
-        <Tab label="Mama Bear 🐻" active={tab === 'hard'}    onClick={() => setTab('hard')}    />
-        <Tab label="Papa Bear 🐻" active={tab === 'hardest'} onClick={() => setTab('hardest')} />
+        <Tab label="Baby 🐻" active={tab === 'easy'}    onClick={() => setTab('easy')}    />
+        <Tab label="Mama 🐻" active={tab === 'hard'}    onClick={() => setTab('hard')}    />
+        <Tab label="Papa 🐻" active={tab === 'hardest'} onClick={() => setTab('hardest')} />
       </div>
 
       {/* Entries */}
@@ -79,7 +79,7 @@ export default function LeaderboardScreen() {
           </button>
         </div>
       ) : (
-        <ol className="flex-1 px-6 py-2 space-y-1 overflow-hidden" aria-label={`${tab === 'easy' ? 'Baby Bear' : tab === 'hard' ? 'Mama Bear' : 'Papa Bear'} leaderboard`}>
+        <ol className="flex-1 px-6 py-2 space-y-1 overflow-hidden" aria-label={`${tab === 'easy' ? 'Baby' : tab === 'hard' ? 'Mama' : 'Papa'} leaderboard`}>
           {entries.map((entry, i) => {
             const isYou = lastResult?.timestamp === entry.timestamp
             return (
@@ -109,16 +109,6 @@ export default function LeaderboardScreen() {
                     {formatTime(entry.time)} · {entry.moves} moves
                   </span>
                 </div>
-                <span
-                  className={`px-3 py-1 rounded-full text-sm font-bold shrink-0 ${
-                    isYou
-                      ? 'bg-coral-500 text-white'
-                      : 'bg-charcoal-100 dark:bg-charcoal-700 text-charcoal-700 dark:text-charcoal-100'
-                  }`}
-                  style={{ fontFamily: 'var(--font-numeric)' }}
-                >
-                  {entry.score}
-                </span>
               </motion.li>
             )
           })}

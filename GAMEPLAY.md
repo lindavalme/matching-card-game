@@ -61,34 +61,11 @@ The final elapsed time is used in the score formula and saved to the Leaderboard
 
 ---
 
-## Scoring
-
-Score is calculated at game end:
-
-```
-score = max(0, 1000 − (moves × 10) − seconds)
-```
-
-| Factor | Effect |
-|---|---|
-| Each move | −10 points |
-| Each second elapsed | −1 point |
-| Minimum possible | 0 (can't go negative) |
-
-**Practical examples:**
-- Baby Bear in 6 moves / 30s: `1000 − 60 − 30 = 910`
-- Mama Bear in 10 moves / 60s: `1000 − 100 − 60 = 840`
-- Papa Bear in 15 moves / 90s: `1000 − 150 − 90 = 760`
-
-Score only surfaces on the Win Screen and Leaderboard — it's never shown during play to keep focus on the game itself.
-
----
-
 ## Leaderboard
 
-- Top 10 scores stored per difficulty level (Baby Bear / Mama Bear / Papa Bear), persisted in localStorage.
-- Sort order: **fewest moves first**, fastest time as tiebreaker.
-- The current session's row is highlighted with a coral accent bar.
+- Top 10 entries stored per difficulty level (Baby Bear / Mama Bear / Papa Bear), persisted in localStorage.
+- Sort order: **fewest moves first**, fastest time as tiebreaker. No composite score — Moves and Time are the only metrics.
+- The current session's row is highlighted with a coral left accent bar.
 - Empty state shows a large 🏆 and a "Play Now" prompt.
 - Accessible via the 🏆 icon on the Home Screen (parent zone, small).
 
@@ -115,8 +92,8 @@ Suggestions appear only on the Win Screen, never during play, and are never forc
 Triggered when all pairs are matched. Sequence:
 1. Particle confetti burst fires immediately.
 2. "You Win!" headline and emoji cluster animate in.
-3. After 3 seconds, stat cards (Time / Moves / Score) fade in.
-4. If the score places in the top 10 for that difficulty, a "New High Score! ⭐" pill appears.
+3. After 3 seconds, stat cards (Time / Moves) fade in.
+4. If the result places in the top 10 for that difficulty, a "New High Score! ⭐" pill appears.
 5. Adaptive difficulty suggestion appears if triggered (see above).
 
 **Win Screen actions:**
