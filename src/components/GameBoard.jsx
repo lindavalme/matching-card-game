@@ -49,8 +49,8 @@ export default function GameBoard() {
   const wScale       = (cols / rows).toFixed(4)
   const hScale       = (rows / cols).toFixed(4)
   const gridStyle    = {
-    width:  `min(calc(100vw - 2rem), calc((100dvh - 8rem) * ${wScale}))`,
-    height: `min(calc((100vw - 2rem) * ${hScale}), calc(100dvh - 8rem))`,
+    width:  `min(calc(min(100vw, 560px) - 2rem), calc((100dvh - 8rem) * ${wScale}))`,
+    height: `min(calc((min(100vw, 560px) - 2rem) * ${hScale}), calc(100dvh - 8rem))`,
   }
   const matchedPairs = matched.length / 2
   const starsFilled  = Math.min(3, Math.floor(matchedPairs / 2))
