@@ -28,7 +28,7 @@ function StatCard({ label, value }) {
 
 export default function WinScreen() {
   const { navigate, navigateFresh } = useNavigationStore()
-  const { lastResult, difficulty, performanceHistory } = useGameStore()
+  const { lastResult, difficulty, performanceHistory, startGame } = useGameStore()
   const theme = useGameStore(selectActiveTheme)
   const [suggestionDismissed, setSuggestionDismissed] = useState(false)
 
@@ -120,7 +120,7 @@ export default function WinScreen() {
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.55, duration: 0.4 }}
           whileTap={{ scale: 0.97 }}
-          onClick={() => navigateFresh('tap-to-start', { difficulty })}
+          onClick={() => { startGame(difficulty, theme.cards); navigateFresh('game') }}
           className="w-full py-5 bg-coral-500 text-white rounded-2xl text-2xl font-extrabold shadow-btn-primary active:translate-y-0.5"
           style={{ fontFamily: 'var(--font-display)' }}
         >
@@ -142,7 +142,13 @@ export default function WinScreen() {
             </span>
             <div className="flex gap-2 shrink-0">
               <button
-                onClick={() => navigateFresh('tap-to-start', { difficulty: suggestion === 'harder' ? 'hard' : 'easy' })}
+                onClick={() => {
+                  const d = suggestion === 'harder'
+                    ? (difficulty === 'easy' ? 'hard' : 'hardest')
+                    : (difficulty === 'hardest' ? 'hard' : 'easy')
+                  startGame(d, theme.cards)
+                  navigateFresh('game')
+                }}
                 className="px-4 py-2 bg-indigo-500 text-white rounded-xl text-xs font-bold"
                 style={{ fontFamily: 'var(--font-display)' }}
               >

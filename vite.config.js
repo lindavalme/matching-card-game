@@ -9,5 +9,6 @@ export default defineConfig({
   ],
   server: {
     port: 5173,
+    allowedHosts: ['violation-midi-those-represent.trycloudflare.com'],
   },
 })

@@ -120,13 +120,24 @@ export function getTheme(id) {
   return THEMES[id] ?? THEMES.animals;
 }
 
+// Module-level cache so the selector returns a stable reference when inputs haven't changed.
+// Without this, generateCustomTheme() produces a new object every render → infinite loop.
+let _cacheId = null
+let _cacheColors = null
+let _cacheTheme = null
+
 /**
  * Zustand selector — returns the active theme object from store state.
  * Handles both built-in themes and custom color themes.
  */
 export function selectActiveTheme(state) {
-  if (state.currentThemeId === 'custom' && state.customColors) {
-    return generateCustomTheme(state.customColors.primary, state.customColors.secondary);
-  }
-  return getTheme(state.currentThemeId);
+  const id = state.currentThemeId
+  const colors = state.customColors   // same reference unless the user changed colors
+  if (id === _cacheId && colors === _cacheColors) return _cacheTheme
+  _cacheId = id
+  _cacheColors = colors
+  _cacheTheme = (id === 'custom' && colors)
+    ? generateCustomTheme(colors.primary, colors.secondary)
+    : getTheme(id)
+  return _cacheTheme
 }

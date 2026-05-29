@@ -25,8 +25,8 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
       >
         {/* Back face */}
         <button
-          className="absolute inset-0 bg-indigo-500 text-white text-4xl font-bold flex items-center justify-center rounded-2xl shadow-card cursor-pointer"
-          style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
+          className="absolute inset-0 text-white text-4xl font-bold flex items-center justify-center rounded-2xl shadow-card cursor-pointer"
+          style={{ backgroundColor: 'var(--color-card-back)', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
           data-card-index={index}
           onClick={() => onClick(index)}
           onFocus={onFocus}
@@ -51,9 +51,13 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
           className={`absolute inset-0 flex items-center justify-center rounded-2xl text-4xl select-none ${
             isMatched
               ? 'bg-mint-100 border-4 border-mint-500 shadow-card-matched'
-              : 'bg-white border-4 border-coral-500 shadow-coral-tinted'
+              : 'bg-white border-4 shadow-coral-tinted'
           }`}
-          style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
+          style={{
+            ...(isMatched ? {} : { borderColor: 'var(--color-card-active-border)' }),
+            backfaceVisibility: 'hidden',
+            WebkitBackfaceVisibility: 'hidden',
+          }}
           role="img"
           aria-label={`Card ${index + 1}: ${emoji}${isMatched ? ', matched' : ''}`}
           aria-hidden={!showFront || undefined}

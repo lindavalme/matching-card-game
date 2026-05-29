@@ -98,7 +98,7 @@ export default function GameBoard() {
   return (
     <div className="relative min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg-page)' }}>
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-charcoal-100">
+      <header className="flex items-center justify-between px-6 py-4 border-b border-charcoal-100 dark:border-charcoal-700">
         {difficulty === 'easy' ? (
           <StarProgress filled={starsFilled} />
         ) : (

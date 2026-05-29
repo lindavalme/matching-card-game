@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import useNavigationStore from '../store/navigationStore.js'
 import useGameStore from '../store/gameStore.js'
+import { selectActiveTheme } from '../config/themes.js'
 
 function GridPreview({ cols, rows, selected }) {
   return (
@@ -29,8 +30,9 @@ function DifficultyTile({ cols, rows, label, selected, onSelect }) {
       className={`flex-1 flex flex-col items-center gap-3 p-4 min-h-28 rounded-2xl border-4 transition-all duration-150 ${
         selected
           ? 'border-coral-500 bg-coral-50'
-          : 'border-charcoal-100 bg-white hover:border-charcoal-300'
+          : 'border-charcoal-100 hover:border-charcoal-300 dark:border-charcoal-700'
       }`}
+      style={selected ? {} : { backgroundColor: 'var(--color-bg-surface)' }}
       aria-pressed={selected}
     >
       <GridPreview cols={cols} rows={rows} selected={selected} />
@@ -46,11 +48,13 @@ function DifficultyTile({ cols, rows, label, selected, onSelect }) {
 
 export default function HomeScreen() {
   const { navigate } = useNavigationStore()
-  const { settings } = useGameStore()
+  const { settings, startGame } = useGameStore()
+  const theme = useGameStore(selectActiveTheme)
   const [selectedDifficulty, setSelectedDifficulty] = useState(settings.defaultDifficulty ?? 'easy')
 
   function handlePlay() {
-    navigate('tap-to-start', { difficulty: selectedDifficulty })
+    startGame(selectedDifficulty, theme.cards)
+    navigate('game')
   }
 
   return (
