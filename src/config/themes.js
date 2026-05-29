@@ -119,6 +119,38 @@ export const ourFamilyTheme = {
 };
 
 // ---------------------------------------------------------------------------
+// Yummy Food theme
+// ---------------------------------------------------------------------------
+
+export const foodTheme = {
+  id: 'food',
+  name: 'Yummy Food',
+  emoji: '🍕',
+  cards: [
+    '🍕', '🍔', '🍟', '🍦', '🍩', '🍪', '🌮', '🍎',
+    '🍓', '🍉', '🍋', '🍇', '🥑', '🍣', '🍜', '🍰',
+    '🧁', '🥞', '🍿', '🌽', '🍑', '🥐', '🍫', '🍒',
+  ],
+  colors: tokens.color,
+  particles: {
+    type: 'burst',
+    colors: [
+      tokens.color.brand.primary,
+      tokens.color.brand.accent,
+      '#FF6B6B',
+      '#FFD93D',
+      '#FFFFFF',
+    ],
+  },
+  sounds: {
+    flip:  'flip',
+    match: 'match',
+    win:   'win',
+  },
+  background: tokens.color.bg.page,
+};
+
+// ---------------------------------------------------------------------------
 // Custom theme skeleton (user-configured)
 // ---------------------------------------------------------------------------
 
@@ -182,9 +214,10 @@ export function generateCustomTheme(primaryHex, secondaryHex) {
 // ---------------------------------------------------------------------------
 
 export const THEMES = {
-  animals: animalsTheme,
+  animals:   animalsTheme,
   nanabooboo: nanaboobooTheme,
   ourfamily:  ourFamilyTheme,
+  food:       foodTheme,
   custom:     customThemeDefaults,
 };
 

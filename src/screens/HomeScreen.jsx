@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import useNavigationStore from '../store/navigationStore.js'
 import useGameStore from '../store/gameStore.js'
 import { selectActiveTheme } from '../config/themes.js'
+import useImagePreloader from '../hooks/useImagePreloader.js'
 
 function GridPreview({ cols, rows, selected }) {
   return (
@@ -53,6 +54,7 @@ export default function HomeScreen() {
   const { settings, startGame } = useGameStore()
   const theme = useGameStore(selectActiveTheme)
   const [selectedDifficulty, setSelectedDifficulty] = useState(settings.defaultDifficulty ?? 'easy')
+  const { isLoading, loaded, total } = useImagePreloader(theme.cards)
 
   function handlePlay() {
     startGame(selectedDifficulty, theme.cards)
@@ -101,11 +103,14 @@ export default function HomeScreen() {
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
           whileTap={{ scale: 0.96 }}
           onClick={handlePlay}
-          className="w-full py-6 bg-coral-500 text-white rounded-3xl text-4xl font-extrabold shadow-btn-primary active:translate-y-1"
+          disabled={isLoading}
+          className={`w-full py-6 text-white rounded-3xl text-4xl font-extrabold shadow-btn-primary active:translate-y-1 transition-colors ${
+            isLoading ? 'bg-coral-300 cursor-wait' : 'bg-coral-500'
+          }`}
           style={{ fontFamily: 'var(--font-display)' }}
-          aria-label="Play"
+          aria-label={isLoading ? `Loading images, ${loaded} of ${total}` : 'Play'}
         >
-          Play! 🐾
+          {isLoading ? `Loading... ${loaded}/${total}` : 'Play! 🐾'}
         </motion.button>
 
         {/* Theme selector CTA */}
