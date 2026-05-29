@@ -313,7 +313,7 @@ export function buildCustomTheme(primaryHex, secondaryHex) {
 
 ## Leaderboard Metrics
 
-Pairzy shows **Moves and Time** only — there is no composite score.
+Twinzy shows **Moves and Time** only — there is no composite score.
 
 An earlier iteration calculated `score = 1000 − (moves × 10) − seconds` and displayed it alongside the leaderboard, but the leaderboard sorted by moves first, then time. This created a legibility problem: a player with fewer moves could rank #1 while displaying a lower score than the #2 player. Rank and the displayed number disagreed.
 

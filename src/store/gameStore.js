@@ -179,7 +179,7 @@ const useGameStore = create(
         set({ leaderboard: { easy: [], hard: [], hardest: [] } }),
     }),
     {
-      name: 'pairzy-data',
+      name: 'twinzy-data',
       partialize: (state) => ({
         leaderboard:        state.leaderboard,
         settings:           state.settings,

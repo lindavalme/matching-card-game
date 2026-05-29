@@ -70,7 +70,7 @@ export default function HomeScreen() {
           className="text-display-lg text-indigo-500 text-center"
           style={{ fontFamily: 'var(--font-display)' }}
         >
-          Pairzy
+          Twinzy
         </h1>
 
         {/* Difficulty selector */}
