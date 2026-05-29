@@ -18,11 +18,11 @@ const useGameStore = create(
       mismatched: [],
       moves:      0,
       timer:      0,
-      difficulty: 'easy',
+      difficulty: 'hardest',
       lastResult: null,
 
       // ── Theme ─────────────────────────────────────────────────────────────
-      currentThemeId: 'animals',
+      currentThemeId: 'ourfamily',
       customColors:   null,   // { primary, secondary } when themeId === 'custom'
 
       // ── Settings ──────────────────────────────────────────────────────────
@@ -31,7 +31,7 @@ const useGameStore = create(
         animations:        true,
         darkMode:          false,
 
-        defaultDifficulty: 'easy',
+        defaultDifficulty: 'hardest',
       },
 
       // ── Leaderboard ───────────────────────────────────────────────────────
