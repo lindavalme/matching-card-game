@@ -103,9 +103,9 @@ export default function ThemeSelectorScreen() {
           transition={{ delay: 0.15 }}
         >
           <ThemeTile
-            emoji="👨‍👩‍👧‍👦"
+            emoji="🥰"
             name="Our Family"
-            description="Our beautiful family moments 🩵"
+            description="L💖VE."
             selected={currentThemeId === 'ourfamily'}
             onSelect={() => selectAndReturn('ourfamily')}
           />
