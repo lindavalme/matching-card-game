@@ -108,7 +108,7 @@ export default function GameBoard() {
   // Navigate to win screen after last match animation finishes (~650ms)
   useEffect(() => {
     if (gameState !== 'won') return
-    const id = setTimeout(() => navigate('win'), 700)
+    const id = setTimeout(() => navigate('win'), 3000)
     return () => clearTimeout(id)
   }, [gameState])
 
