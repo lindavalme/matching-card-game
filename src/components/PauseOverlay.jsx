@@ -1,9 +1,51 @@
+import { useState, useRef } from 'react'
 import { motion } from 'framer-motion'
 import useGameStore from '../store/gameStore.js'
 import useNavigationStore from '../store/navigationStore.js'
 
+const HOLD_MS = 1500
+
+function ForceWinButton({ onActivate }) {
+  const [pressing, setPressing] = useState(false)
+  const timerRef = useRef(null)
+
+  function start() {
+    setPressing(true)
+    timerRef.current = setTimeout(() => {
+      setPressing(false)
+      onActivate()
+    }, HOLD_MS)
+  }
+
+  function cancel() {
+    clearTimeout(timerRef.current)
+    setPressing(false)
+  }
+
+  return (
+    <button
+      onPointerDown={start}
+      onPointerUp={cancel}
+      onPointerLeave={cancel}
+      className="relative w-full py-3 overflow-hidden border-2 border-dashed border-charcoal-300 rounded-2xl text-sm font-semibold text-charcoal-400 select-none"
+      style={{ fontFamily: 'var(--font-display)' }}
+    >
+      <motion.div
+        className="absolute inset-0 bg-charcoal-100"
+        style={{ transformOrigin: 'left' }}
+        animate={{ scaleX: pressing ? 1 : 0 }}
+        transition={pressing
+          ? { duration: HOLD_MS / 1000, ease: 'linear' }
+          : { duration: 0 }
+        }
+      />
+      <span className="relative z-10">⚡ Force Win</span>
+    </button>
+  )
+}
+
 export default function PauseOverlay() {
-  const { resume, resetGame } = useGameStore()
+  const { resume, resetGame, forceWin } = useGameStore()
   const { navigate } = useNavigationStore()
 
   function handleQuit() {
@@ -52,6 +94,8 @@ export default function PauseOverlay() {
         >
           Quit to Home
         </button>
+
+        <ForceWinButton onActivate={forceWin} />
       </motion.div>
     </motion.div>
   )
