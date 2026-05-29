@@ -286,6 +286,29 @@
   transition-duration: 0.01ms !important;
 }
 
+/* ─── CARD ANIMATIONS ────────────────────────────────────────────────────── */
+@keyframes card-shimmer {
+  0%   { transform: translateX(-120%) skewX(-20deg); opacity: 0.7; }
+  60%  { opacity: 0.9; }
+  100% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
+}
+
+.card-matched-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  width: 60%;
+  animation: card-shimmer 0.55s ease-out 0.25s both;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
 /* ─── BASE RESET ─────────────────────────────────────────────────────────── */
 html {
   font-size: 16px;
@@ -343,7 +366,9 @@ img, svg, canvas { display: block; max-width: 100%; }
 .text-body-lg    { font-family: var(--font-body); font-weight: 400; font-size: 18px; line-height: 1.55; }
 .text-body-md    { font-family: var(--font-body); font-weight: 400; font-size: 16px; line-height: 1.5; }
 .text-body-sm    { font-family: var(--font-body); font-weight: 500; font-size: 14px; line-height: 1.5; }
-.text-label      { font-family: var(--font-body); font-weight: 500; font-size: 12px; line-height: 1.4; letter-spacing: 0.01em; }
-.text-numeric    { font-family: var(--font-numeric); font-weight: 700; font-size: 24px; line-height: 1.2; }
-.text-numeric-lg { font-family: var(--font-numeric); font-weight: 700; font-size: 32px; line-height: 1.15; }
-.text-numeric-sm { font-family: var(--font-numeric); font-weight: 700; font-size: 18px; line-height: 1.25; }
+.text-label       { font-family: var(--font-body); font-weight: 500; font-size: 12px; line-height: 1.4; letter-spacing: 0.01em; }
+.text-label-small { font-family: var(--font-body); font-weight: 600; font-size: 9px;  line-height: 1;   letter-spacing: 0.08em; }
+.text-numeric     { font-family: var(--font-numeric); font-weight: 700; font-size: 24px; line-height: 1.2; }
+.text-numeric-lg  { font-family: var(--font-numeric); font-weight: 700; font-size: 32px; line-height: 1.15; }
+.text-numeric-sm  { font-family: var(--font-numeric); font-weight: 700; font-size: 18px; line-height: 1.25; }
+.text-numeric-score { font-family: var(--font-mono); font-weight: 700; font-size: 18px; line-height: 1.2; }

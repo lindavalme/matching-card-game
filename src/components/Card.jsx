@@ -5,7 +5,7 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
 
   return (
     <motion.div
-      className="w-full aspect-square relative"
+      className="w-full h-full relative"
       style={{ perspective: '800px' }}
       whileHover={!showFront ? { scale: 1.06 } : {}}
       animate={isMismatched
@@ -43,15 +43,15 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
           initial={{ rotateY: 180, scale: 1 }}
           animate={{
             rotateY: 180,
-            scale: isMatched ? [1, 1.14, 1] : 1,
+            scale: isMatched ? [1, 1.22, 0.94, 1.04, 1] : 1,
           }}
           transition={{
-            scale: { duration: 0.3, delay: 0.3, ease: [0.34, 1.56, 0.64, 1] },
+            scale: { duration: 0.4, delay: 0.3, ease: [0.34, 1.56, 0.64, 1] },
           }}
-          className={`absolute inset-0 flex items-center justify-center rounded-2xl text-4xl select-none ${
+          className={`absolute inset-0 flex items-center justify-center rounded-2xl select-none ${
             isMatched
-              ? 'bg-mint-100 border-4 border-mint-500 shadow-card-matched'
-              : 'bg-white border-4 shadow-coral-tinted'
+              ? 'text-5xl bg-mint-100 border-4 border-mint-500 shadow-card-matched card-matched-shimmer overflow-hidden'
+              : 'text-4xl bg-white border-4 shadow-coral-tinted'
           }`}
           style={{
             ...(isMatched ? {} : { borderColor: 'var(--color-card-active-border)' }),
@@ -62,7 +62,12 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
           aria-label={`Card ${index + 1}: ${emoji}${isMatched ? ', matched' : ''}`}
           aria-hidden={!showFront || undefined}
         >
-          {emoji}{isMatched ? ' ✓' : ''}
+          {emoji}
+          {isMatched && (
+            <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-mint-500 flex items-center justify-center text-white text-xs leading-none select-none" aria-hidden="true">
+              ✓
+            </span>
+          )}
         </motion.div>
       </motion.div>
     </motion.div>

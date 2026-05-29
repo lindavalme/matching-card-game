@@ -66,17 +66,18 @@ palette, typography, spacing, shape language, and aesthetic direction.
   - Button (primary, secondary, disabled)
   - Badge (score, difficulty, streak)
   - Header (title + score display)
-  - Grid Container (3×3 and 4×4 layouts)
+  - Grid Container (3×4, 4×4, and 4×6 layouts)
   - Particle reference (visual shape reference for confetti/star effects)
 
 #### Page 2: Screens
-1. Game Board — 3×3 layout
-2. Game Board — 4×4 layout
-3. Theme Selector (Animals + Custom Color options)
-4. Custom Color Picker (primary + secondary color selection)
-5. Win / Celebration Screen
-6. Leaderboard
-7. Settings Panel
+1. Game Board — 3×4 layout (Easy / Baby)
+2. Game Board — 4×4 layout (Hard / Mama)
+3. Game Board — 4×6 layout (Hardest / Papa)
+4. Theme Selector (Animals + Custom Color options)
+5. Custom Color Picker (primary + secondary color selection)
+6. Win / Celebration Screen
+7. Leaderboard
+8. Settings Panel
 
 #### Page 3: Annotations
 - Design decision callouts on each screen
@@ -89,7 +90,7 @@ palette, typography, spacing, shape language, and aesthetic direction.
 
 ### Gameplay
 - Animals theme with emoji cards: 🐶 🐱 🐰 🐻 🦊 🐼 🐸 🐯
-- 3×3 grid (Easy) and 4×4 grid (Medium/Hard)
+- 3×4 grid (Easy / Baby), 4×4 grid (Hard / Mama), 4×6 grid (Hardest / Papa)
 - Card flip mechanic (flip two, check for match, flip back or lock matched)
 - Move counter and session timer
 
@@ -152,7 +153,6 @@ palette, typography, spacing, shape language, and aesthetic direction.
 ### Accessibility
 - Minimum tap target: 60×60px
 - Keyboard navigation (arrow keys + Enter/Space)
-- High contrast mode option
 - Reduced motion mode (respects prefers-reduced-motion)
 - ARIA labels on all interactive elements
 - Screen reader support
@@ -167,7 +167,7 @@ src/
 │   │   └── Card.css          # 3D flip styles
 │   ├── GameBoard/
 │   │   ├── GameBoard.jsx     # Grid layout + click handling
-│   │   └── GridLayout.jsx    # 3x3 / 4x4 responsive grid
+│   │   └── GridLayout.jsx    # 3×4 / 4×4 / 4×6 responsive grid
 │   ├── ParticleCanvas/
 │   │   └── ParticleCanvas.jsx  # Canvas particle system
 │   ├── ThemeSelector/
@@ -276,9 +276,9 @@ The app is named **Pairzy**. All references to "Pudding Parade" or any earlier g
 The app has exactly these screens in this order:
 
 1. Home Screen
-2. Tap-to-Start Screen
-3. Game Board (3×3 — Easy)
-4. Game Board (4×4 — Hard)
+2. Game Board (3×4 — Easy / Baby)
+3. Game Board (4×4 — Hard / Mama)
+4. Game Board (4×6 — Hardest / Papa)
 5. Win Screen
 6. Leaderboard (populated + empty state)
 7. Theme Selector (main flow — curated themes only)
@@ -291,7 +291,7 @@ The app has exactly these screens in this order:
 - Every screen except Home has a back button (← top left, 44×44px minimum).
 - Settings and Leaderboard accessible only via small parent-zone icons (⚙️ 🏆) in top corner of Home screen — not prominent in main child-facing flow.
 - Custom Color Picker accessible from Settings only, never from main game flow.
-- Win Screen → Play Again loops to Tap-to-Start.
+- Win Screen → Play Again starts a new game at the same difficulty.
 - Win Screen → View Scores navigates to Leaderboard.
 - Win Screen → Change Theme navigates to Theme Selector.
 - Theme Selector also accessible from Home (secondary CTA).
@@ -300,26 +300,18 @@ The app has exactly these screens in this order:
 
 - Dominant element: oversized Play button (~40% screen visual weight), coral, Baloo 2 ExtraBold, bounce/pulse animation, "Play! 🐾"
 - Difficulty selection: visual grid previews (not text labels) with animal tier names:
-  - Easy = "Baby Bear 🐻" (shows 3×3 grid)
-  - Hard = "Big Bear 🐻" (shows 4×4 grid)
+  - Easy = "Baby 🐻" (shows 3×4 grid)
+  - Hard = "Mama 🐻" (shows 4×4 grid)
+  - Hardest = "Papa 🐻" (shows 4×6 grid)
 - Parent zone: small ⚙️ and 🏆 icons in top corner only
 - Warm cream background
 - No reading required; toddler can operate independently
 
-### Tap-to-Start Screen
-
-- Replaces countdown (no 3-2-1 timer — creates anxiety for toddlers)
-- Full-screen tap target: "Let's Go! 🐾" in Baloo 2 ExtraBold
-- Shows selected difficulty (Baby Bear / Big Bear) above CTA
-- Tapping anywhere starts game
-- Warm cream background
-
 ### Game Board — Stats & Progress
 
-- Easy / 3×3 mode: no stats bar. Replace with 3-star progress indicator (★★★) at top — one star fills per 3 pairs matched. Only progress feedback during play.
+- Easy / 3×4 mode: no stats bar. Replace with 3-star progress indicator (★★★) at top — one star fills per 2 pairs matched (6 pairs total = 3 stars). Only progress feedback during play.
 - Hard / 4×4 mode: persistent stats bar shows exactly two elements: 👟 Moves and ⏱ Time only.
 - Score and Streak surface only as animated pop-up events on match — never in persistent bar.
-- Grid size label appears only on Tap-to-Start, then disappears.
 - No unlabeled progress bars; if shown, must be labeled (e.g. "6 of 8 pairs found").
 
 ### Card States
@@ -335,7 +327,7 @@ The app has exactly these screens in this order:
 - Pairzy header bar at top for continuity
 - Hero: large emoji cluster (🎉🐶✨) — no trophy
 - "You Win!" headline: Baloo 2 ExtraBold, coral, large
-- Stats summary: Time / Moves / Score as three cards in row
+- Stats summary: Time / Moves as two cards in row
 - Conditional "New High Score! ⭐" lemon pill — only when applicable
 - Particle burst: coral/indigo/lemon confetti, Canvas animation on entry
 - Primary CTA: "Play Again 🎉" — coral, full-width
@@ -372,7 +364,7 @@ The app has exactly these screens in this order:
 - Bold 1px Charcoal-100 divider before Danger zone
 - Danger zone has Coral-50 background tint
 - "Reset Leaderboard" surrounded by whitespace
-- Display section: Dark Mode, Animations, High Contrast, Custom Theme Colors 🎨
+- Display section: Dark Mode, Animations, Custom Theme Colors 🎨
 - Gameplay section: Difficulty selector only (no 2-player toggle)
 
 ### Iconography System
@@ -386,8 +378,7 @@ The app has exactly these screens in this order:
 - Minimum tap target: 60×60px
 - Keyboard: arrow keys move focus, Space/Enter flips, Escape pauses
 - prefers-reduced-motion: disables 3D flip, replaces with instant face swap + fade
-- High contrast mode toggle in Settings
-- All text WCAG AA contrast minimum
+- All text WCAG AA contrast minimum (met via token-driven color system; no separate HC toggle)
 - ARIA labels on all cards: e.g. aria-label="Card 3: Dog emoji, matched"
 
 ### Particle System
@@ -404,8 +395,8 @@ The app has exactly these screens in this order:
 
 - Tracks per session: accuracy %, avg time per match, error streaks
 - After each game, evaluates last 3 sessions:
-  - Accuracy > 85% + fast time → suggest "Ready for Big Bear? 🐻"
-  - Accuracy < 50% → suggest "Want to try Baby Bear? 🐻"
+  - Accuracy > 85% + fast time → suggest "Ready for Mama? 🐻" (or "Papa? 🐻" if already on Hard)
+  - Accuracy < 50% → suggest "Want to try Baby? 🐻"
 - Non-intrusive suggestion on Win screen only, never forced
 - Performance history in localStorage across sessions
 

@@ -1,7 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { createNewGame, checkMatch } from '../utils/gameLogic.js'
-import { calculateScore } from '../utils/scoreUtils.js'
 import { play, setVolume } from '../utils/audioManager.js'
 
 function detectMatch(grid, i1, i2) {
@@ -91,10 +90,12 @@ const useGameStore = create(
             const finalTime  = get().timer
             const difficulty = get().difficulty
             const pairCount  = grid.length / 2
-            const score      = calculateScore(newMoves, finalTime)
             const board      = get().leaderboard[difficulty] ?? []
-            const isHighScore = board.length < 10 || score > (board[board.length - 1]?.score ?? 0)
-            const result     = { moves: newMoves, time: finalTime, score, timestamp: Date.now(), isHighScore }
+            const lastEntry  = board[board.length - 1]
+            const isHighScore = board.length < 10 ||
+              newMoves < lastEntry.moves ||
+              (newMoves === lastEntry.moves && finalTime < lastEntry.time)
+            const result     = { moves: newMoves, time: finalTime, timestamp: Date.now(), isHighScore }
             const perf       = {
               difficulty,
               accuracy:        pairCount / newMoves,
