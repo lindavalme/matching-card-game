@@ -1,12 +1,12 @@
-# Pairzy — Gameplay Overview
+# Twinzy — Gameplay Overview
 
 *Living document. Update as mechanics evolve.*
 
 ---
 
-## What Is Pairzy?
+## What Is Twinzy?
 
-Pairzy is a single-player memory card game. Cards are placed face-down in a grid. On each turn, the player flips two cards. If they match, the pair is locked face-up. If they don't, both cards flip back face-down. The goal is to find all pairs in as few moves as possible.
+Twinzy is a single-player memory card game. Cards are placed face-down in a grid. On each turn, the player flips two cards. If they match, the pair is locked face-up. If they don't, both cards flip back face-down. The goal is to find all pairs in as few moves as possible.
 
 ---
 
@@ -73,7 +73,7 @@ The final elapsed time is used in the score formula and saved to the Leaderboard
 
 ## Adaptive Difficulty
 
-After every completed game, Pairzy reviews the last 3 sessions for that difficulty level and may suggest a change.
+After every completed game, Twinzy reviews the last 3 sessions for that difficulty level and may suggest a change.
 
 **Triggers:**
 - **Suggest harder** (Easy or Hard): accuracy > 85% AND average time per match < 8 seconds across the last 3 games

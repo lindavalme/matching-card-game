@@ -1,4 +1,4 @@
-# Pairzy — UX Backlog
+# Twinzy — UX Backlog
 
 Assessed 2026-05-28. Each item is tagged by **type** and **relevance** (High / Medium / Low).
 
@@ -24,7 +24,7 @@ Types: `Bug` · `Layout` · `Visual` · `UX Flow` · `Feature` · `Copy`
 | 5 | **Parent bar icons are near-invisible** — 🏆 and ⚙️ use `text-charcoal-300` with no labels. Hard for parents to discover. | Home | Visual |
 | 6 | **No difficulty description on tiles** — a first-time player can't tell what Baby Bear vs Papa Bear means until they start. A one-line hint (e.g. "12 cards · easy") would help. | Home | Feature |
 | 7 | **Tap to Start content is bottom-heavy** — the label, headline, and hint cluster in the lower 40% of a large blank screen. Back arrow is stranded alone at top-left. | Tap to Start | Layout |
-| 8 | **Card back face is plain** — solid indigo + white `?` is functional but low-delight. A subtle pattern or the Pairzy 🐾 logo on the back would enrich the unrevealed state. | Game Board | Visual |
+| 8 | **Card back face is plain** — solid indigo + white `?` is functional but low-delight. A subtle pattern or the Twinzy 🐾 logo on the back would enrich the unrevealed state. | Game Board | Visual |
 | 9 | **No pairs-found counter for Mama/Papa Bear** — Baby Bear has the star bar; harder modes only show moves + timer. A "4 / 8 pairs found" indicator gives parents and children clear progress. | Game Board | Feature |
 | 10 | **3-second win-screen stat delay feels long on repeat plays** — intentional for first-time celebration, but every subsequent game makes parents wait 3 full seconds for stats and CTAs. | Win Screen | UX Flow |
 | 11 | **"Play Again" routes through Tap to Start** — the intermediate screen adds friction on replays. For a child-focused flow, Play Again could skip straight to a new game. | Win Screen | UX Flow |
