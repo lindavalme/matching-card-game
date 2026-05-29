@@ -286,6 +286,29 @@
   transition-duration: 0.01ms !important;
 }
 
+/* ─── CARD ANIMATIONS ────────────────────────────────────────────────────── */
+@keyframes card-shimmer {
+  0%   { transform: translateX(-120%) skewX(-20deg); opacity: 0.7; }
+  60%  { opacity: 0.9; }
+  100% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
+}
+
+.card-matched-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  width: 60%;
+  animation: card-shimmer 0.55s ease-out 0.25s both;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
 /* ─── BASE RESET ─────────────────────────────────────────────────────────── */
 html {
   font-size: 16px;

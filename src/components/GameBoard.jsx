@@ -9,6 +9,15 @@ import { getGridSize } from '../utils/gameLogic.js'
 import { formatTime } from '../utils/scoreUtils.js'
 import { selectActiveTheme } from '../config/themes.js'
 
+function StatChip({ label, value }) {
+  return (
+    <div className="flex flex-col items-center bg-charcoal-50 dark:bg-charcoal-800 rounded-xl px-4 py-2 min-w-[64px]">
+      <span className="text-label-small uppercase tracking-widest text-charcoal-400 dark:text-charcoal-500 leading-none mb-0.5">{label}</span>
+      <span className="text-numeric-score text-charcoal-800 dark:text-charcoal-100" style={{ fontFamily: 'var(--font-mono)' }}>{value}</span>
+    </div>
+  )
+}
+
 function StarProgress({ filled }) {
   return (
     <div className="flex gap-1" aria-label={`${filled} of 3 stars`} role="img">
@@ -33,8 +42,16 @@ export default function GameBoard() {
   const { navigate } = useNavigationStore()
 
   const cols         = getGridSize(difficulty)
+  const rows         = difficulty === 'hardest' ? 6 : 4
   const gridCols     = cols === 3 ? 'grid-cols-3' : 'grid-cols-4'
+  const gridRows     = difficulty === 'hardest' ? 'grid-rows-6' : 'grid-rows-4'
   const gap          = difficulty === 'hardest' ? 'gap-2' : 'gap-3'
+  const wScale       = (cols / rows).toFixed(4)
+  const hScale       = (rows / cols).toFixed(4)
+  const gridStyle    = {
+    width:  `min(calc(100vw - 2rem), calc((100dvh - 8rem) * ${wScale}))`,
+    height: `min(calc((100vw - 2rem) * ${hScale}), calc(100dvh - 8rem))`,
+  }
   const matchedPairs = matched.length / 2
   const starsFilled  = Math.min(3, Math.floor(matchedPairs / 2))
 
@@ -98,23 +115,21 @@ export default function GameBoard() {
   return (
     <div className="relative min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg-page)' }}>
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-charcoal-100 dark:border-charcoal-700">
+      <header className="flex items-center justify-between px-6 py-5 border-b border-charcoal-100 dark:border-charcoal-700">
         {difficulty === 'easy' ? (
-          <StarProgress filled={starsFilled} />
+          <div className="bg-charcoal-50 dark:bg-charcoal-800 rounded-xl px-4 py-2">
+            <StarProgress filled={starsFilled} />
+          </div>
         ) : (
-          <div className="flex gap-4">
-            <span className="text-base text-charcoal-500 dark:text-charcoal-200" style={{ fontFamily: 'var(--font-numeric)' }}>
-              🔄 {moves}
-            </span>
-            <span className="text-base text-charcoal-500 dark:text-charcoal-200" style={{ fontFamily: 'var(--font-numeric)' }}>
-              ⏱ {formatTime(timer)}
-            </span>
+          <div className="flex gap-2">
+            <StatChip label="Moves" value={moves} />
+            <StatChip label="Time" value={formatTime(timer)} />
           </div>
         )}
 
         <button
           onClick={pause}
-          className="w-11 h-11 flex flex-col items-center justify-center rounded-xl text-charcoal-500 dark:text-charcoal-300 hover:bg-charcoal-100 transition-colors"
+          className="w-12 h-12 flex flex-col items-center justify-center rounded-xl bg-charcoal-50 dark:bg-charcoal-800 text-charcoal-600 dark:text-charcoal-300 hover:bg-charcoal-100 transition-colors"
           aria-label="Pause (parent)"
         >
           <span className="text-xl leading-none">⏸</span>
@@ -125,7 +140,7 @@ export default function GameBoard() {
       {/* Grid */}
       <main className="flex-1 min-h-0 flex items-center justify-center px-4 py-3">
         {grid.length > 0 ? (
-          <div ref={gridRef} className={`grid ${gridCols} ${gap} w-full`}>
+          <div ref={gridRef} className={`grid ${gridCols} ${gridRows} ${gap} mx-auto`} style={gridStyle}>
             {grid.map((card, index) => (
               <Card
                 key={card.id}
