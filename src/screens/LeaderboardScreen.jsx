@@ -49,8 +49,9 @@ export default function LeaderboardScreen() {
 
       {/* Tabs */}
       <div className="flex gap-2 px-6 pt-4 pb-2">
-        <Tab label="Baby Bear 🐻" active={tab === 'easy'} onClick={() => setTab('easy')} />
-        <Tab label="Big Bear 🐻"  active={tab === 'hard'} onClick={() => setTab('hard')} />
+        <Tab label="Baby Bear 🐻" active={tab === 'easy'}    onClick={() => setTab('easy')}    />
+        <Tab label="Mama Bear 🐻" active={tab === 'hard'}    onClick={() => setTab('hard')}    />
+        <Tab label="Papa Bear 🐻" active={tab === 'hardest'} onClick={() => setTab('hardest')} />
       </div>
 
       {/* Entries */}
@@ -78,7 +79,7 @@ export default function LeaderboardScreen() {
           </button>
         </div>
       ) : (
-        <ol className="flex-1 px-6 py-2 space-y-1 overflow-hidden" aria-label={`${tab === 'easy' ? 'Baby Bear' : 'Big Bear'} leaderboard`}>
+        <ol className="flex-1 px-6 py-2 space-y-1 overflow-hidden" aria-label={`${tab === 'easy' ? 'Baby Bear' : tab === 'hard' ? 'Mama Bear' : 'Papa Bear'} leaderboard`}>
           {entries.map((entry, i) => {
             const isYou = lastResult?.timestamp === entry.timestamp
             return (

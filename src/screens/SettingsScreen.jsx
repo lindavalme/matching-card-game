@@ -18,7 +18,7 @@ function ToggleRow({ label, description, checked, onChange }) {
   return (
     <label
       htmlFor={id}
-      className="flex items-center justify-between py-3 cursor-pointer select-none"
+      className="flex items-center justify-between py-4 px-5 cursor-pointer select-none"
     >
       <div>
         <p className="text-body-md text-charcoal-800" style={{ fontFamily: 'var(--font-body)' }}>
@@ -58,8 +58,9 @@ function DifficultySelector({ value, onChange }) {
   return (
     <div className="flex gap-2 py-2">
       {[
-        { id: 'easy', label: 'Baby Bear 🐻' },
-        { id: 'hard', label: 'Big Bear 🐻' },
+        { id: 'easy',    label: 'Baby Bear 🐻' },
+        { id: 'hard',    label: 'Mama Bear 🐻' },
+        { id: 'hardest', label: 'Papa Bear 🐻' },
       ].map(opt => (
         <button
           key={opt.id}
@@ -112,8 +113,8 @@ export default function SettingsScreen() {
         {/* Gameplay */}
         <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}>
           <SectionHeader title="Gameplay" />
-          <div className="bg-white rounded-2xl px-4 shadow-soft">
-            <p className="text-body-sm text-charcoal-500 pt-3 pb-1" style={{ fontFamily: 'var(--font-body)' }}>
+          <div className="bg-white rounded-xl px-4 shadow-soft">
+            <p className="text-body-sm text-charcoal-500 pt-3 pb-1 px-5" style={{ fontFamily: 'var(--font-body)' }}>
               Default difficulty
             </p>
             <DifficultySelector
@@ -127,8 +128,8 @@ export default function SettingsScreen() {
         {/* Audio */}
         <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
           <SectionHeader title="Audio" />
-          <div className="bg-white rounded-2xl px-4 shadow-soft">
-            <div className="py-4 flex items-center gap-4">
+          <div className="bg-white rounded-xl px-4 shadow-soft">
+            <div className="py-4 px-5 flex items-center gap-4">
               <span className="text-xl" aria-hidden="true">🔈</span>
               <input
                 type="range"
@@ -151,7 +152,7 @@ export default function SettingsScreen() {
         {/* Display */}
         <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
           <SectionHeader title="Display" />
-          <div className="bg-white rounded-2xl px-4 shadow-soft divide-y divide-charcoal-50">
+          <div className="bg-white rounded-xl px-4 shadow-soft divide-y divide-charcoal-50">
             <ToggleRow
               label="Dark Mode"
               checked={settings.darkMode}
@@ -169,7 +170,7 @@ export default function SettingsScreen() {
               checked={settings.highContrast ?? false}
               onChange={v => updateSettings({ highContrast: v })}
             />
-            <div className="py-3">
+            <div className="py-4 px-5">
               <button
                 onClick={() => navigate('color-picker')}
                 className="flex items-center justify-between w-full text-left"
@@ -187,7 +188,7 @@ export default function SettingsScreen() {
         <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
           <div className="border-t-2 border-charcoal-100 pt-8">
             <SectionHeader title="Danger Zone" />
-            <div className="bg-coral-50 rounded-2xl px-4 py-6 flex flex-col items-center gap-3">
+            <div className="bg-coral-50 rounded-xl px-4 py-6 flex flex-col items-center gap-3">
               <p
                 className="text-sm text-charcoal-500 text-center"
                 style={{ fontFamily: 'var(--font-body)' }}

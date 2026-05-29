@@ -59,7 +59,7 @@ export default function HomeScreen() {
       style={{ backgroundColor: 'var(--color-bg-page)' }}
     >
       {/* Title + content */}
-      <div className="flex-1 flex flex-col items-center justify-center gap-8">
+      <div className="flex-1 flex flex-col items-center justify-center gap-8 p-6">
         <h1
           className="text-display-lg text-indigo-500 text-center"
           style={{ fontFamily: 'var(--font-display)' }}
@@ -77,9 +77,15 @@ export default function HomeScreen() {
           />
           <DifficultyTile
             cols={4} rows={4}
-            label="Big Bear 🐻"
+            label="Mama Bear 🐻"
             selected={selectedDifficulty === 'hard'}
             onSelect={() => setSelectedDifficulty('hard')}
+          />
+          <DifficultyTile
+            cols={4} rows={6}
+            label="Papa Bear 🐻"
+            selected={selectedDifficulty === 'hardest'}
+            onSelect={() => setSelectedDifficulty('hardest')}
           />
         </div>
 

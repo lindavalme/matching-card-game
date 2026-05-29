@@ -36,7 +36,7 @@ const useGameStore = create(
       },
 
       // ── Leaderboard ───────────────────────────────────────────────────────
-      leaderboard: { easy: [], hard: [] },
+      leaderboard: { easy: [], hard: [], hardest: [] },
 
       // ── Performance history (adaptive difficulty) ─────────────────────────
       performanceHistory: [],
@@ -140,7 +140,7 @@ const useGameStore = create(
         set({ currentThemeId: id, customColors }),
 
       resetLeaderboard: () =>
-        set({ leaderboard: { easy: [], hard: [] } }),
+        set({ leaderboard: { easy: [], hard: [], hardest: [] } }),
     }),
     {
       name: 'pairzy-data',

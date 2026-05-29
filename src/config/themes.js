@@ -24,7 +24,7 @@ export const animalsTheme = {
   id: 'animals',
   name: 'Animals',
   emoji: '🐾',
-  cards: ['🐶', '🐱', '🐰', '🐻', '🦊', '🐼', '🐸', '🐯'],
+  cards: ['🐶', '🐱', '🐰', '🐻', '🦊', '🐼', '🐸', '🐯', '🦁', '🐵', '🐘', '🦒'],
   colors: tokens.color,
   particles: {
     type: 'burst',
