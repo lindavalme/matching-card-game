@@ -35,14 +35,14 @@ export default function SplashScreen({ onComplete }) {
       >
         Twinzy
       </motion.h1>
-      <motion.span
+      {/* <motion.span
         animate={{ scale: [1, 1.12, 1] }}
         transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
         className="text-6xl"
         aria-hidden="true"
       >
         {theme.emoji}
-      </motion.span>
+      </motion.span> */}
     </motion.div>
   )
 }
