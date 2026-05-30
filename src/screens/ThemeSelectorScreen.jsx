@@ -3,8 +3,7 @@ import useNavigationStore from '../store/navigationStore.js'
 import useGameStore from '../store/gameStore.js'
 import { nanaboobooTheme, ourFamilyTheme } from '../config/themes.js'
 import useImagePreloader from '../hooks/useImagePreloader.js'
-
-const ALL_IMAGE_URLS = [...nanaboobooTheme.cards, ...ourFamilyTheme.cards]
+import useDynamicThemeCards from '../hooks/useDynamicThemeCards.js'
 
 function ThemeTile({ emoji, name, description, selected, disabled, onSelect }) {
   return (
@@ -51,7 +50,9 @@ function ThemeTile({ emoji, name, description, selected, disabled, onSelect }) {
 export default function ThemeSelectorScreen() {
   const { goBack } = useNavigationStore()
   const { currentThemeId, setTheme } = useGameStore()
-  useImagePreloader(ALL_IMAGE_URLS)
+  const { cards: nanaCards } = useDynamicThemeCards(nanaboobooTheme)
+  const { cards: familyCards } = useDynamicThemeCards(ourFamilyTheme)
+  useImagePreloader([...nanaCards, ...familyCards])
 
   function selectAndReturn(id) {
     setTheme(id)
@@ -127,7 +128,7 @@ export default function ThemeSelectorScreen() {
         >
           <ThemeTile
             emoji="🍕"
-            name="Yummy Food"
+            name="Food"
             description="🍕 🍔 🍟 🍦 🍩 🍪 🌮 🍎"
             selected={currentThemeId === 'food'}
             onSelect={() => selectAndReturn('food')}

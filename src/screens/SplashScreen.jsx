@@ -3,9 +3,11 @@ import { motion } from 'framer-motion'
 import useGameStore from '../store/gameStore.js'
 import { selectActiveTheme } from '../config/themes.js'
 import useImagePreloader from '../hooks/useImagePreloader.js'
+import useDynamicThemeCards from '../hooks/useDynamicThemeCards.js'
 
 export default function SplashScreen({ onComplete }) {
   const theme = useGameStore(selectActiveTheme)
+  useDynamicThemeCards(theme)
   const { isReady } = useImagePreloader(theme.cards)
   const [minTimerDone, setMinTimerDone] = useState(false)
 

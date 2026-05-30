@@ -53,8 +53,7 @@ export const nanaboobooTheme = {
   name: 'NaNaBooBoo',
   emoji: '👧🏾',
   faceType: 'image',
-  // Fill in each URL after uploading PNGs to the card-faces bucket in Supabase.
-  // Need at least 6 for Baby mode, 8 for Mama, 12 for Papa.
+  folder: 'nanabooboo',
   cards: [
     'https://yowhigeaycnkvcqsuhxu.supabase.co/storage/v1/object/public/card-faces/nanabooboo/face-01.png',
     'https://yowhigeaycnkvcqsuhxu.supabase.co/storage/v1/object/public/card-faces/nanabooboo/face-02.png',
@@ -91,6 +90,7 @@ export const ourFamilyTheme = {
   name: 'Our Family',
   emoji: '👨‍👩🥰',
   faceType: 'image',
+  folder: 'family',
   cards: [
     'https://yowhigeaycnkvcqsuhxu.supabase.co/storage/v1/object/public/card-faces/family/face-01.png',
     'https://yowhigeaycnkvcqsuhxu.supabase.co/storage/v1/object/public/card-faces/family/face-02.png',

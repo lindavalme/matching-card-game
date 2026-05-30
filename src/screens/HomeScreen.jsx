@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import useNavigationStore from '../store/navigationStore.js'
 import useGameStore from '../store/gameStore.js'
 import { selectActiveTheme } from '../config/themes.js'
+import useDynamicThemeCards from '../hooks/useDynamicThemeCards.js'
 
 function GridPreview({ cols, rows, selected }) {
   return (
@@ -55,9 +56,10 @@ export default function HomeScreen() {
   const { navigate } = useNavigationStore()
   const { settings, startGame } = useGameStore()
   const theme = useGameStore(selectActiveTheme)
+  const { cards: resolvedCards } = useDynamicThemeCards(theme)
   const [selectedDifficulty, setSelectedDifficulty] = useState(settings.defaultDifficulty ?? 'easy')
   function handlePlay() {
-    startGame(selectedDifficulty, theme.cards)
+    startGame(selectedDifficulty, resolvedCards)
     navigate('game')
   }
 
