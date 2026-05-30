@@ -30,7 +30,7 @@ export default function SplashScreen({ onComplete }) {
         initial={{ scale: 0.8, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 0.15, type: 'spring' }}
-        className="text-display-lg text-indigo-500"
+        className="text-display-lg text-secondary"
         style={{ fontFamily: 'var(--font-display)' }}
       >
         Twinzy

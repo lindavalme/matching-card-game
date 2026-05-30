@@ -10,7 +10,7 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
       style={{ perspective: '800px' }}
       whileHover={!showFront ? { scale: 1.06 } : {}}
       animate={isMismatched
-        ? { x: [-14, 14, -10, 10, -6, 6, 0], backgroundColor: ['#FECACA', '#FECACA', 'transparent'] }
+        ? { x: [-14, 14, -10, 10, -6, 6, 0], backgroundColor: ['var(--color-coral-100)', 'var(--color-coral-100)', 'transparent'] }
         : { x: 0, backgroundColor: 'transparent' }
       }
       transition={isMismatched
@@ -49,13 +49,16 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
           transition={{
             scale: { duration: 0.4, delay: 0.3, ease: [0.34, 1.56, 0.64, 1] },
           }}
-          className={`absolute inset-0 flex items-center justify-center rounded-2xl select-none ${
+          className={`absolute inset-0 flex items-center justify-center rounded-2xl select-none border-4 ${
             isMatched
-              ? 'text-5xl bg-mint-100 border-4 border-mint-500 shadow-card-matched card-matched-shimmer overflow-hidden'
-              : 'text-4xl bg-white border-4 shadow-coral-tinted'
+              ? 'text-5xl shadow-card-matched card-matched-shimmer overflow-hidden'
+              : 'text-4xl bg-white shadow-coral-tinted'
           }`}
           style={{
-            ...(isMatched ? {} : { borderColor: 'var(--color-card-active-border)' }),
+            ...(isMatched
+              ? { backgroundColor: 'var(--color-card-matched)', borderColor: 'var(--color-card-matched-border)' }
+              : { borderColor: 'var(--color-card-active-border)' }
+            ),
             backfaceVisibility: 'hidden',
             WebkitBackfaceVisibility: 'hidden',
           }}
@@ -68,7 +71,7 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
             : emoji
           }
           {isMatched && (
-            <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-mint-500 flex items-center justify-center text-white text-xs leading-none select-none" aria-hidden="true">
+            <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-success flex items-center justify-center text-white text-xs leading-none select-none" aria-hidden="true">
               ✓
             </span>
           )}

@@ -15,7 +15,7 @@ function GridPreview({ cols, rows, selected }) {
         <div
           key={i}
           className={`w-3 h-3 rounded-sm transition-colors ${
-            selected ? 'bg-indigo-400' : 'bg-charcoal-200'
+            selected ? 'bg-secondary' : 'bg-charcoal-200'
           }`}
         />
       ))}
@@ -29,9 +29,10 @@ function DifficultyTile({ cols, rows, label, selected, onSelect }) {
       onClick={onSelect}
       className={`flex-1 flex flex-col items-center gap-3 p-4 min-h-28 rounded-2xl border-4 transition-all duration-150 ${
         selected
-          ? 'border-coral-500 bg-coral-50'
-          : 'border-charcoal-100 hover:border-charcoal-300 dark:border-charcoal-700'
+          ? 'border-primary'
+          : 'border-border hover:border-charcoal-300'
       }`}
+      style={selected ? { backgroundColor: 'var(--color-primary-bg)' } : {}}
       style={selected ? {} : { backgroundColor: 'var(--color-bg-surface)' }}
       aria-pressed={selected}
     >
@@ -39,7 +40,8 @@ function DifficultyTile({ cols, rows, label, selected, onSelect }) {
         <GridPreview cols={cols} rows={rows} selected={selected} />
       </div>
       <span
-        className={`text-sm font-semibold ${selected ? 'text-coral-700' : 'text-charcoal-500 dark:text-charcoal-100'}`}
+        className="text-sm font-semibold"
+        style={{ color: selected ? 'var(--color-primary-emphasis)' : 'var(--color-text-secondary)' }}
         style={{ fontFamily: 'var(--font-display)' }}
       >
         {label}
@@ -66,7 +68,7 @@ export default function HomeScreen() {
       {/* Title + content */}
       <div className="flex-1 flex flex-col items-center justify-center gap-8 p-6">
         <h1
-          className="text-display-lg text-indigo-500 text-center"
+          className="text-display-lg text-secondary text-center"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           Twinzy
@@ -100,7 +102,7 @@ export default function HomeScreen() {
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
           whileTap={{ scale: 0.96 }}
           onClick={handlePlay}
-          className="w-full py-6 bg-coral-500 text-white rounded-3xl text-4xl font-extrabold shadow-btn-primary active:translate-y-1"
+          className="w-full py-6 bg-primary text-white rounded-3xl text-4xl font-extrabold shadow-btn-primary active:translate-y-1"
           style={{ fontFamily: 'var(--font-display)' }}
           aria-label="Play"
         >
@@ -110,7 +112,8 @@ export default function HomeScreen() {
         {/* Theme selector CTA */}
         <button
           onClick={() => navigate('theme-selector')}
-          className="text-sm text-charcoal-500 dark:text-charcoal-300 hover:text-indigo-500 transition-colors underline underline-offset-2"
+          className="text-sm hover:text-secondary transition-colors underline underline-offset-2"
+          style={{ color: 'var(--color-text-secondary)' }}
           style={{ fontFamily: 'var(--font-body)' }}
         >
           Change theme
@@ -121,14 +124,16 @@ export default function HomeScreen() {
       <div className="flex justify-center gap-8 py-3">
         <button
           onClick={() => navigate('leaderboard')}
-          className="w-11 h-11 flex items-center justify-center text-charcoal-400 hover:text-charcoal-500 dark:text-charcoal-300 transition-colors text-xl"
+          className="w-11 h-11 flex items-center justify-center transition-colors text-xl"
+          style={{ color: 'var(--color-text-secondary)' }}
           aria-label="Leaderboard"
         >
           🏆
         </button>
         <button
           onClick={() => navigate('settings')}
-          className="w-11 h-11 flex items-center justify-center text-charcoal-400 hover:text-charcoal-500 dark:text-charcoal-300 transition-colors text-xl"
+          className="w-11 h-11 flex items-center justify-center transition-colors text-xl"
+          style={{ color: 'var(--color-text-secondary)' }}
           aria-label="Settings"
         >
           ⚙️

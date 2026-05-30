@@ -10,14 +10,14 @@ function StatCard({ label, value }) {
   return (
     <div className="flex flex-col items-center gap-1 py-3 px-4 bg-white rounded-2xl shadow-soft flex-1">
       <span
-        className="text-xs text-charcoal-500"
-        style={{ fontFamily: 'var(--font-body)' }}
+        className="text-xs"
+        style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-secondary)' }}
       >
         {label}
       </span>
       <span
-        className="text-numeric text-charcoal-900"
-        style={{ fontFamily: 'var(--font-numeric)' }}
+        className="text-numeric"
+        style={{ fontFamily: 'var(--font-numeric)', color: 'var(--color-text-primary)' }}
       >
         {value}
       </span>
@@ -43,9 +43,9 @@ export default function WinScreen() {
       <ParticleCanvas colors={theme.particles.colors} />
 
       {/* Twinzy header */}
-      <header className="relative z-10 px-6 py-4 border-b border-charcoal-100">
+      <header className="relative z-10 px-6 py-4 border-b" style={{ borderColor: 'var(--color-border-default)' }}>
         <h2
-          className="text-2xl font-bold text-indigo-500"
+          className="text-2xl font-bold text-secondary"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           Twinzy
@@ -71,7 +71,8 @@ export default function WinScreen() {
           initial={{ y: 16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.2, duration: 0.4 }}
-          className="text-display-lg text-coral-700 text-center"
+          className="text-display-lg text-center"
+          style={{ color: 'var(--color-primary-emphasis)' }}
           style={{ fontFamily: 'var(--font-display)' }}
         >
           You Win!
@@ -83,7 +84,8 @@ export default function WinScreen() {
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.35, type: 'spring', stiffness: 300 }}
-            className="px-4 py-1.5 bg-lemon-400 dark:bg-lemon-300 text-charcoal-900 rounded-full text-sm font-bold shadow-soft"
+            className="px-4 py-1.5 rounded-full text-sm font-bold shadow-soft"
+            style={{ backgroundColor: 'var(--color-accent-bg)', color: 'var(--color-text-on-accent)' }}
             style={{ fontFamily: 'var(--font-display)' }}
           >
             New High Score! ⭐
@@ -108,7 +110,7 @@ export default function WinScreen() {
           transition={{ delay: 0.55, duration: 0.4 }}
           whileTap={{ scale: 0.97 }}
           onClick={() => { startGame(difficulty, theme.cards); navigateFresh('game') }}
-          className="w-full py-5 bg-coral-500 text-white rounded-2xl text-2xl font-extrabold shadow-btn-primary active:translate-y-0.5"
+          className="w-full py-5 bg-primary text-white rounded-2xl text-2xl font-extrabold shadow-btn-primary active:translate-y-0.5"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           Play Again 🎉
@@ -120,7 +122,8 @@ export default function WinScreen() {
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.9, duration: 0.3 }}
-            className="flex items-center gap-2 text-sm text-indigo-600"
+            className="flex items-center gap-2 text-sm"
+          style={{ color: 'var(--color-secondary-pressed)' }}
             style={{ fontFamily: 'var(--font-display)' }}
           >
             <span>
@@ -152,15 +155,15 @@ export default function WinScreen() {
         >
           <button
             onClick={() => navigate('leaderboard')}
-            className="text-sm font-semibold text-charcoal-500 dark:text-charcoal-300 underline underline-offset-2 hover:text-indigo-500 transition-colors"
-            style={{ fontFamily: 'var(--font-display)' }}
+            className="text-sm font-semibold underline underline-offset-2 hover:text-secondary transition-colors"
+            style={{ fontFamily: 'var(--font-display)', color: 'var(--color-text-secondary)' }}
           >
             View Scores
           </button>
           <button
             onClick={() => navigate('home')}
-            className="text-sm font-semibold text-charcoal-500 dark:text-charcoal-300 underline underline-offset-2 hover:text-indigo-500 transition-colors"
-            style={{ fontFamily: 'var(--font-display)' }}
+            className="text-sm font-semibold underline underline-offset-2 hover:text-secondary transition-colors"
+            style={{ fontFamily: 'var(--font-display)', color: 'var(--color-text-secondary)' }}
           >
             🏠 Home
           </button>
