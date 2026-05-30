@@ -70,7 +70,7 @@ export default function ColorPickerScreen() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg-page)' }}>
       {/* Header */}
-      <header className="flex items-center gap-3 px-6 py-4 border-b border-charcoal-100">
+      <header className="flex items-center gap-3 px-6 py-4 border-b" style={{ borderColor: 'var(--color-border-default)' }}>
         <button
           onClick={goBack}
           className="w-11 h-11 flex items-center justify-center rounded-xl text-charcoal-400 hover:bg-charcoal-100 transition-colors text-xl"
@@ -79,8 +79,8 @@ export default function ColorPickerScreen() {
           ←
         </button>
         <h1
-          className="text-heading-md text-charcoal-900"
-          style={{ fontFamily: 'var(--font-display)' }}
+          className="text-heading-md"
+          style={{ fontFamily: 'var(--font-display)', color: 'var(--color-text-primary)' }}
         >
           Custom Colors 🎨
         </h1>
@@ -163,14 +163,14 @@ export default function ColorPickerScreen() {
                   type="color"
                   value={primary}
                   onChange={e => { setPrimary(e.target.value); setSelected(-1) }}
-                  className="w-10 h-10 rounded-lg border-2 border-charcoal-100 cursor-pointer"
+                  className="w-10 h-10 rounded-lg border-2 border-border cursor-pointer"
                   aria-label="Primary color"
                 />
                 <input
                   type="text"
                   value={primary}
                   onChange={e => { if (/^#[0-9a-fA-F]{0,6}$/.test(e.target.value)) { setPrimary(e.target.value); setSelected(-1) } }}
-                  className="flex-1 border-2 border-charcoal-100 rounded-lg px-3 py-2 text-sm font-mono text-charcoal-700"
+                  className="flex-1 border-2 border-border rounded-lg px-3 py-2 text-sm font-mono text-charcoal-700"
                   maxLength={7}
                   aria-label="Primary color hex"
                 />
@@ -183,14 +183,14 @@ export default function ColorPickerScreen() {
                   type="color"
                   value={secondary}
                   onChange={e => { setSecondary(e.target.value); setSelected(-1) }}
-                  className="w-10 h-10 rounded-lg border-2 border-charcoal-100 cursor-pointer"
+                  className="w-10 h-10 rounded-lg border-2 border-border cursor-pointer"
                   aria-label="Secondary color"
                 />
                 <input
                   type="text"
                   value={secondary}
                   onChange={e => { if (/^#[0-9a-fA-F]{0,6}$/.test(e.target.value)) { setSecondary(e.target.value); setSelected(-1) } }}
-                  className="flex-1 border-2 border-charcoal-100 rounded-lg px-3 py-2 text-sm font-mono text-charcoal-700"
+                  className="flex-1 border-2 border-border rounded-lg px-3 py-2 text-sm font-mono text-charcoal-700"
                   maxLength={7}
                   aria-label="Secondary color hex"
                 />
@@ -204,7 +204,7 @@ export default function ColorPickerScreen() {
       <div className="fixed bottom-0 left-0 right-0 px-6 pb-6 pt-3 bg-gradient-to-t from-cream-100 to-transparent">
         <button
           onClick={handleSave}
-          className="w-full py-5 bg-coral-500 text-white rounded-2xl text-xl font-bold shadow-btn-primary"
+          className="w-full py-5 bg-primary text-white rounded-2xl text-xl font-bold shadow-btn-primary"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           Save Theme

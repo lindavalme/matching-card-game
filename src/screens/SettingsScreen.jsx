@@ -6,8 +6,8 @@ import useGameStore from '../store/gameStore.js'
 function SectionHeader({ title }) {
   return (
     <h2
-      className="text-xs font-semibold uppercase tracking-widest text-charcoal-500 dark:text-charcoal-200 mb-3 px-4"
-      style={{ fontFamily: 'var(--font-body)' }}
+      className="text-xs font-semibold uppercase tracking-widest mb-3 px-4"
+      style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-secondary)' }}
     >
       {title}
     </h2>
@@ -22,11 +22,11 @@ function ToggleRow({ label, description, checked, onChange }) {
       className="flex items-center justify-between py-4 px-5 cursor-pointer select-none"
     >
       <div>
-        <p className="text-body-md text-charcoal-800 dark:text-charcoal-100" style={{ fontFamily: 'var(--font-body)' }}>
+        <p className="text-body-md" style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-primary)' }}>
           {label}
         </p>
         {description && (
-          <p className="text-xs text-charcoal-500 dark:text-charcoal-300 mt-0.5" style={{ fontFamily: 'var(--font-body)' }}>
+          <p className="text-xs mt-0.5" style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-secondary)' }}>
             {description}
           </p>
         )}
@@ -41,7 +41,7 @@ function ToggleRow({ label, description, checked, onChange }) {
         />
         <div
           className={`w-12 h-7 rounded-full transition-colors duration-200 ${
-            checked ? 'bg-indigo-500' : 'bg-charcoal-200'
+            checked ? 'bg-secondary' : 'bg-charcoal-200'
           }`}
         >
           <div
@@ -69,8 +69,8 @@ function DifficultySelector({ value, onChange }) {
           aria-pressed={value === opt.id}
           className={`flex-1 py-3 rounded-xl text-sm font-semibold transition-all ${
             value === opt.id
-              ? 'bg-indigo-500 text-white shadow-btn-secondary'
-              : 'bg-white text-charcoal-500 border-2 border-charcoal-100 hover:border-charcoal-300'
+              ? 'bg-secondary text-white shadow-btn-secondary'
+              : 'bg-white text-charcoal-500 border-2 border-border hover:border-charcoal-300'
           }`}
           style={{ fontFamily: 'var(--font-display)' }}
         >
@@ -95,7 +95,7 @@ export default function SettingsScreen() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg-page)' }}>
       {/* Header */}
-      <header className="flex items-center gap-3 px-6 py-4 border-b border-charcoal-100">
+      <header className="flex items-center gap-3 px-6 py-4 border-b" style={{ borderColor: 'var(--color-border-default)' }}>
         <button
           onClick={goBack}
           className="w-11 h-11 flex items-center justify-center rounded-xl text-charcoal-400 hover:bg-charcoal-100 transition-colors text-xl"
@@ -104,8 +104,8 @@ export default function SettingsScreen() {
           ←
         </button>
         <h1
-          className="text-heading-md text-charcoal-900 dark:text-charcoal-100"
-          style={{ fontFamily: 'var(--font-display)' }}
+          className="text-heading-md"
+          style={{ fontFamily: 'var(--font-display)', color: 'var(--color-text-primary)' }}
         >
           ⚙️ Settings
         </h1>
@@ -159,8 +159,8 @@ export default function SettingsScreen() {
                 aria-label={`Volume: ${settings.volume}%`}
               />
               <span
-                className="text-sm text-charcoal-500 dark:text-charcoal-300 w-10 text-right"
-                style={{ fontFamily: 'var(--font-numeric)' }}
+                className="text-sm w-10 text-right"
+                style={{ fontFamily: 'var(--font-numeric)', color: 'var(--color-text-secondary)' }}
               >
                 {settings.volume}%
               </span>
@@ -189,10 +189,10 @@ export default function SettingsScreen() {
                 onClick={() => navigate('color-picker')}
                 className="flex items-center justify-between w-full text-left"
               >
-                <span className="text-body-md text-charcoal-800 dark:text-charcoal-100" style={{ fontFamily: 'var(--font-body)' }}>
+                <span className="text-body-md" style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-primary)' }}>
                   Custom Colors
                 </span>
-                <span className="text-charcoal-400 text-lg">›</span>
+                <span className="text-lg" style={{ color: 'var(--color-text-secondary)' }}>›</span>
               </button>
             </div>
           </div>
@@ -200,19 +200,19 @@ export default function SettingsScreen() {
 
         {/* Danger zone */}
         <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-          <div className="border-t-2 border-charcoal-100 pt-8">
+          <div className="border-t-2 pt-8" style={{ borderColor: 'var(--color-border-default)' }}>
             <SectionHeader title="Danger Zone" />
-            <div className="bg-coral-50 rounded-xl px-4 py-6 flex flex-col items-center gap-3">
+            <div className="rounded-xl px-4 py-6 flex flex-col items-center gap-3" style={{ backgroundColor: 'var(--color-primary-bg)' }}>
               <p
-                className="text-sm text-charcoal-500 text-center"
-                style={{ fontFamily: 'var(--font-body)' }}
+                className="text-sm text-center"
+                style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-secondary)' }}
               >
                 This will permanently delete all saved scores.
               </p>
               <button
                 onClick={handleResetLeaderboard}
-                className="px-6 py-3 border-2 border-coral-400 text-coral-700 rounded-xl font-semibold text-sm hover:bg-coral-100 transition-colors"
-                style={{ fontFamily: 'var(--font-display)' }}
+                className="px-6 py-3 border-2 rounded-xl font-semibold text-sm hover:bg-coral-100 transition-colors"
+                style={{ fontFamily: 'var(--font-display)', borderColor: 'var(--color-primary-hover)', color: 'var(--color-primary-emphasis)' }}
               >
                 Reset Leaderboard
               </button>

@@ -10,7 +10,7 @@ function Tab({ label, active, onClick }) {
       onClick={onClick}
       className={`flex-1 py-3 rounded-xl text-sm font-semibold transition-all ${
         active
-          ? 'bg-indigo-500 text-white shadow-btn-secondary'
+          ? 'bg-secondary text-white shadow-btn-secondary'
           : 'text-charcoal-400 hover:text-charcoal-600'
       }`}
       style={{ fontFamily: 'var(--font-display)' }}
@@ -31,7 +31,7 @@ export default function LeaderboardScreen() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg-page)' }}>
       {/* Header */}
-      <header className="flex items-center gap-3 px-6 py-4 border-b border-charcoal-100">
+      <header className="flex items-center gap-3 px-6 py-4 border-b" style={{ borderColor: 'var(--color-border-default)' }}>
         <button
           onClick={goBack}
           className="w-11 h-11 flex items-center justify-center rounded-xl text-charcoal-400 hover:bg-charcoal-100 transition-colors text-xl"
@@ -40,8 +40,8 @@ export default function LeaderboardScreen() {
           ←
         </button>
         <h1
-          className="text-heading-md text-charcoal-900 dark:text-charcoal-100"
-          style={{ fontFamily: 'var(--font-display)' }}
+          className="text-heading-md"
+          style={{ fontFamily: 'var(--font-display)', color: 'var(--color-text-primary)' }}
         >
           🏆 Scores
         </h1>
@@ -72,7 +72,7 @@ export default function LeaderboardScreen() {
           </p>
           <button
             onClick={() => navigate('home')}
-            className="mt-2 px-6 py-4 bg-coral-500 text-white rounded-xl font-bold shadow-btn-primary"
+            className="mt-2 px-6 py-4 bg-primary text-white rounded-xl font-bold shadow-btn-primary"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             Play Now
@@ -90,13 +90,14 @@ export default function LeaderboardScreen() {
                 transition={{ delay: i * 0.04 }}
                 className={`flex items-center gap-3 py-3 rounded-xl transition-colors ${
                   isYou
-                    ? 'border-l-4 border-coral-500 bg-coral-50 pr-3 pl-3'
+                    ? 'border-l-4 border-primary pr-3 pl-3'
                     : 'pr-3 pl-4'
                 }`}
-                style={isYou ? {} : { backgroundColor: 'var(--color-bg-surface)' }}
+                style={isYou ? { backgroundColor: 'var(--color-primary-bg)' } : { backgroundColor: 'var(--color-bg-surface)' }}
               >
                 <span
-                  className="text-heading-lg text-charcoal-900 dark:text-charcoal-100 w-7 shrink-0"
+                  className="text-heading-lg w-7 shrink-0"
+                  style={{ color: 'var(--color-text-primary)' }}
                   style={{ fontFamily: 'var(--font-numeric)' }}
                 >
                   {i + 1}

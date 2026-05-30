@@ -222,6 +222,13 @@
   --color-border-strong:  var(--color-charcoal-300);
   --color-border-focus:   var(--color-indigo-500);
 
+  /* Color — Semantic: Extended (fills gaps in component usage) */
+  --color-primary-bg:       var(--color-coral-50);
+  --color-primary-emphasis: var(--color-coral-700);
+  --color-bg-surface-subtle:var(--color-charcoal-50);
+  --color-text-tertiary:    var(--color-charcoal-400);
+  --color-accent-bg:        var(--color-lemon-400);
+
   /* Typography */
   --font-display:  'Baloo 2', cursive;
   --font-body:     'DM Sans', sans-serif;
@@ -258,15 +265,17 @@
 }
 
 .dark {
-  --color-bg-page:           #13111F;
-  --color-bg-surface:        #1E1B30;
-  --color-bg-surface-raised: #252140;
-  --color-bg-overlay:        #0A0820;
-  --color-text-primary:      #F0EEF8;
-  --color-text-secondary:    #A09BBF;
-  --color-text-disabled:     #5E5880;
-  --color-border-default:    #2E2952;
-  --color-border-strong:     #443F66;
+  --color-bg-page:            #13111F;
+  --color-bg-surface:         #1E1B30;
+  --color-bg-surface-raised:  #252140;
+  --color-bg-overlay:         #0A0820;
+  --color-text-primary:       #F0EEF8;
+  --color-text-secondary:     #A09BBF;
+  --color-text-disabled:      #5E5880;
+  --color-border-default:     #2E2952;
+  --color-border-strong:      #443F66;
+  --color-bg-surface-subtle:  #2E2952;
+  --color-accent-bg:          #FFDD52;
 }
 
 

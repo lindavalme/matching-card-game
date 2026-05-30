@@ -11,9 +11,9 @@ import { selectActiveTheme } from '../config/themes.js'
 
 function StatChip({ label, value }) {
   return (
-    <div className="flex flex-col items-center bg-charcoal-50 dark:bg-charcoal-800 rounded-xl px-4 py-2 min-w-[64px]">
-      <span className="text-label-small uppercase tracking-widest text-charcoal-400 dark:text-charcoal-500 leading-none mb-0.5">{label}</span>
-      <span className="text-numeric-score text-charcoal-800 dark:text-charcoal-100" style={{ fontFamily: 'var(--font-mono)' }}>{value}</span>
+    <div className="flex flex-col items-center rounded-xl px-4 py-2 min-w-[64px]" style={{ backgroundColor: 'var(--color-bg-surface-subtle)' }}>
+      <span className="text-label-small uppercase tracking-widest leading-none mb-0.5" style={{ color: 'var(--color-text-tertiary)' }}>{label}</span>
+      <span className="text-numeric-score" style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-primary)' }}>{value}</span>
     </div>
   )
 }
@@ -24,7 +24,8 @@ function StarProgress({ filled }) {
       {[0, 1, 2].map(i => (
         <span
           key={i}
-          className={`text-2xl transition-all duration-300 ${i < filled ? 'text-lemon-700 scale-110' : 'text-charcoal-400'}`}
+          className={`text-2xl transition-all duration-300 ${i < filled ? 'scale-110' : ''}`}
+          style={{ color: i < filled ? 'var(--color-primary-emphasis)' : 'var(--color-text-tertiary)' }}
         >
           ★
         </span>
@@ -115,18 +116,19 @@ export default function GameBoard() {
   return (
     <div className="relative min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg-page)' }}>
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-5 border-b border-charcoal-100 dark:border-charcoal-700">
+      <header className="flex items-center justify-between px-6 py-5 border-b" style={{ borderColor: 'var(--color-border-default)' }}>
         <button
           onClick={pause}
-          className="w-12 h-12 flex flex-col items-center justify-center rounded-xl bg-charcoal-50 dark:bg-charcoal-800 text-charcoal-600 dark:text-charcoal-300 hover:bg-charcoal-100 transition-colors"
+          className="w-12 h-12 flex flex-col items-center justify-center rounded-xl hover:bg-charcoal-100 transition-colors"
+          style={{ backgroundColor: 'var(--color-bg-surface-subtle)', color: 'var(--color-text-secondary)' }}
           aria-label="Pause (parent)"
         >
           <span className="text-xl leading-none">⏸</span>
-          <span className="text-xs text-charcoal-500 dark:text-charcoal-300 leading-none mt-0.5" style={{ fontFamily: 'var(--font-body)' }}>Pause</span>
+          <span className="text-xs leading-none mt-0.5" style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-secondary)' }}>Pause</span>
         </button>
 
         {difficulty === 'easy' ? (
-          <div className="bg-charcoal-50 dark:bg-charcoal-800 rounded-xl px-4 py-2">
+          <div className="rounded-xl px-4 py-2" style={{ backgroundColor: 'var(--color-bg-surface-subtle)' }}>
             <StarProgress filled={starsFilled} />
           </div>
         ) : (
@@ -155,7 +157,7 @@ export default function GameBoard() {
             ))}
           </div>
         ) : (
-          <p className="text-charcoal-400">Loading…</p>
+          <p style={{ color: 'var(--color-text-tertiary)' }}>Loading…</p>
         )}
       </main>
 
