@@ -1,7 +1,8 @@
-import { useRef } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import useNavigationStore from '../store/navigationStore.js'
 import useGameStore from '../store/gameStore.js'
+import { getCustomColorsEnabled } from '../utils/flags.js'
 
 function SectionHeader({ title }) {
   return (
@@ -85,6 +86,11 @@ export default function SettingsScreen() {
   const { goBack, navigate } = useNavigationStore()
   const { settings, updateSettings, resetLeaderboard } = useGameStore()
   const prevVolume = useRef(settings.volume > 0 ? settings.volume : 80)
+  const [customColorsEnabled, setCustomColorsEnabled] = useState(false)
+
+  useEffect(() => {
+    getCustomColorsEnabled().then(setCustomColorsEnabled)
+  }, [])
 
   function handleResetLeaderboard() {
     if (window.confirm('Reset all leaderboard scores? This cannot be undone.')) {
@@ -184,17 +190,19 @@ export default function SettingsScreen() {
               onChange={v => updateSettings({ animations: v })}
             />
 
-            <div className="py-4 px-5">
-              <button
-                onClick={() => navigate('color-picker')}
-                className="flex items-center justify-between w-full text-left"
-              >
-                <span className="text-body-md" style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-primary)' }}>
-                  Custom Colors
-                </span>
-                <span className="text-lg" style={{ color: 'var(--color-text-secondary)' }}>›</span>
-              </button>
-            </div>
+            {customColorsEnabled && (
+              <div className="py-4 px-5">
+                <button
+                  onClick={() => navigate('color-picker')}
+                  className="flex items-center justify-between w-full text-left"
+                >
+                  <span className="text-body-md" style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-primary)' }}>
+                    Custom Colors
+                  </span>
+                  <span className="text-lg" style={{ color: 'var(--color-text-secondary)' }}>›</span>
+                </button>
+              </div>
+            )}
           </div>
         </motion.section>
 
