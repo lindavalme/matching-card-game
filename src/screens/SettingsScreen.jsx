@@ -208,7 +208,7 @@ export default function SettingsScreen() {
 
         {/* Danger zone */}
         <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-          <div className="border-t-2 pt-8" style={{ borderColor: 'var(--color-border-default)' }}>
+          <div className="pt-8">
             <SectionHeader title="Danger Zone" />
             <div className="rounded-xl px-4 py-6 flex flex-col items-center gap-3" style={{ backgroundColor: 'var(--color-primary-bg)' }}>
               <p

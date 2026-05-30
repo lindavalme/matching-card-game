@@ -128,7 +128,7 @@ export default function ThemeSelectorScreen() {
         >
           <ThemeTile
             emoji="🍕"
-            name="Yummy Food"
+            name="Food"
             description="🍕 🍔 🍟 🍦 🍩 🍪 🌮 🍎"
             selected={currentThemeId === 'food'}
             onSelect={() => selectAndReturn('food')}
