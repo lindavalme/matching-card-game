@@ -45,7 +45,7 @@ export default function WinScreen() {
       {/* Particle burst — sits behind everything */}
       <ParticleCanvas colors={theme.particles.colors} />
 
-      {/* Twinzy header */}
+      {/* Twinzy header
       <header className="relative z-10 px-6 py-4 border-b" style={{ borderColor: 'var(--color-border-default)' }}>
         <h2
           className="text-2xl font-bold text-secondary"
@@ -53,7 +53,7 @@ export default function WinScreen() {
         >
           Twinzy
         </h2>
-      </header>
+      </header> */}
 
       {/* Content */}
       <main className="relative z-10 flex-1 flex flex-col items-center justify-center gap-6 px-6 pb-10">
