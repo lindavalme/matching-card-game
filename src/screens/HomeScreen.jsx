@@ -32,8 +32,7 @@ function DifficultyTile({ cols, rows, label, selected, onSelect }) {
           ? 'border-primary'
           : 'border-border hover:border-charcoal-300'
       }`}
-      style={selected ? { backgroundColor: 'var(--color-primary-bg)' } : {}}
-      style={selected ? {} : { backgroundColor: 'var(--color-bg-surface)' }}
+      style={{ backgroundColor: selected ? 'var(--color-primary-bg)' : 'var(--color-bg-surface)' }}
       aria-pressed={selected}
     >
       <div className="flex items-end justify-center h-24">
@@ -41,8 +40,10 @@ function DifficultyTile({ cols, rows, label, selected, onSelect }) {
       </div>
       <span
         className="text-sm font-semibold"
-        style={{ color: selected ? 'var(--color-primary-emphasis)' : 'var(--color-text-secondary)' }}
-        style={{ fontFamily: 'var(--font-display)' }}
+        style={{
+          fontFamily: 'var(--font-display)',
+          color: selected ? 'var(--color-primary-emphasis)' : 'var(--color-text-secondary)',
+        }}
       >
         {label}
       </span>
@@ -109,14 +110,17 @@ export default function HomeScreen() {
           Play! 🐾
         </motion.button>
 
-        {/* Theme selector CTA */}
+        {/* Theme selector CTA — outlined secondary button */}
         <button
           onClick={() => navigate('theme-selector')}
-          className="text-sm hover:text-secondary transition-colors underline underline-offset-2"
-          style={{ color: 'var(--color-text-secondary)' }}
-          style={{ fontFamily: 'var(--font-body)' }}
+          className="w-full py-4 rounded-2xl border-2 text-lg font-bold transition-colors active:translate-y-0.5"
+          style={{
+            fontFamily: 'var(--font-display)',
+            borderColor: 'var(--color-secondary)',
+            color: 'var(--color-secondary)',
+          }}
         >
-          Change theme
+          Change theme 🎨
         </button>
       </div>
 

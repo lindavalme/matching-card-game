@@ -59,14 +59,14 @@ export default function LeaderboardScreen() {
         <div className="flex-1 flex flex-col items-center justify-center gap-4 px-6 pb-12">
           <span className="text-6xl" aria-hidden="true">🏆</span>
           <p
-            className="text-heading-sm text-charcoal-400 text-center"
-            style={{ fontFamily: 'var(--font-display)' }}
+            className="text-heading-sm text-center"
+            style={{ fontFamily: 'var(--font-display)', color: 'var(--color-text-tertiary)' }}
           >
             No scores yet
           </p>
           <p
-            className="text-body-sm text-charcoal-300 text-center"
-            style={{ fontFamily: 'var(--font-body)' }}
+            className="text-body-sm text-center"
+            style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-disabled)' }}
           >
             Finish your first game to appear here!
           </p>
@@ -97,15 +97,14 @@ export default function LeaderboardScreen() {
               >
                 <span
                   className="text-heading-lg w-7 shrink-0"
-                  style={{ color: 'var(--color-text-primary)' }}
-                  style={{ fontFamily: 'var(--font-numeric)' }}
+                  style={{ fontFamily: 'var(--font-numeric)', color: 'var(--color-text-primary)' }}
                 >
                   {i + 1}
                 </span>
                 <div className="flex-1 min-w-0">
                   <span
-                    className="text-body-sm text-charcoal-500 dark:text-charcoal-300"
-                    style={{ fontFamily: 'var(--font-body)' }}
+                    className="text-body-sm"
+                    style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-secondary)' }}
                   >
                     {formatTime(entry.time)} · {entry.moves} moves
                   </span>

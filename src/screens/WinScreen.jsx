@@ -8,7 +8,10 @@ import { getSuggestion } from '../utils/adaptiveDifficulty.js'
 
 function StatCard({ label, value }) {
   return (
-    <div className="flex flex-col items-center gap-1 py-3 px-4 bg-white rounded-2xl shadow-soft flex-1">
+    <div
+      className="flex flex-col items-center gap-1 py-3 px-4 rounded-2xl shadow-soft flex-1"
+      style={{ backgroundColor: 'var(--color-bg-surface)' }}
+    >
       <span
         className="text-xs"
         style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-secondary)' }}
@@ -72,8 +75,7 @@ export default function WinScreen() {
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.2, duration: 0.4 }}
           className="text-display-lg text-center"
-          style={{ color: 'var(--color-primary-emphasis)' }}
-          style={{ fontFamily: 'var(--font-display)' }}
+          style={{ fontFamily: 'var(--font-display)', color: 'var(--color-primary-emphasis)' }}
         >
           You Win!
         </motion.h1>
@@ -85,8 +87,11 @@ export default function WinScreen() {
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.35, type: 'spring', stiffness: 300 }}
             className="px-4 py-1.5 rounded-full text-sm font-bold shadow-soft"
-            style={{ backgroundColor: 'var(--color-accent-bg)', color: 'var(--color-text-on-accent)' }}
-            style={{ fontFamily: 'var(--font-display)' }}
+            style={{
+              fontFamily: 'var(--font-display)',
+              backgroundColor: 'var(--color-accent-bg)',
+              color: 'var(--color-text-on-accent)',
+            }}
           >
             New High Score! ⭐
           </motion.div>
@@ -123,8 +128,7 @@ export default function WinScreen() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.9, duration: 0.3 }}
             className="flex items-center gap-2 text-sm"
-          style={{ color: 'var(--color-secondary-pressed)' }}
-            style={{ fontFamily: 'var(--font-display)' }}
+            style={{ fontFamily: 'var(--font-display)', color: 'var(--color-secondary-pressed)' }}
           >
             <span>
               {suggestion === 'harder'
@@ -146,24 +150,32 @@ export default function WinScreen() {
           </motion.div>
         )}
 
-        {/* Secondary CTAs */}
+        {/* Secondary CTAs — outlined buttons */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.7, duration: 0.4 }}
-          className="flex gap-6 justify-center"
+          className="flex gap-3 w-full"
         >
           <button
             onClick={() => navigate('leaderboard')}
-            className="text-sm font-semibold underline underline-offset-2 hover:text-secondary transition-colors"
-            style={{ fontFamily: 'var(--font-display)', color: 'var(--color-text-secondary)' }}
+            className="flex-1 py-4 rounded-xl border-2 text-base font-bold transition-colors active:translate-y-0.5"
+            style={{
+              fontFamily: 'var(--font-display)',
+              borderColor: 'var(--color-secondary)',
+              color: 'var(--color-secondary)',
+            }}
           >
-            View Scores
+            🏆 Scores
           </button>
           <button
             onClick={() => navigate('home')}
-            className="text-sm font-semibold underline underline-offset-2 hover:text-secondary transition-colors"
-            style={{ fontFamily: 'var(--font-display)', color: 'var(--color-text-secondary)' }}
+            className="flex-1 py-4 rounded-xl border-2 text-base font-bold transition-colors active:translate-y-0.5"
+            style={{
+              fontFamily: 'var(--font-display)',
+              borderColor: 'var(--color-secondary)',
+              color: 'var(--color-secondary)',
+            }}
           >
             🏠 Home
           </button>

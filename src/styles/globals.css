@@ -78,6 +78,7 @@
   --color-background: #FFFDF7;
   --color-surface:    #FFFFFF;
   --color-error:      #E04D20;
+  --color-border:     #D9D6EC;
 
   /* Font families */
   --font-display: 'Baloo 2', cursive;
@@ -218,6 +219,7 @@
   --color-text-link:      var(--color-indigo-500);
 
   /* Color — Semantic: Border */
+  --color-border:         var(--color-charcoal-100);
   --color-border-default: var(--color-charcoal-100);
   --color-border-strong:  var(--color-charcoal-300);
   --color-border-focus:   var(--color-indigo-500);
@@ -272,6 +274,7 @@
   --color-text-primary:       #F0EEF8;
   --color-text-secondary:     #A09BBF;
   --color-text-disabled:      #5E5880;
+  --color-border:             #2E2952;
   --color-border-default:     #2E2952;
   --color-border-strong:      #443F66;
   --color-bg-surface-subtle:  #2E2952;

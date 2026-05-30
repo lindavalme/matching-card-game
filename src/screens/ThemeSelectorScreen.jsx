@@ -25,15 +25,16 @@ function ThemeTile({ emoji, name, description, selected, disabled, onSelect }) {
       <div className="flex-1 min-w-0">
         <p
           className="font-semibold"
-          style={{ color: disabled ? 'var(--color-text-tertiary)' : selected ? 'var(--color-primary-pressed)' : 'var(--color-text-primary)' }}
-          style={{ fontFamily: 'var(--font-display)' }}
+          style={{
+            fontFamily: 'var(--font-display)',
+            color: disabled ? 'var(--color-text-tertiary)' : selected ? 'var(--color-primary-pressed)' : 'var(--color-text-primary)',
+          }}
         >
           {name}
         </p>
         <p
           className="text-xs mt-0.5"
-          style={{ color: 'var(--color-text-tertiary)' }}
-          style={{ fontFamily: 'var(--font-body)' }}
+          style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-tertiary)' }}
         >
           {description}
         </p>
@@ -69,8 +70,8 @@ export default function ThemeSelectorScreen() {
           ←
         </button>
         <h1
-          className="text-heading-md text-charcoal-900"
-          style={{ fontFamily: 'var(--font-display)' }}
+          className="text-heading-md"
+          style={{ fontFamily: 'var(--font-display)', color: 'var(--color-text-primary)' }}
         >
           Choose a Theme
         </h1>
