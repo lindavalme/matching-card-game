@@ -116,7 +116,7 @@ export default function SettingsScreen() {
         <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}>
           <SectionHeader title="Gameplay" />
           <div className="rounded-xl px-4 shadow-soft" style={{ backgroundColor: 'var(--color-bg-surface)' }}>
-            <p className="text-body-sm text-charcoal-500 dark:text-charcoal-300 pt-3 pb-1 px-5" style={{ fontFamily: 'var(--font-body)' }}>
+            <p className="text-body-sm pt-3 pb-1 px-5" style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-secondary)' }}>
               Default difficulty
             </p>
             <DifficultySelector
@@ -141,7 +141,7 @@ export default function SettingsScreen() {
                     updateSettings({ volume: prevVolume.current })
                   }
                 }}
-                className="text-xl leading-none w-8 h-8 flex items-center justify-center rounded-lg hover:bg-charcoal-100 dark:hover:bg-charcoal-700 transition-colors"
+                className="text-xl leading-none w-8 h-8 flex items-center justify-center rounded-lg hover:bg-charcoal-100 transition-colors"
                 aria-label={settings.volume === 0 ? 'Unmute' : 'Mute'}
               >
                 {settings.volume === 0 ? '🔇' : '🔊'}
@@ -171,7 +171,7 @@ export default function SettingsScreen() {
         {/* Display */}
         <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
           <SectionHeader title="Display" />
-          <div className="rounded-xl px-4 shadow-soft divide-y divide-charcoal-50 dark:divide-charcoal-700" style={{ backgroundColor: 'var(--color-bg-surface)' }}>
+          <div className="rounded-xl px-4 shadow-soft divide-y" style={{ backgroundColor: 'var(--color-bg-surface)', borderColor: 'var(--color-border-default)' }}>
             <ToggleRow
               label="Dark Mode"
               checked={settings.darkMode}
