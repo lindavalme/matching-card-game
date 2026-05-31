@@ -4,6 +4,7 @@ import useGameStore from '../store/gameStore.js'
 import useNavigationStore from '../store/navigationStore.js'
 import CTAButton from './ui/CTAButton.jsx'
 import Toggle from './ui/Toggle.jsx'
+import { DARK_MODE_ENABLED } from '../utils/flags.js'
 
 const HOLD_MS = 1500
 
@@ -134,12 +135,14 @@ export default function PauseOverlay() {
             checked={settings.volume > 0}
             onChange={v => updateSettings({ volume: v ? 80 : 0 })}
           />
-          <MiniToggleRow
-            icon="🌙"
-            label="Dark mode"
-            checked={settings.darkMode}
-            onChange={v => updateSettings({ darkMode: v })}
-          />
+          {DARK_MODE_ENABLED && (
+            <MiniToggleRow
+              icon="🌙"
+              label="Dark mode"
+              checked={settings.darkMode}
+              onChange={v => updateSettings({ darkMode: v })}
+            />
+          )}
           <MiniToggleRow
             icon="✨"
             label="Animations"

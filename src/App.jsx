@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
 import { SpeedInsights } from "@vercel/speed-insights/react"
+import { DARK_MODE_ENABLED } from './utils/flags.js'
 import useNavigationStore from './store/navigationStore.js'
 import useGameStore from './store/gameStore.js'
 import HomeScreen from './screens/HomeScreen.jsx'
@@ -29,7 +30,11 @@ export default function App() {
   const [splashDone, setSplashDone] = useState(false)
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', settings.darkMode ? 'dark' : 'light')
+    if (DARK_MODE_ENABLED) {
+      document.documentElement.setAttribute('data-theme', settings.darkMode ? 'dark' : 'light')
+    } else {
+      document.documentElement.removeAttribute('data-theme')
+    }
   }, [settings.darkMode])
 
   return (
