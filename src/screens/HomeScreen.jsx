@@ -94,27 +94,28 @@ export default function HomeScreen() {
           />
         </div>
 
-        {/* CTA */}
-        <CTAButton onClick={handlePlay} pulse>
-          Play! 🐾
-        </CTAButton>
-
         {/* Change theme */}
         <button
           onClick={() => navigate('theme-selector')}
           className="flex items-center justify-center gap-2 w-full transition-opacity active:opacity-70"
           style={{
-            padding: '14px 20px',
+            padding: '20px 20px',
             borderRadius: 'var(--radius-md)',
             backgroundColor: 'var(--btn-secondary-bg)',
             color: 'var(--btn-secondary-text)',
             fontFamily: 'var(--font-display)',
             fontSize: 'var(--text-md)',
-          }}
-        >
-          <span aria-hidden="true">{theme.emoji}</span>
+          }}>
+          {/* <span aria-hidden="true">{theme.emoji}</span> */}
           Change theme
         </button>
+
+        {/* CTA */}
+        <CTAButton onClick={handlePlay} pulse>
+          Play! 🐾
+        </CTAButton>
+
+        
       </div>
     </div>
   )

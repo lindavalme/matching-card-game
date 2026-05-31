@@ -9,7 +9,7 @@ export default function SecondaryButton({ children, onClick, fullWidth = true, i
         color: 'var(--btn-secondary-text)',
         fontFamily: 'var(--font-display)',
         fontSize: 'var(--text-md)',
-        padding: '14px 20px',
+        padding: '20px 20px',
         minHeight: '52px',
       }}
     >

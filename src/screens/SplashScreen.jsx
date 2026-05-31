@@ -25,7 +25,7 @@ export default function SplashScreen({ onComplete }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="min-h-screen flex flex-col items-center justify-center gap-4"
+      className="w-full min-h-screen flex flex-col items-center justify-center gap-4"
       style={{ backgroundColor: 'var(--bg-hero)' }}
     >
       <motion.h1
