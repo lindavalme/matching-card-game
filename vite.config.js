@@ -9,6 +9,5 @@ export default defineConfig({
   ],
   server: {
     port: 5173,
-    allowedHosts: ['boating-heat-million-railroad.trycloudflare.com'],
   },
 })

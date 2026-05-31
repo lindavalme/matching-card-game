@@ -1,293 +1,477 @@
 @import "tailwindcss";
 
-/* Restrict dark: variants to the explicit .dark class only (not prefers-color-scheme) */
-@custom-variant dark (&:where(.dark, .dark *));
+/* Dark mode — data-theme attribute (respects in-app toggle independent of OS) */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* ─── TAILWIND v4 THEME — maps token values to utility classes ───────────── */
+/* ═══ TAILWIND v4 THEME ══════════════════════════════════════════════════════
+   Maps token values to Tailwind utility classes.
+   Raw palette → static utilities (bg-green-500, text-warm-700, etc.)
+   Semantic aliases → accessed via CSS vars in style= props, not Tailwind classes.
+   ══════════════════════════════════════════════════════════════════════════ */
 @theme {
-  /* Coral scale */
-  --color-coral-50:  #FFF0EB;
-  --color-coral-100: #FFD9CE;
-  --color-coral-200: #FFBBA6;
-  --color-coral-300: #FF9A7E;
-  --color-coral-400: #FB8162;
-  --color-coral-500: #F96B3F;
-  --color-coral-600: #E04D20;
-  --color-coral-700: #B33A14;
-  --color-coral-800: #8A2A0C;
-  --color-coral-900: #621D07;
+  /* Green family */
+  --color-green-900: #071F10;
+  --color-green-800: #0A3018;
+  --color-green-700: #1A5C3A;
+  --color-green-600: #2A7A55;
+  --color-green-500: #34A36A;
+  --color-green-400: #4EC47E;
+  --color-green-300: #6AE090;
+  --color-green-200: #80F0B0;
+  --color-green-100: #C8EDD8;
+  --color-green-50:  #EDF8F2;
 
-  /* Indigo scale (overrides Tailwind default) */
-  --color-indigo-50:  #ECEFFE;
-  --color-indigo-100: #CDD2FC;
-  --color-indigo-200: #A8B0F8;
-  --color-indigo-300: #7F8EF5;
-  --color-indigo-400: #6070F0;
-  --color-indigo-500: #3D4FE0;
-  --color-indigo-600: #2535C4;
-  --color-indigo-700: #1A2499;
-  --color-indigo-800: #111870;
-  --color-indigo-900: #0A0E4A;
+  /* Warm neutral family */
+  --color-warm-900: #2A4A38;
+  --color-warm-700: #A8836A;
+  --color-warm-600: #C4A882;
+  --color-warm-400: #D9C8B4;
+  --color-warm-300: #EAD9C4;
+  --color-warm-200: #F0E8DC;
+  --color-warm-100: #FBF6EF;
 
-  /* Lemon scale */
-  --color-lemon-50:  #FFFBE8;
-  --color-lemon-100: #FFF3BD;
-  --color-lemon-200: #FFE980;
-  --color-lemon-300: #FFDD52;
-  --color-lemon-400: #FFD53E;
-  --color-lemon-500: #FFD53E;
-  --color-lemon-600: #E6B800;
-  --color-lemon-700: #B38E00;
-  --color-lemon-800: #7A6000;
-  --color-lemon-900: #4A3A00;
+  /* Coral family */
+  --color-coral-700: #C84830;
+  --color-coral-500: #E07060;
+  --color-coral-200: #FFD0C8;
+  --color-coral-50:  #FEF0EE;
 
-  /* Mint scale */
-  --color-mint-50:  #E8FBF5;
-  --color-mint-100: #C7F2E3;
-  --color-mint-200: #93E6CB;
-  --color-mint-300: #55D5AD;
-  --color-mint-400: #33CC9B;
-  --color-mint-500: #22D9A0;
-  --color-mint-600: #17B882;
-  --color-mint-700: #0D8F63;
-  --color-mint-800: #096645;
-  --color-mint-900: #054028;
+  /* Amber family */
+  --color-amber-700: #5A4000;
+  --color-amber-500: #B8A020;
+  --color-amber-300: #F5D840;
 
-  /* Charcoal scale */
-  --color-charcoal-50:  #F5F4FA;
-  --color-charcoal-100: #D9D6EC;
-  --color-charcoal-200: #B8B3D8;
-  --color-charcoal-300: #9C96B8;
-  --color-charcoal-400: #7A7399;
-  --color-charcoal-500: #5E5880;
-  --color-charcoal-600: #443F66;
-  --color-charcoal-700: #2E2952;
-  --color-charcoal-800: #1C1640;
-  --color-charcoal-900: #1C1640;
+  /* Silver family (leaderboard only) */
+  --color-silver-500: #B0B0B0;
+  --color-silver-300: #A0A0A0;
+  --color-silver-100: #E0E0E0;
+  --color-silver-50:  #F2F2F2;
 
-  /* Cream scale */
-  --color-cream-50:  #FFFCF5;
-  --color-cream-100: #FFF8EE;
-  --color-cream-200: #FFFDF7;
-
-  /* Semantic flat colors */
-  --color-primary:    #F96B3F;
-  --color-secondary:  #3D4FE0;
-  --color-accent:     #FFD53E;
-  --color-success:    #22D9A0;
-  --color-background: #FFFDF7;
-  --color-surface:    #FFFFFF;
-  --color-error:      #E04D20;
-  --color-border:     #D9D6EC;
+  /* Bronze family (leaderboard only) */
+  --color-bronze-500: #C4844A;
+  --color-bronze-300: #E8A870;
+  --color-bronze-50:  #FBF0E8;
 
   /* Font families */
-  --font-display: 'Baloo 2', cursive;
-  --font-body:    'DM Sans', sans-serif;
-  --font-mono:    'Space Mono', monospace;
+  --font-display: 'Fredoka One', cursive;
+  --font-label:   system-ui, sans-serif;
 
   /* Border radius */
-  --radius-none: 0px;
-  --radius-sm:   8px;
-  --radius-md:   12px;
-  --radius-lg:   16px;
-  --radius-xl:   24px;
-  --radius-2xl:  32px;
-  --radius-full: 9999px;
+  --radius-full:      9999px;
+  --radius-xl:        28px;
+  --radius-lg:        24px;
+  --radius-md:        20px;
+  --radius-card:      18px;
+  --radius-card-inner: 15px;
+  --radius-seg:       19px;
+  --radius-icon-btn:  16px;
+  --radius-sm:        14px;
+  --radius-xs:        12px;
+  --radius-xxs:       8px;
 
-  /* Box shadows — colored, Pudding Parade signature */
-  --shadow-card:             0 6px 0 0 #1A2499;
-  --shadow-card-hover:       0 8px 0 0 #1A2499, 0 12px 16px 0 rgba(61,79,224,0.25);
-  --shadow-card-matched:     0 6px 0 0 #0D8F63, 0 10px 20px 2px rgba(34,217,160,0.35);
-  --shadow-card-pressed:     0 2px 0 0 #1A2499;
-  --shadow-btn-primary:      0 5px 0 0 #B33A14;
-  --shadow-btn-secondary:    0 5px 0 0 #1A2499;
-  --shadow-panel:            0 8px 32px 0 rgba(28,22,64,0.12), 0 2px 8px 0 rgba(28,22,64,0.06);
-  --shadow-celebration-glow: 0 0 32px 8px rgba(255,213,62,0.6), 0 0 64px 16px rgba(249,107,63,0.3);
-  --shadow-soft:             0 2px 8px rgba(0,0,0,0.08);
-  --shadow-medium:           0 4px 16px rgba(0,0,0,0.12);
-  --shadow-strong:           0 8px 24px rgba(0,0,0,0.16);
-  --shadow-coral-tinted:     0 4px 12px rgba(255,107,107,0.2);
+  /* Z-index scale */
+  --z-index-card-dots:    1;
+  --z-index-card-shine:   2;
+  --z-index-card-content: 10;
+  --z-index-card-pip:     20;
+  --z-index-hud:          30;
+  --z-index-burst:        40;
+  --z-index-modal:        100;
 }
 
-/* ─── RUNTIME CSS VARIABLES ─────────────────────────────────────────────── */
+
+/* ═══ RUNTIME CSS CUSTOM PROPERTIES (Light mode) ════════════════════════════
+   Source of truth for all semantic color, typography, spacing, and motion
+   values. Components access these via style={{ ... 'var(--token)' }}.
+   Dark mode overrides follow below.
+   ══════════════════════════════════════════════════════════════════════════ */
 :root {
-  /* Color — Primitive: Coral */
-  --color-coral-50:   #FFF0EB;
-  --color-coral-100:  #FFD9CE;
-  --color-coral-200:  #FFBBA6;
-  --color-coral-300:  #FF9A7E;
-  --color-coral-400:  #FB8162;
-  --color-coral-500:  #F96B3F;
-  --color-coral-600:  #E04D20;
-  --color-coral-700:  #B33A14;
-  --color-coral-800:  #8A2A0C;
-  --color-coral-900:  #621D07;
+  /* ── COLOR — GREEN FAMILY ────────────────────────────────────────────── */
+  --color-green-900: #071F10;
+  --color-green-800: #0A3018;
+  --color-green-700: #1A5C3A;
+  --color-green-600: #2A7A55;
+  --color-green-500: #34A36A;
+  --color-green-400: #4EC47E;
+  --color-green-300: #6AE090;
+  --color-green-200: #80F0B0;
+  --color-green-100: #C8EDD8;
+  --color-green-050: #EDF8F2;
 
-  /* Color — Primitive: Indigo */
-  --color-indigo-50:  #ECEFFE;
-  --color-indigo-100: #CDD2FC;
-  --color-indigo-200: #A8B0F8;
-  --color-indigo-300: #7F8EF5;
-  --color-indigo-400: #6070F0;
-  --color-indigo-500: #3D4FE0;
-  --color-indigo-600: #2535C4;
-  --color-indigo-700: #1A2499;
-  --color-indigo-800: #111870;
-  --color-indigo-900: #0A0E4A;
+  /* ── COLOR — WARM NEUTRAL FAMILY ────────────────────────────────────── */
+  --color-warm-900: #2A4A38;
+  --color-warm-700: #A8836A;
+  --color-warm-600: #C4A882;
+  --color-warm-400: #D9C8B4;
+  --color-warm-300: #EAD9C4;
+  --color-warm-200: #F0E8DC;
+  --color-warm-100: #FBF6EF;
 
-  /* Color — Primitive: Lemon */
-  --color-lemon-50:   #FFFBE8;
-  --color-lemon-100:  #FFF3BD;
-  --color-lemon-200:  #FFE980;
-  --color-lemon-300:  #FFDD52;
-  --color-lemon-400:  #FFD53E;
-  --color-lemon-500:  #FFD53E;
-  --color-lemon-600:  #E6B800;
-  --color-lemon-700:  #B38E00;
-  --color-lemon-800:  #7A6000;
-  --color-lemon-900:  #4A3A00;
+  /* ── COLOR — CORAL FAMILY (error / mismatch) ─────────────────────────── */
+  --color-coral-700: #C84830;
+  --color-coral-500: #E07060;
+  --color-coral-200: #FFD0C8;
+  --color-coral-050: #FEF0EE;
 
-  /* Color — Primitive: Mint */
-  --color-mint-50:    #E8FBF5;
-  --color-mint-100:   #C7F2E3;
-  --color-mint-200:   #93E6CB;
-  --color-mint-300:   #55D5AD;
-  --color-mint-400:   #33CC9B;
-  --color-mint-500:   #22D9A0;
-  --color-mint-600:   #17B882;
-  --color-mint-700:   #0D8F63;
-  --color-mint-800:   #096645;
-  --color-mint-900:   #054028;
+  /* ── COLOR — AMBER FAMILY (celebration & badges) ─────────────────────── */
+  --color-amber-700: #5A4000;
+  --color-amber-500: #B8A020;
+  --color-amber-300: #F5D840;
 
-  /* Color — Primitive: Charcoal */
-  --color-charcoal-50:  #F5F4FA;
-  --color-charcoal-100: #D9D6EC;
-  --color-charcoal-200: #B8B3D8;
-  --color-charcoal-300: #9C96B8;
-  --color-charcoal-400: #7A7399;
-  --color-charcoal-500: #5E5880;
-  --color-charcoal-600: #443F66;
-  --color-charcoal-700: #2E2952;
-  --color-charcoal-800: #1C1640;
-  --color-charcoal-900: #1C1640;
+  /* ── COLOR — MEDAL FAMILY (leaderboard only) ─────────────────────────── */
+  --color-silver-500: #B0B0B0;
+  --color-silver-300: #A0A0A0;
+  --color-silver-100: #E0E0E0;
+  --color-silver-050: #F2F2F2;
+  --color-bronze-500: #C4844A;
+  --color-bronze-300: #E8A870;
+  --color-bronze-050: #FBF0E8;
 
-  /* Color — Primitive: Cream */
-  --color-cream-50:   #FFFCF5;
-  --color-cream-100:  #FFF8EE;
-  --color-cream-200:  #FFFDF7;
+  /* ── SEMANTIC ALIASES — Backgrounds ──────────────────────────────────── */
+  --bg-app:              var(--color-warm-100);
+  --bg-surface:          #ffffff;
+  --bg-surface-alt:      var(--color-warm-200);
+  --bg-surface-selected: var(--color-green-050);
+  --bg-hero:             var(--color-green-700);
 
-  /* Color — Semantic: Brand */
-  --color-primary:          var(--color-coral-500);
-  --color-primary-hover:    var(--color-coral-400);
-  --color-primary-pressed:  var(--color-coral-600);
-  --color-primary-shadow:   var(--color-coral-700);
-  --color-secondary:        var(--color-indigo-500);
-  --color-secondary-hover:  var(--color-indigo-400);
-  --color-secondary-pressed:var(--color-indigo-600);
-  --color-secondary-shadow: var(--color-indigo-700);
-  --color-accent:           var(--color-lemon-500);
-  --color-accent-dark:      var(--color-lemon-600);
+  /* ── SEMANTIC ALIASES — Borders ──────────────────────────────────────── */
+  --border-surface:      var(--color-warm-300);
+  --border-surface-alt:  var(--color-warm-200);
+  --border-selected:     var(--color-green-600);
+  --border-stroke:       var(--color-green-900);
 
-  /* Color — Semantic: Feedback */
-  --color-success:          var(--color-mint-500);
-  --color-success-bg:       var(--color-mint-100);
-  --color-success-shadow:   var(--color-mint-700);
-  --color-error:            var(--color-coral-600);
+  /* ── SEMANTIC ALIASES — Text ─────────────────────────────────────────── */
+  --text-primary:           var(--color-green-700);
+  --text-secondary:         var(--color-warm-600);
+  --text-tertiary:          var(--color-warm-400);
+  --text-on-dark:           var(--color-warm-100);
+  --text-on-cta:            #ffffff;
+  --text-outline:           var(--color-green-900);
+  --text-secondary-action:  var(--color-warm-700);
+  --text-destructive:       var(--color-coral-700);
+  --text-accent:            var(--color-green-300);
 
-  /* Color — Semantic: Background */
-  --color-bg-page:          var(--color-cream-200);
-  --color-bg-surface:       #FFFFFF;
-  --color-bg-surface-raised:var(--color-cream-50);
-  --color-bg-overlay:       var(--color-charcoal-900);
+  /* ── SEMANTIC ALIASES — CTA Button ───────────────────────────────────── */
+  --btn-cta-face:       var(--color-green-500);
+  --btn-cta-shine:      var(--color-green-400);
+  --btn-cta-highlight:  var(--color-green-200);
+  --btn-cta-shadow:     var(--color-green-800);
+  --btn-cta-stroke:     var(--color-green-900);
 
-  /* Color — Semantic: Card */
-  --color-card-back:          var(--color-indigo-500);
-  --color-card-back-pattern:  var(--color-indigo-600);
-  --color-card-front:         #FFFFFF;
-  --color-card-matched:       var(--color-mint-100);
-  --color-card-matched-border:var(--color-mint-500);
-  --color-card-active-border: var(--color-primary);
-  --color-card-shadow:        var(--color-indigo-700);
+  /* ── SEMANTIC ALIASES — Secondary Button ─────────────────────────────── */
+  --btn-secondary-bg:   var(--color-warm-200);
+  --btn-secondary-text: var(--color-warm-700);
 
-  /* Color — Semantic: Text */
-  --color-text-primary:   var(--color-charcoal-900);
-  --color-text-secondary: var(--color-charcoal-500);
-  --color-text-disabled:  var(--color-charcoal-300);
-  --color-text-on-primary:#FFFFFF;
-  --color-text-on-dark:   #FFFFFF;
-  --color-text-on-accent: var(--color-charcoal-900);
-  --color-text-link:      var(--color-indigo-500);
+  /* ── SEMANTIC ALIASES — Icon Button ──────────────────────────────────── */
+  --btn-icon-bg:     #ffffff;
+  --btn-icon-border: var(--color-warm-300);
+  --btn-icon-color:  var(--color-warm-700);
 
-  /* Color — Semantic: Border */
-  --color-border:         var(--color-charcoal-100);
-  --color-border-default: var(--color-charcoal-100);
-  --color-border-strong:  var(--color-charcoal-300);
-  --color-border-focus:   var(--color-indigo-500);
+  /* ── SEMANTIC ALIASES — Toggle ────────────────────────────────────────── */
+  --toggle-on:         var(--color-green-600);
+  --toggle-on-border:  var(--color-green-700);
+  --toggle-off:        var(--color-warm-300);
+  --toggle-off-border: var(--color-warm-400);
+  --toggle-thumb:      #ffffff;
 
-  /* Color — Semantic: Extended (fills gaps in component usage) */
-  --color-primary-bg:       var(--color-coral-50);
-  --color-primary-emphasis: var(--color-coral-700);
-  --color-bg-surface-subtle:var(--color-charcoal-50);
-  --color-text-tertiary:    var(--color-charcoal-400);
-  --color-accent-bg:        var(--color-lemon-400);
+  /* ── SEMANTIC ALIASES — Card: Face Down ──────────────────────────────── */
+  --card-back-base:      var(--color-green-700);
+  --card-back-face:      var(--color-green-500);
+  --card-back-highlight: var(--color-green-200);
+  --card-back-shine:     var(--color-green-400);
+  --card-back-stroke:    var(--color-green-900);
+  --card-back-dots:      #ffffff;
 
-  /* Typography */
-  --font-display:  'Baloo 2', cursive;
-  --font-body:     'DM Sans', sans-serif;
-  --font-numeric:  'Space Mono', monospace;
+  /* ── SEMANTIC ALIASES — Card: Face Up ───────────────────────────────── */
+  --card-faceup-base:   var(--color-green-900);
+  --card-faceup-face:   #fffef8;
+  --card-faceup-stroke: var(--color-green-900);
 
-  /* Spacing */
-  --space-0:   0px;  --space-1:   4px;  --space-2:   8px;  --space-3:   12px;
-  --space-4:   16px; --space-5:   20px; --space-6:   24px; --space-7:   32px;
-  --space-8:   40px; --space-9:   48px; --space-10:  64px; --space-11:  80px;
-  --space-12:  96px;
+  /* ── SEMANTIC ALIASES — Card: Matched ───────────────────────────────── */
+  --card-matched-bg:     var(--color-green-100);
+  --card-matched-border: #8ACFAA;
+  --card-matched-pip:    var(--color-green-600);
 
-  /* Border Radius */
-  --radius-none: 0px; --radius-sm: 8px;  --radius-md: 12px; --radius-lg: 16px;
-  --radius-xl: 24px;  --radius-2xl: 32px; --radius-full: 999px;
+  /* ── SEMANTIC ALIASES — Card: Mismatched ────────────────────────────── */
+  --card-miss-base:      var(--color-coral-700);
+  --card-miss-face:      var(--color-coral-050);
+  --card-miss-highlight: var(--color-coral-200);
+  --card-miss-stroke:    var(--color-green-900);
+  --card-miss-pip:       var(--color-coral-700);
 
-  /* Shadows */
-  --shadow-card:             0 6px 0 0 #1A2499;
-  --shadow-card-hover:       0 8px 0 0 #1A2499, 0 12px 16px 0 rgba(61,79,224,0.25);
-  --shadow-card-matched:     0 6px 0 0 #0D8F63, 0 10px 20px 2px rgba(34,217,160,0.35);
-  --shadow-card-pressed:     0 2px 0 0 #1A2499;
-  --shadow-button-primary:   0 5px 0 0 #B33A14;
-  --shadow-button-secondary: 0 5px 0 0 #1A2499;
-  --shadow-panel:            0 8px 32px 0 rgba(28,22,64,0.12), 0 2px 8px 0 rgba(28,22,64,0.06);
-  --shadow-celebration-glow: 0 0 32px 8px rgba(255,213,62,0.6), 0 0 64px 16px rgba(249,107,63,0.3);
+  /* ── SEMANTIC ALIASES — Selection pip ───────────────────────────────── */
+  --pip-selected-bg:     var(--color-green-600);
+  --pip-selected-border: var(--bg-app);
 
-  /* Animation */
-  --duration-instant: 80ms;  --duration-fast: 150ms; --duration-normal: 300ms;
-  --duration-slow: 500ms;    --duration-xslow: 800ms;
-  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-in:      cubic-bezier(0.4, 0, 1, 1);
-  --ease-out:     cubic-bezier(0, 0, 0.2, 1);
-  --stagger-delay: 60ms;
+  /* ── SEMANTIC ALIASES — Badge ────────────────────────────────────────── */
+  --badge-bg:     var(--color-amber-300);
+  --badge-border: var(--color-amber-500);
+  --badge-text:   var(--color-amber-700);
+
+  /* ── SEMANTIC ALIASES — HUD ──────────────────────────────────────────── */
+  --hud-pill-bg:    var(--color-warm-200);
+  --hud-pill-label: var(--color-warm-600);
+  --hud-pill-value: var(--color-green-700);
+
+  /* ── TYPOGRAPHY ──────────────────────────────────────────────────────── */
+  --font-display: 'Fredoka One', cursive;
+  --font-label:   system-ui, sans-serif;
+
+  --text-hero:    72px;
+  --text-title:   42px;
+  --text-heading: 28px;
+  --text-cta:     38px;
+  --text-card-q:  26px;
+  --text-xl:      22px;
+  --text-lg:      20px;
+  --text-md:      18px;
+  --text-base:    16px;
+  --text-sm:      14px;
+  --text-xs:      12px;
+  --text-xxs:     11px;
+  --text-label-tracking: 0.09em;
+
+  --text-stroke-width: 3px;
+  --text-stroke-color: var(--color-green-900);
+
+  /* ── BORDER RADIUS ───────────────────────────────────────────────────── */
+  --radius-full:       9999px;
+  --radius-xl:         28px;
+  --radius-lg:         24px;
+  --radius-md:         20px;
+  --radius-card:       18px;
+  --radius-card-inner: 15px;
+  --radius-seg:        19px;
+  --radius-icon-btn:   16px;
+  --radius-sm:         14px;
+  --radius-xs:         12px;
+  --radius-xxs:        8px;
+
+  /* ── ELEVATION ───────────────────────────────────────────────────────── */
+  --elevation-cta:        10px;
+  --elevation-card:       6px;
+  --elevation-cta-stroke: 3px;
+  --elevation-card-stroke: 2.5px;
+
+  /* ── SPACING ─────────────────────────────────────────────────────────── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-7:  28px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+
+  --screen-padding-x:      26px;
+  --screen-padding-top:    36px;
+  --screen-padding-bottom: 40px;
+
+  --gap-card-grid: 10px;
+  --gap-list:      12px;
+  --gap-group:     24px;
+  --gap-seg:        5px;
+  --gap-seg-pad:    6px;
+
+  /* ── ICON BUTTON ─────────────────────────────────────────────────────── */
+  --icon-btn-size:       48px;
+  --icon-btn-radius:     var(--radius-icon-btn);
+  --icon-btn-bg:         var(--btn-icon-bg);
+  --icon-btn-border:     2px solid var(--btn-icon-border);
+  --icon-btn-color:      var(--btn-icon-color);
+  --icon-btn-icon-size:  22px;
+
+  /* ── HUD ─────────────────────────────────────────────────────────────── */
+  --hud-pill-radius:    var(--radius-sm);
+  --hud-pill-padding:   8px 16px;
+  --hud-pill-min-width: 72px;
+
+  /* ── MOTION ──────────────────────────────────────────────────────────── */
+  --motion-flip-duration:         0.4s;
+  --motion-flip-ease:             cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-shake-duration:        0.35s;
+  --motion-shake-ease:            cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  --motion-match-duration:        0.7s;
+  --motion-match-ease:            ease;
+  --motion-match-attract-offset:  6px;
+  --motion-match-overshoot:       1.18;
+  --motion-match-squish:          0.91;
+  --motion-glow-on-duration:      0.15s;
+  --motion-glow-off-duration:     0.3s;
+  --motion-glow-on-delay:         80ms;
+  --motion-glow-off-delay:        500ms;
+  --motion-glow-color:            var(--color-green-200);
+  --motion-glow-color-rest:       #8ACFAA;
+  --motion-pip-delay:             150ms;
+  --motion-pip-duration:          0.3s;
+  --motion-pip-ease:              cubic-bezier(0.34, 1.56, 0.64, 1);
+  --motion-burst-particle-count:  52;
+  --motion-burst-gravity:         0.15;
+  --motion-burst-wind:            0.01;
+  --motion-press-scale:           0.96;
+  --motion-press-duration:        0.1s;
+  --motion-press-ease:            ease;
+  --motion-transition-std:        0.2s;
+  --motion-transition-fast:       0.15s;
+  --motion-transition-slow:       0.3s;
+
+  /* ── Z-INDEX ─────────────────────────────────────────────────────────── */
+  --z-card-dots:    1;
+  --z-card-shine:   2;
+  --z-card-content: 10;
+  --z-card-pip:     20;
+  --z-hud:          30;
+  --z-burst:        40;
+  --z-modal:        100;
 }
 
-.dark {
-  --color-bg-page:            #13111F;
-  --color-bg-surface:         #1E1B30;
-  --color-bg-surface-raised:  #252140;
-  --color-bg-overlay:         #0A0820;
-  --color-text-primary:       #F0EEF8;
-  --color-text-secondary:     #A09BBF;
-  --color-text-disabled:      #5E5880;
-  --color-border:             #2E2952;
-  --color-border-default:     #2E2952;
-  --color-border-strong:      #443F66;
-  --color-bg-surface-subtle:  #2E2952;
-  --color-accent-bg:          #FFDD52;
+
+/* ═══ DARK MODE OVERRIDES ════════════════════════════════════════════════════
+   Applied via [data-theme="dark"] attribute on <html>.
+   Controlled by the in-app toggle in Settings.
+   ══════════════════════════════════════════════════════════════════════════ */
+[data-theme="dark"] {
+  /* Warm neutral family — inverted */
+  --color-warm-900: #F5EFE6;
+  --color-warm-700: #C4A882;
+  --color-warm-600: #8A7A68;
+  --color-warm-400: #4A3D30;
+  --color-warm-300: #3A2E22;
+  --color-warm-200: #2A2018;
+  --color-warm-100: #1A1410;
+
+  /* Green family — subtle shifts */
+  --color-green-050: #0F2A1A;
+  --color-green-100: #1A4028;
+
+  /* Amber — slight brightness reduction */
+  --color-amber-300: #E8C830;
+
+  /* Semantic backgrounds */
+  --bg-app:              #1A1410;
+  --bg-surface:          #251C14;
+  --bg-surface-alt:      #2A2018;
+  --bg-surface-selected: #0F2A1A;
+
+  /* Borders */
+  --border-surface:     #3A2E22;
+  --border-surface-alt: #2A2018;
+
+  /* Text */
+  --text-primary:          #E8F5EE;
+  --text-secondary:        #A89070;
+  --text-tertiary:         #5A4A3A;
+  --text-on-dark:          #E8F5EE;
+  --text-secondary-action: #A89070;
+  --text-destructive:      #E07060;
+
+  /* Secondary button */
+  --btn-secondary-bg:   #2A2018;
+  --btn-secondary-text: #A89070;
+
+  /* Icon button */
+  --btn-icon-bg:     #251C14;
+  --btn-icon-border: #3A2E22;
+  --btn-icon-color:  #A89070;
+
+  /* Toggle */
+  --toggle-off:        #3A2E22;
+  --toggle-off-border: #4A3D30;
+  --toggle-thumb:      #E8F5EE;
+
+  /* Card — Face Up */
+  --card-faceup-face: #2A2418;
+
+  /* Card — Matched */
+  --card-matched-bg:     #1A4028;
+  --card-matched-border: #2A6040;
+  --card-matched-pip:    var(--color-green-400);
+
+  /* Card — Mismatched */
+  --card-miss-face:      #2A1814;
+  --card-miss-highlight: #7A3828;
+
+  /* Selection pip */
+  --pip-selected-border: #1A1410;
+
+  /* HUD */
+  --hud-pill-bg:    #2A2018;
+  --hud-pill-label: #8A7A68;
+  --hud-pill-value: #E8F5EE;
+
+  /* Medal backgrounds in dark */
+  --color-silver-050: #2A2A2A;
+  --color-bronze-050: #2A1E14;
 }
 
 
-/* ─── REDUCED MOTION ─────────────────────────────────────────────────────── */
+/* ═══ OS DARK MODE FALLBACK ══════════════════════════════════════════════════
+   Applies when the user hasn't set an in-app preference.
+   [data-theme] takes precedence when set.
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-app:              #1A1410;
+    --bg-surface:          #251C14;
+    --bg-surface-alt:      #2A2018;
+    --bg-surface-selected: #0F2A1A;
+
+    --border-surface:     #3A2E22;
+    --border-surface-alt: #2A2018;
+
+    --text-primary:          #E8F5EE;
+    --text-secondary:        #A89070;
+    --text-tertiary:         #5A4A3A;
+    --text-secondary-action: #A89070;
+    --text-destructive:      #E07060;
+
+    --btn-secondary-bg:   #2A2018;
+    --btn-secondary-text: #A89070;
+    --btn-icon-bg:        #251C14;
+    --btn-icon-border:    #3A2E22;
+    --btn-icon-color:     #A89070;
+
+    --toggle-off:        #3A2E22;
+    --toggle-off-border: #4A3D30;
+    --toggle-thumb:      #E8F5EE;
+
+    --card-faceup-face:    #2A2418;
+    --card-matched-bg:     #1A4028;
+    --card-matched-border: #2A6040;
+    --card-matched-pip:    var(--color-green-400);
+    --card-miss-face:      #2A1814;
+    --card-miss-highlight: #7A3828;
+
+    --pip-selected-border: #1A1410;
+
+    --hud-pill-bg:    #2A2018;
+    --hud-pill-label: #8A7A68;
+    --hud-pill-value: #E8F5EE;
+
+    --color-silver-050: #2A2A2A;
+    --color-bronze-050: #2A1E14;
+    --color-green-050:  #0F2A1A;
+    --color-green-100:  #1A4028;
+  }
+}
+
+
+/* ═══ REDUCED MOTION ═════════════════════════════════════════════════════════
+   Overrides all motion tokens to near-zero for accessibility.
+   ══════════════════════════════════════════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --duration-instant: 0.01ms; --duration-fast: 0.01ms;
-    --duration-normal:  0.01ms; --duration-slow: 0.01ms;
-    --duration-xslow:   0.01ms; --stagger-delay: 0ms;
+    --motion-flip-duration:   0.01s;
+    --motion-shake-duration:  0.01s;
+    --motion-match-duration:  0.01s;
+    --motion-press-duration:  0.01s;
+    --motion-pip-duration:    0.01s;
+    --motion-transition-std:  0.01s;
+    --motion-transition-fast: 0.01s;
+    --motion-transition-slow: 0.01s;
   }
 }
 
@@ -298,7 +482,8 @@
   transition-duration: 0.01ms !important;
 }
 
-/* ─── CARD ANIMATIONS ────────────────────────────────────────────────────── */
+
+/* ═══ CARD ANIMATIONS ════════════════════════════════════════════════════════ */
 @keyframes card-shimmer {
   0%   { transform: translateX(-120%) skewX(-20deg); opacity: 0.7; }
   60%  { opacity: 0.9; }
@@ -321,68 +506,70 @@
   border-radius: inherit;
 }
 
-/* ─── BASE RESET ─────────────────────────────────────────────────────────── */
-html {
-  font-size: 16px;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  height: 100%;
+
+/* ═══ BASE RESETS ════════════════════════════════════════════════════════════ */
+@layer base {
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    height: 100%;
+  }
+
+  body {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    color: var(--text-primary);
+    background-color: var(--bg-app);
+    min-height: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  button:focus-visible,
+  [role="button"]:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid var(--border-selected);
+    outline-offset: 2px;
+    border-radius: var(--radius-xs);
+  }
+
+  img, svg, canvas { display: block; max-width: 100%; }
 }
 
-body {
-  font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--color-text-primary);
-  background-color: var(--color-bg-page);
-  min-height: 100%;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
 
-#root {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  max-width: 800px;
-  margin: 0 auto;
-}
+/* ═══ TYPOGRAPHY UTILITIES ═══════════════════════════════════════════════════
+   All UI text uses Fredoka One. System sans-serif for labels only.
+   ══════════════════════════════════════════════════════════════════════════ */
+.text-hero    { font-family: var(--font-display); font-size: var(--text-hero);    line-height: 1; }
+.text-title   { font-family: var(--font-display); font-size: var(--text-title);   line-height: 1; }
+.text-heading { font-family: var(--font-display); font-size: var(--text-heading); line-height: 1.2; }
+.text-cta     { font-family: var(--font-display); font-size: var(--text-cta);     line-height: 1; }
+.text-card-q  { font-family: var(--font-display); font-size: var(--text-card-q);  line-height: 1; }
+.text-xl      { font-family: var(--font-display); font-size: var(--text-xl);      line-height: 1.3; }
+.text-lg      { font-family: var(--font-display); font-size: var(--text-lg);      line-height: 1.3; }
+.text-md      { font-family: var(--font-display); font-size: var(--text-md);      line-height: 1.4; }
+.text-base    { font-family: var(--font-display); font-size: var(--text-base);    line-height: 1.5; }
+.text-sm      { font-family: var(--font-display); font-size: var(--text-sm);      line-height: 1.5; }
+.text-xs      { font-family: var(--font-display); font-size: var(--text-xs);      line-height: 1.5; }
+.text-xxs     { font-family: var(--font-display); font-size: var(--text-xxs);     line-height: 1.5; }
 
-button,
-[role="button"] {
-  cursor: pointer;
-  user-select: none;
-  touch-action: manipulation;
-}
-
-button:focus-visible,
-[role="button"]:focus-visible,
-[tabindex]:focus-visible {
-  outline: 3px solid var(--color-border-focus);
-  outline-offset: 2px;
-  border-radius: var(--radius-sm);
-}
-
-img, svg, canvas { display: block; max-width: 100%; }
-
-/* ─── TYPOGRAPHY UTILITIES ───────────────────────────────────────────────── */
-.font-display  { font-family: var(--font-display); }
-.font-body     { font-family: var(--font-body); }
-.font-numeric  { font-family: var(--font-numeric); }
-
-.text-display-xl { font-family: var(--font-display); font-weight: 800; font-size: 72px; line-height: 1.1; }
-.text-display-lg { font-family: var(--font-display); font-weight: 800; font-size: 56px; line-height: 1.15; }
-.text-display-md { font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: 1.2; }
-.text-heading-lg { font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 1.25; }
-.text-heading-md { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.3; }
-.text-heading-sm { font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 1.35; }
-.text-heading-xs { font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 1.4; }
-.text-body-lg    { font-family: var(--font-body); font-weight: 400; font-size: 18px; line-height: 1.55; }
-.text-body-md    { font-family: var(--font-body); font-weight: 400; font-size: 16px; line-height: 1.5; }
-.text-body-sm    { font-family: var(--font-body); font-weight: 500; font-size: 14px; line-height: 1.5; }
-.text-label       { font-family: var(--font-body); font-weight: 500; font-size: 12px; line-height: 1.4; letter-spacing: 0.01em; }
-.text-label-small { font-family: var(--font-body); font-weight: 600; font-size: 9px;  line-height: 1;   letter-spacing: 0.08em; }
-.text-numeric     { font-family: var(--font-numeric); font-weight: 700; font-size: 24px; line-height: 1.2; }
-.text-numeric-lg  { font-family: var(--font-numeric); font-weight: 700; font-size: 32px; line-height: 1.15; }
-.text-numeric-sm  { font-family: var(--font-numeric); font-weight: 700; font-size: 18px; line-height: 1.25; }
-.text-numeric-score { font-family: var(--font-mono); font-weight: 700; font-size: 18px; line-height: 1.2; }
+/* Label style — system sans-serif, uppercase, tracked */
+.text-label   { font-family: var(--font-label); font-size: var(--text-xxs); line-height: 1.5;
+                letter-spacing: var(--text-label-tracking); text-transform: uppercase; }

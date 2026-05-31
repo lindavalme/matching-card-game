@@ -5,26 +5,39 @@ import { selectActiveTheme } from '../config/themes.js'
 import { formatTime } from '../utils/scoreUtils.js'
 import ParticleCanvas from '../components/ParticleCanvas.jsx'
 import { getSuggestion } from '../utils/adaptiveDifficulty.js'
+import CTAButton from '../components/ui/CTAButton.jsx'
+import HighScoreBadge from '../components/ui/HighScoreBadge.jsx'
 
-function StatCard({ label, value }) {
+/* Star SVG illustration that "bridges" the hero and neutral zones */
+function StarIllustration() {
   return (
-    <div
-      className="flex flex-col items-center gap-1 py-3 px-4 rounded-2xl shadow-soft flex-1"
-      style={{ backgroundColor: 'var(--color-bg-surface)' }}
+    <svg
+      width="96"
+      height="96"
+      viewBox="0 0 96 96"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
     >
-      <span
-        className="text-xs"
-        style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-secondary)' }}
-      >
-        {label}
-      </span>
-      <span
-        className="text-numeric"
-        style={{ fontFamily: 'var(--font-numeric)', color: 'var(--color-text-primary)' }}
-      >
-        {value}
-      </span>
-    </div>
+      {/* Outer glow ring */}
+      <circle cx="48" cy="48" r="44" fill="var(--color-amber-300)" opacity="0.25" />
+      {/* Inner ring */}
+      <circle cx="48" cy="48" r="36" fill="var(--color-amber-300)" opacity="0.5" />
+      {/* Star body */}
+      <polygon
+        points="48,14 56,38 82,38 61,55 69,79 48,63 27,79 35,55 14,38 40,38"
+        fill="var(--color-amber-300)"
+        stroke="var(--color-amber-500)"
+        strokeWidth="2.5"
+        strokeLinejoin="round"
+      />
+      {/* Star highlight */}
+      <polygon
+        points="48,20 53,36 68,36 56,46"
+        fill="white"
+        opacity="0.35"
+      />
+    </svg>
   )
 }
 
@@ -33,102 +46,147 @@ export default function WinScreen() {
   const { lastResult, difficulty, performanceHistory, startGame } = useGameStore()
   const theme = useGameStore(selectActiveTheme)
 
-  // Fallback if navigated directly without a result
   const result     = lastResult ?? { moves: 0, time: 0, isHighScore: false }
   const suggestion = getSuggestion(performanceHistory, difficulty)
 
   return (
-    <div
-      className="relative min-h-screen flex flex-col"
-      style={{ backgroundColor: 'var(--color-bg-page)' }}
-    >
-      {/* Particle burst — sits behind everything */}
-      <ParticleCanvas colors={theme.particles.colors} />
+    <div className="relative min-h-screen flex flex-col overflow-hidden">
 
-      {/* Twinzy header
-      <header className="relative z-10 px-6 py-4 border-b" style={{ borderColor: 'var(--color-border-default)' }}>
-        <h2
-          className="text-2xl font-bold text-secondary"
-          style={{ fontFamily: 'var(--font-display)' }}
-        >
-          Twinzy
-        </h2>
-      </header> */}
-
-      {/* Content */}
-      <main className="relative z-10 flex-1 flex flex-col items-center justify-center gap-6 px-6 pb-10">
-
-        {/* Hero emoji */}
-        <motion.div
-          initial={{ scale: 0.5, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ type: 'spring', stiffness: 260, damping: 14 }}
-          className="text-8xl text-center select-none"
+      {/* Hero zone — forest green with spotlight effect */}
+      <div
+        className="relative flex flex-col items-center justify-end pb-4 pt-12 overflow-hidden"
+        style={{
+          backgroundColor: 'var(--bg-hero)',
+          minHeight: '52%',
+        }}
+      >
+        {/* Spotlight radial gradient */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: 'radial-gradient(ellipse 70% 60% at 50% 80%, rgba(255,255,255,0.08) 0%, transparent 70%)',
+          }}
           aria-hidden="true"
-        >
-          🎉
-        </motion.div>
+        />
 
-        {/* Headline */}
+        {/* Subtle ray lines */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage: `repeating-conic-gradient(
+              from 0deg at 50% 100%,
+              rgba(255,255,255,0.04) 0deg,
+              transparent 3deg,
+              transparent 12deg
+            )`,
+          }}
+          aria-hidden="true"
+        />
+
+        <ParticleCanvas colors={theme.particles.colors} />
+
+        {/* You Win text */}
         <motion.h1
-          initial={{ y: 16, opacity: 0 }}
+          initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.2, duration: 0.4 }}
-          className="text-display-lg text-center"
-          style={{ fontFamily: 'var(--font-display)', color: 'var(--color-primary-emphasis)' }}
+          transition={{ delay: 0.1, duration: 0.4 }}
+          className="text-hero text-center relative z-10 leading-none"
+          style={{ color: 'var(--text-on-dark)', fontFamily: 'var(--font-display)' }}
         >
           You Win!
         </motion.h1>
-
-        {/* High score badge */}
-        {result.isHighScore && (
-          <motion.div
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.35, type: 'spring', stiffness: 300 }}
-            className="px-4 py-1.5 rounded-full text-sm font-bold shadow-soft"
-            style={{
-              fontFamily: 'var(--font-display)',
-              backgroundColor: 'var(--color-accent-bg)',
-              color: 'var(--color-text-on-accent)',
-            }}
-          >
-            New High Score! ⭐
-          </motion.div>
-        )}
-
-        {/* Stat cards */}
-        <motion.div
+        <motion.p
           initial={{ y: 12, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.4, duration: 0.4 }}
-          className="flex gap-3 w-full"
+          transition={{ delay: 0.25, duration: 0.35 }}
+          className="text-xl text-center relative z-10 mt-1"
+          style={{ color: 'var(--text-accent)', fontFamily: 'var(--font-display)' }}
         >
-          <StatCard label="⏰ Time"  value={formatTime(result.time)} />
-          <StatCard label="🔄 Moves" value={result.moves} />
+          Amazing job!
+        </motion.p>
+
+        {/* Star illustration — overlaps the boundary */}
+        <motion.div
+          initial={{ scale: 0.5, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ delay: 0.4, type: 'spring', stiffness: 250, damping: 16 }}
+          className="relative z-10 mt-4 -mb-12"
+        >
+          <StarIllustration />
+        </motion.div>
+      </div>
+
+      {/* Neutral zone — warm linen */}
+      <div
+        className="flex-1 flex flex-col items-center gap-5 pt-16 pb-8"
+        style={{
+          backgroundColor: 'var(--bg-app)',
+          padding: '64px var(--screen-padding-x) var(--screen-padding-bottom)',
+        }}
+      >
+        {/* High score badge */}
+        <HighScoreBadge visible={result.isHighScore} />
+
+        {/* Stats row */}
+        <motion.div
+          initial={{ y: 10, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.5, duration: 0.35 }}
+          className="flex items-center gap-6 w-full justify-center"
+        >
+          <div className="flex flex-col items-center gap-0.5">
+            <span
+              className="text-xxs text-label"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              TIME
+            </span>
+            <span
+              className="text-heading"
+              style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}
+            >
+              {formatTime(result.time)}
+            </span>
+          </div>
+          <div style={{ width: 1, height: 32, backgroundColor: 'var(--border-surface)' }} aria-hidden="true" />
+          <div className="flex flex-col items-center gap-0.5">
+            <span
+              className="text-xxs text-label"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              MOVES
+            </span>
+            <span
+              className="text-heading"
+              style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}
+            >
+              {result.moves}
+            </span>
+          </div>
         </motion.div>
 
-        {/* Play Again (primary) */}
-        <motion.button
+        {/* Play Again */}
+        <motion.div
+          className="w-full"
           initial={{ y: 16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.55, duration: 0.4 }}
-          whileTap={{ scale: 0.97 }}
-          onClick={() => { startGame(difficulty, theme.cards); navigateFresh('game') }}
-          className="w-full py-5 bg-primary text-white rounded-2xl text-2xl font-extrabold shadow-btn-primary active:translate-y-0.5"
-          style={{ fontFamily: 'var(--font-display)' }}
+          transition={{ delay: 0.6, duration: 0.35 }}
         >
-          Play Again 🎉
-        </motion.button>
+          <CTAButton
+            onClick={() => { startGame(difficulty, theme.cards); navigateFresh('game') }}
+          >
+            Play Again! 🎉
+          </CTAButton>
+        </motion.div>
 
-        {/* Adaptive difficulty suggestion */}
+        {/* Adaptive suggestion */}
         {suggestion && (
           <motion.div
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.9, duration: 0.3 }}
             className="flex items-center gap-2 text-sm"
-            style={{ fontFamily: 'var(--font-display)', color: 'var(--color-secondary-pressed)' }}
+            style={{ fontFamily: 'var(--font-display)', color: 'var(--text-secondary)' }}
           >
             <span>
               {suggestion === 'harder'
@@ -143,44 +201,43 @@ export default function WinScreen() {
                 startGame(d, theme.cards)
                 navigateFresh('game')
               }}
-              className="underline font-semibold"
+              className="underline"
+              style={{ color: 'var(--text-primary)' }}
             >
               Try it!
             </button>
           </motion.div>
         )}
 
-        {/* Secondary CTAs — outlined buttons */}
+        {/* Secondary CTAs */}
         <motion.div
+          className="flex gap-3 w-full"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.7, duration: 0.4 }}
-          className="flex gap-3 w-full"
+          transition={{ delay: 0.75, duration: 0.3 }}
         >
-          <button
-            onClick={() => navigate('leaderboard')}
-            className="flex-1 py-4 rounded-xl border-2 text-base font-bold transition-colors active:translate-y-0.5"
-            style={{
-              fontFamily: 'var(--font-display)',
-              borderColor: 'var(--color-secondary)',
-              color: 'var(--color-secondary)',
-            }}
-          >
-            🏆 Scores
-          </button>
-          <button
-            onClick={() => navigate('home')}
-            className="flex-1 py-4 rounded-xl border-2 text-base font-bold transition-colors active:translate-y-0.5"
-            style={{
-              fontFamily: 'var(--font-display)',
-              borderColor: 'var(--color-secondary)',
-              color: 'var(--color-secondary)',
-            }}
-          >
-            🏠 Home
-          </button>
+          {[
+            { label: 'Scores 🏆', screen: 'leaderboard' },
+            { label: 'Home 🏠',   screen: 'home' },
+          ].map(({ label, screen }) => (
+            <button
+              key={screen}
+              onClick={() => navigate(screen)}
+              className="flex-1 transition-opacity active:opacity-70"
+              style={{
+                padding: '14px',
+                borderRadius: 'var(--radius-md)',
+                backgroundColor: 'var(--btn-secondary-bg)',
+                color: 'var(--btn-secondary-text)',
+                fontFamily: 'var(--font-display)',
+                fontSize: 'var(--text-md)',
+              }}
+            >
+              {label}
+            </button>
+          ))}
         </motion.div>
-      </main>
+      </div>
     </div>
   )
 }

@@ -1,13 +1,7 @@
-import { tokens } from '../design/tokens.js';
-
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
 
-/**
- * Darkens a hex color by the given ratio (0–1).
- * Used to auto-derive shadow colors for custom themes.
- */
 function darken(hex, ratio) {
   const n = parseInt(hex.replace('#', ''), 16);
   const r = Math.max(0, Math.round(((n >> 16) & 0xff) * (1 - ratio)));
@@ -16,8 +10,11 @@ function darken(hex, ratio) {
   return `#${[r, g, b].map(v => v.toString(16).padStart(2, '0')).join('')}`;
 }
 
+// Particle colors for the new green/amber palette
+const BURST_COLORS = ['#34A36A', '#F5D840', '#6AE090', '#80F0B0', '#ffffff'];
+
 // ---------------------------------------------------------------------------
-// Animals theme (V1 default)
+// Animals theme
 // ---------------------------------------------------------------------------
 
 export const animalsTheme = {
@@ -25,27 +22,20 @@ export const animalsTheme = {
   name: 'Animals',
   emoji: '🐾',
   cards: ['🐶', '🐱', '🐰', '🐻', '🦊', '🐼', '🐸', '🐯', '🦁', '🐵', '🐘', '🦒'],
-  colors: tokens.color,
   particles: {
     type: 'burst',
-    colors: [
-      tokens.color.brand.primary,
-      tokens.color.brand.accent,
-      tokens.color.feedback.success,
-      tokens.color.brand.secondary,
-      '#FFFFFF',
-    ],
+    colors: BURST_COLORS,
   },
   sounds: {
     flip:  'flip',
     match: 'match',
     win:   'win',
   },
-  background: tokens.color.bg.page,
+  background: '#FBF6EF',
 };
 
 // ---------------------------------------------------------------------------
-// NaNaBooBoo theme (Phase 1 — hardcoded Supabase URLs)
+// NaNaBooBoo theme
 // ---------------------------------------------------------------------------
 
 export const nanaboobooTheme = {
@@ -68,17 +58,16 @@ export const nanaboobooTheme = {
     'https://yowhigeaycnkvcqsuhxu.supabase.co/storage/v1/object/public/card-faces/nanabooboo/face-11.png',
     'https://yowhigeaycnkvcqsuhxu.supabase.co/storage/v1/object/public/card-faces/nanabooboo/face-12.png',
   ],
-  colors: tokens.color,
   particles: {
     type: 'burst',
-    colors: ['#F97316', '#FB923C', '#FCD34D', '#FFFFFF'],
+    colors: ['#F97316', '#FB923C', '#FCD34D', '#ffffff'],
   },
   sounds: {
     flip:  'flip',
     match: 'match',
     win:   'win',
   },
-  background: tokens.color.bg.page,
+  background: '#FBF6EF',
 };
 
 // ---------------------------------------------------------------------------
@@ -105,17 +94,16 @@ export const ourFamilyTheme = {
     'https://yowhigeaycnkvcqsuhxu.supabase.co/storage/v1/object/public/card-faces/family/face-11.png',
     'https://yowhigeaycnkvcqsuhxu.supabase.co/storage/v1/object/public/card-faces/family/face-12.png',
   ],
-  colors: tokens.color,
   particles: {
     type: 'burst',
-    colors: ['#F43F5E', '#FB7185', '#FCD34D', '#FFFFFF'],
+    colors: ['#F43F5E', '#FB7185', '#F5D840', '#ffffff'],
   },
   sounds: {
     flip:  'flip',
     match: 'match',
     win:   'win',
   },
-  background: tokens.color.bg.page,
+  background: '#FBF6EF',
 };
 
 // ---------------------------------------------------------------------------
@@ -131,27 +119,20 @@ export const foodTheme = {
     '🍓', '🍉', '🍋', '🍇', '🥑', '🍣', '🍜', '🍰',
     '🧁', '🥞', '🍿', '🌽', '🍑', '🥐', '🍫', '🍒',
   ],
-  colors: tokens.color,
   particles: {
     type: 'burst',
-    colors: [
-      tokens.color.brand.primary,
-      tokens.color.brand.accent,
-      '#FF6B6B',
-      '#FFD93D',
-      '#FFFFFF',
-    ],
+    colors: ['#34A36A', '#F5D840', '#E07060', '#FFD0C8', '#ffffff'],
   },
   sounds: {
     flip:  'flip',
     match: 'match',
     win:   'win',
   },
-  background: tokens.color.bg.page,
+  background: '#FBF6EF',
 };
 
 // ---------------------------------------------------------------------------
-// Custom theme skeleton (user-configured)
+// Custom theme skeleton (behind VITE_CUSTOM_COLORS_ENABLED flag)
 // ---------------------------------------------------------------------------
 
 export const customThemeDefaults = {
@@ -159,52 +140,20 @@ export const customThemeDefaults = {
   name: 'Custom',
   emoji: '🎨',
   cards: animalsTheme.cards,
-  colors: tokens.color,
   particles: {
     type: 'burst',
-    colors: [
-      tokens.color.brand.primary,
-      tokens.color.brand.secondary,
-      tokens.color.brand.accent,
-      '#FFFFFF',
-    ],
+    colors: BURST_COLORS,
   },
   sounds: animalsTheme.sounds,
-  background: tokens.color.bg.page,
+  background: '#FBF6EF',
 };
 
-/**
- * Builds a complete theme config from two user-chosen hex values.
- * All other tokens that alias to brand.primary / brand.secondary
- * cascade automatically through the returned colors object.
- */
 export function generateCustomTheme(primaryHex, secondaryHex) {
   return {
     ...customThemeDefaults,
-    colors: {
-      ...tokens.color,
-      brand: {
-        ...tokens.color.brand,
-        primary:          primaryHex,
-        primaryHover:     darken(primaryHex, -0.15),
-        primaryPressed:   darken(primaryHex, 0.15),
-        primaryShadow:    darken(primaryHex, 0.3),
-        secondary:        secondaryHex,
-        secondaryHover:   darken(secondaryHex, -0.15),
-        secondaryPressed: darken(secondaryHex, 0.15),
-        secondaryShadow:  darken(secondaryHex, 0.3),
-      },
-      card: {
-        ...tokens.color.card,
-        back:         secondaryHex,
-        backPattern:  darken(secondaryHex, 0.15),
-        activeBorder: primaryHex,
-        shadow:       darken(secondaryHex, 0.3),
-      },
-    },
     particles: {
       type: 'burst',
-      colors: [primaryHex, secondaryHex, tokens.color.brand.accent, '#FFFFFF'],
+      colors: [primaryHex, secondaryHex, '#F5D840', '#ffffff'],
     },
   };
 }
@@ -214,34 +163,24 @@ export function generateCustomTheme(primaryHex, secondaryHex) {
 // ---------------------------------------------------------------------------
 
 export const THEMES = {
-  animals:   animalsTheme,
+  animals:    animalsTheme,
   nanabooboo: nanaboobooTheme,
   ourfamily:  ourFamilyTheme,
   food:       foodTheme,
   custom:     customThemeDefaults,
 };
 
-/**
- * Returns the theme object for the given ID.
- * Falls back to the animals theme if the ID is unknown.
- */
 export function getTheme(id) {
   return THEMES[id] ?? THEMES.animals;
 }
 
-// Module-level cache so the selector returns a stable reference when inputs haven't changed.
-// Without this, generateCustomTheme() produces a new object every render → infinite loop.
 let _cacheId = null
 let _cacheColors = null
 let _cacheTheme = null
 
-/**
- * Zustand selector — returns the active theme object from store state.
- * Handles both built-in themes and custom color themes.
- */
 export function selectActiveTheme(state) {
   const id = state.currentThemeId
-  const colors = state.customColors   // same reference unless the user changed colors
+  const colors = state.customColors
   if (id === _cacheId && colors === _cacheColors) return _cacheTheme
   _cacheId = id
   _cacheColors = colors

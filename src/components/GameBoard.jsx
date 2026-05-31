@@ -8,31 +8,8 @@ import MatchBurst from './MatchBurst.jsx'
 import { getGridSize } from '../utils/gameLogic.js'
 import { formatTime } from '../utils/scoreUtils.js'
 import { selectActiveTheme } from '../config/themes.js'
-
-function StatChip({ label, value }) {
-  return (
-    <div className="flex flex-col items-center rounded-xl px-4 py-2 min-w-[64px]" style={{ backgroundColor: 'var(--color-bg-surface-subtle)' }}>
-      <span className="text-label-small uppercase tracking-widest leading-none mb-0.5" style={{ color: 'var(--color-text-tertiary)' }}>{label}</span>
-      <span className="text-numeric-score" style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-primary)' }}>{value}</span>
-    </div>
-  )
-}
-
-function StarProgress({ filled }) {
-  return (
-    <div className="flex gap-1" aria-label={`${filled} of 3 stars`} role="img">
-      {[0, 1, 2].map(i => (
-        <span
-          key={i}
-          className={`text-2xl transition-all duration-300 ${i < filled ? 'scale-110' : ''}`}
-          style={{ color: i < filled ? 'var(--color-primary-emphasis)' : 'var(--color-text-tertiary)' }}
-        >
-          ★
-        </span>
-      ))}
-    </div>
-  )
-}
+import HUDPill from './ui/HUDPill.jsx'
+import IconButton from './ui/IconButton.jsx'
 
 export default function GameBoard() {
   const {
@@ -53,22 +30,18 @@ export default function GameBoard() {
     width:  `min(calc(min(100vw, 560px) - 2rem), calc((100dvh - 8rem) * ${wScale}))`,
     height: `min(calc((min(100vw, 560px) - 2rem) * ${hScale}), calc(100dvh - 8rem))`,
   }
-  const matchedPairs = matched.length / 2
-  const starsFilled  = Math.min(3, Math.floor(matchedPairs / 2))
 
   const gridRef        = useRef(null)
   const [bursts, setBursts] = useState([])
   const prevMatchedRef = useRef([])
   const [focusIndex, setFocusIndex] = useState(0)
 
-  // Tick timer every second while playing
   useEffect(() => {
     if (gameState !== 'playing') return
     const id = setInterval(tickTimer, 1000)
     return () => clearInterval(id)
   }, [gameState])
 
-  // Detect new matches → fire confetti burst
   useEffect(() => {
     if (matched.length > prevMatchedRef.current.length) {
       setBursts(prev => [...prev, { key: Date.now(), indices: matched.slice(-2) }])
@@ -76,7 +49,6 @@ export default function GameBoard() {
     prevMatchedRef.current = matched
   }, [matched])
 
-  // Keyboard: Escape = pause toggle, arrows = move focus, Space/Enter = flip
   useEffect(() => {
     const DIRS = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }
 
@@ -106,7 +78,6 @@ export default function GameBoard() {
     return () => window.removeEventListener('keydown', onKey)
   }, [gameState, grid.length, cols, focusIndex, matched, flipped, pause, resume, flipCard])
 
-  // Navigate to win screen after last match animation finishes (~650ms)
   useEffect(() => {
     if (gameState !== 'won') return
     const id = setTimeout(() => navigate('win'), 3000)
@@ -114,35 +85,35 @@ export default function GameBoard() {
   }, [gameState])
 
   return (
-    <div className="relative min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg-page)' }}>
-      {/* Header */}
-      <header className="flex items-center justify-between px-6 py-5 border-b" style={{ borderColor: 'var(--color-border-default)' }}>
-        <button
+    <div
+      className="relative min-h-screen flex flex-col"
+      style={{ backgroundColor: 'var(--bg-app)' }}
+    >
+      {/* HUD */}
+      <header
+        className="flex items-center justify-between shrink-0"
+        style={{ padding: '16px var(--screen-padding-x)', zIndex: 'var(--z-hud)' }}
+      >
+        <IconButton
+          icon="⏸"
           onClick={pause}
-          className="w-12 h-12 flex flex-col items-center justify-center rounded-xl hover:bg-charcoal-100 transition-colors"
-          style={{ backgroundColor: 'var(--color-bg-surface-subtle)', color: 'var(--color-text-secondary)' }}
-          aria-label="Pause (parent)"
-        >
-          <span className="text-xl leading-none">⏸</span>
-          <span className="text-xs leading-none mt-0.5" style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-secondary)' }}>Pause</span>
-        </button>
+          aria-label="Pause"
+        />
 
-        {difficulty === 'easy' ? (
-          <div className="rounded-xl px-4 py-2" style={{ backgroundColor: 'var(--color-bg-surface-subtle)' }}>
-            <StarProgress filled={starsFilled} />
-          </div>
-        ) : (
-          <div className="flex gap-2">
-            <StatChip label="Moves" value={moves} />
-            <StatChip label="Time" value={formatTime(timer)} />
-          </div>
-        )}
+        <div className="flex gap-2">
+          <HUDPill label="MOVES" value={moves} />
+          <HUDPill label="TIME"  value={formatTime(timer)} />
+        </div>
       </header>
 
       {/* Grid */}
       <main className="flex-1 min-h-0 flex items-center justify-center px-4 py-3">
         {grid.length > 0 ? (
-          <div ref={gridRef} className={`grid ${gridCols} ${gridRows} ${gap} mx-auto`} style={gridStyle}>
+          <div
+            ref={gridRef}
+            className={`grid ${gridCols} ${gridRows} ${gap} mx-auto`}
+            style={gridStyle}
+          >
             {grid.map((card, index) => (
               <Card
                 key={card.id}
@@ -157,11 +128,11 @@ export default function GameBoard() {
             ))}
           </div>
         ) : (
-          <p style={{ color: 'var(--color-text-tertiary)' }}>Loading…</p>
+          <p style={{ color: 'var(--text-secondary)' }}>Loading…</p>
         )}
       </main>
 
-      {/* Per-match confetti bursts */}
+      {/* Per-match confetti */}
       {bursts.map(burst => (
         <MatchBurst
           key={burst.key}

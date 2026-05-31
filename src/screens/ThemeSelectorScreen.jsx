@@ -4,44 +4,111 @@ import useGameStore from '../store/gameStore.js'
 import { nanaboobooTheme, ourFamilyTheme } from '../config/themes.js'
 import useImagePreloader from '../hooks/useImagePreloader.js'
 import useDynamicThemeCards from '../hooks/useDynamicThemeCards.js'
+import ScreenShell from '../components/ui/ScreenShell.jsx'
 
-function ThemeTile({ emoji, name, description, selected, disabled, onSelect }) {
+const AVAILABLE_THEMES = [
+  { id: 'animals',    name: 'Animals',    description: 'Furry friends to match', emoji: '🐾', preview: '🐶🐱🐰🐻🦊🐼' },
+  { id: 'food',       name: 'Food',       description: 'Yummy things to find',   emoji: '🍕', preview: '🍕🍔🍟🍦🍩🍪' },
+  { id: 'ourfamily',  name: 'Our Family', description: 'L💜VE.',                  emoji: '🥰', preview: '😍🥰🏠💕' },
+  { id: 'nanabooboo', name: 'NaNaBooBoo', description: 'The wonderful faces of our NaNa', emoji: '👧🏾', preview: '😊🥰🏠💞' },
+]
+
+const COMING_SOON = [
+  { id: 'space', name: 'Space', description: 'Blast off — coming soon', emoji: '🚀', preview: '🚀🌙⭐🌟' },
+]
+
+function ThemeRow({ id, name, description, emoji, preview, selected, onSelect, locked = false }) {
+  /* Mini card grid preview */
+  const dots = preview.split('').filter(Boolean).slice(0, 4)
+
   return (
     <button
-      onClick={onSelect}
-      disabled={disabled}
-      className={`w-full flex items-center gap-4 p-4 rounded-2xl border-4 text-left transition-all ${
-        disabled
-          ? 'border-border bg-charcoal-50 opacity-50 cursor-not-allowed'
-          : selected
-            ? 'border-primary'
-            : 'border-border bg-white hover:border-charcoal-300'
-      }`}
-      style={(!disabled && selected) ? { backgroundColor: 'var(--color-primary-bg)' } : {}}
-      aria-pressed={selected && !disabled}
+      onClick={!locked ? onSelect : undefined}
+      disabled={locked}
+      className="w-full flex items-center gap-4 text-left transition-opacity"
+      style={{
+        padding: '14px 16px',
+        borderRadius: 'var(--radius-lg)',
+        backgroundColor: selected ? 'var(--bg-surface-selected)' : 'var(--bg-surface)',
+        border: `2px solid ${selected ? 'var(--border-selected)' : 'var(--border-surface)'}`,
+        opacity: locked ? 0.5 : 1,
+        cursor: locked ? 'default' : 'pointer',
+        position: 'relative',
+      }}
+      aria-pressed={selected && !locked}
     >
-      <span className="text-4xl shrink-0" aria-hidden="true">{emoji}</span>
+      {/* Mini card grid */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(2, 1fr)',
+          gap: 4,
+          width: 56,
+          height: 56,
+          flexShrink: 0,
+        }}
+        aria-hidden="true"
+      >
+        {[0, 1, 2, 3].map(i => (
+          <div
+            key={i}
+            className="flex items-center justify-center text-sm"
+            style={{
+              borderRadius: 6,
+              backgroundColor: i % 2 === 0 ? 'var(--card-back-face)' : 'var(--bg-surface-alt)',
+              border: `1.5px solid var(--card-back-stroke)`,
+            }}
+          >
+            {i % 2 === 0 ? <span style={{ color: '#fff', fontSize: 11, fontFamily: 'var(--font-display)' }}>?</span> : dots[i >> 1] ?? ''}
+          </div>
+        ))}
+      </div>
+
+      {/* Name + description */}
       <div className="flex-1 min-w-0">
         <p
-          className="font-semibold"
+          className="text-md"
           style={{
+            color: locked ? 'var(--text-tertiary)' : selected ? 'var(--text-primary)' : 'var(--text-primary)',
             fontFamily: 'var(--font-display)',
-            color: disabled ? 'var(--color-text-tertiary)' : selected ? 'var(--color-primary-pressed)' : 'var(--color-text-primary)',
           }}
         >
           {name}
         </p>
         <p
           className="text-xs mt-0.5"
-          style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-tertiary)' }}
+          style={{ color: 'var(--text-secondary)', fontFamily: 'var(--font-label)' }}
         >
           {description}
         </p>
+        {!locked && (
+          <p
+            className="text-xs mt-1"
+            style={{ color: 'var(--text-tertiary)', fontFamily: 'var(--font-label)' }}
+          >
+            {preview}
+          </p>
+        )}
       </div>
-      {selected && !disabled && (
-        <span className="text-sm font-bold shrink-0" style={{ fontFamily: 'var(--font-display)', color: 'var(--color-primary)' }}>
-          Selected ✓
+
+      {/* Check pip or lock */}
+      {selected && !locked && (
+        <span
+          className="flex items-center justify-center text-xs font-bold shrink-0"
+          style={{
+            width: 22,
+            height: 22,
+            borderRadius: '50%',
+            backgroundColor: 'var(--pip-selected-bg)',
+            color: '#ffffff',
+          }}
+          aria-hidden="true"
+        >
+          ✓
         </span>
+      )}
+      {locked && (
+        <span className="text-xl shrink-0" aria-label="Coming soon">🔒</span>
       )}
     </button>
   )
@@ -60,81 +127,39 @@ export default function ThemeSelectorScreen() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg-page)' }}>
-      {/* Header */}
-      <header className="flex items-center gap-3 px-6 py-4 border-b" style={{ borderColor: 'var(--color-border-default)' }}>
-        <button
-          onClick={goBack}
-          className="w-11 h-11 flex items-center justify-center rounded-xl text-charcoal-400 hover:bg-charcoal-100 transition-colors text-xl"
-          aria-label="Go back"
-        >
-          ←
-        </button>
-        <h1
-          className="text-heading-md"
-          style={{ fontFamily: 'var(--font-display)', color: 'var(--color-text-primary)' }}
-        >
-          Choose a Theme
-        </h1>
-      </header>
+    <ScreenShell title="Choose a theme" onBack={goBack}>
+      <div className="flex flex-col gap-3 pt-4">
 
-      <main className="flex-1 px-6 py-6 flex flex-col gap-4">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.05 }}
-        >
-          <ThemeTile
-            emoji="🐾"
-            name="Animals"
-            description="🐶 🐱 🐰 🐻 🦊 🐼 🐸 🐯"
-            selected={currentThemeId === 'animals'}
-            onSelect={() => selectAndReturn('animals')}
-          />
-        </motion.div>
+        <p className="text-label mb-1" style={{ color: 'var(--text-secondary)' }}>AVAILABLE</p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-        >
-          <ThemeTile
-            emoji="👧🏾"
-            name="NaNaBooBoo"
-            description="The wonderful faces of our NaNa-Na 🩷"
-            selected={currentThemeId === 'nanabooboo'}
-            onSelect={() => selectAndReturn('nanabooboo')}
-          />
-        </motion.div>
+        {AVAILABLE_THEMES.map((theme, i) => (
+          <motion.div
+            key={theme.id}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.05 }}
+          >
+            <ThemeRow
+              {...theme}
+              selected={currentThemeId === theme.id}
+              onSelect={() => selectAndReturn(theme.id)}
+            />
+          </motion.div>
+        ))}
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15 }}
-        >
-          <ThemeTile
-            emoji="🥰"
-            name="Our Family"
-            description="L💖VE."
-            selected={currentThemeId === 'ourfamily'}
-            onSelect={() => selectAndReturn('ourfamily')}
-          />
-        </motion.div>
+        <p className="text-label mt-4 mb-1" style={{ color: 'var(--text-secondary)' }}>COMING SOON</p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-        >
-          <ThemeTile
-            emoji="🍕"
-            name="Food"
-            description="🍕 🍔 🍟 🍦 🍩 🍪 🌮 🍎"
-            selected={currentThemeId === 'food'}
-            onSelect={() => selectAndReturn('food')}
-          />
-        </motion.div>
-      </main>
-    </div>
+        {COMING_SOON.map((theme, i) => (
+          <motion.div
+            key={theme.id}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: (AVAILABLE_THEMES.length + i) * 0.05 }}
+          >
+            <ThemeRow {...theme} selected={false} locked />
+          </motion.div>
+        ))}
+      </div>
+    </ScreenShell>
   )
 }
