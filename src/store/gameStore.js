@@ -29,7 +29,7 @@ const useGameStore = create(
       settings: {
         volume:            80,
         animations:        true,
-        darkMode:          false,
+        darkMode:          window?.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false,
 
         defaultDifficulty: 'hardest',
       },

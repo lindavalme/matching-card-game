@@ -29,11 +29,7 @@ export default function App() {
   const [splashDone, setSplashDone] = useState(false)
 
   useEffect(() => {
-    if (settings.darkMode) {
-      document.documentElement.setAttribute('data-theme', 'dark')
-    } else {
-      document.documentElement.removeAttribute('data-theme')
-    }
+    document.documentElement.setAttribute('data-theme', settings.darkMode ? 'dark' : 'light')
   }, [settings.darkMode])
 
   return (
