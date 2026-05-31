@@ -2,6 +2,7 @@ import { useState, useRef } from 'react'
 import { motion } from 'framer-motion'
 import useGameStore from '../store/gameStore.js'
 import useNavigationStore from '../store/navigationStore.js'
+import CTAButton from './ui/CTAButton.jsx'
 
 const HOLD_MS = 1500
 
@@ -27,19 +28,23 @@ function ForceWinButton({ onActivate }) {
       onPointerDown={start}
       onPointerUp={cancel}
       onPointerLeave={cancel}
-      className="relative w-full py-3 overflow-hidden border-2 border-dashed border-charcoal-300 rounded-2xl text-sm font-semibold text-charcoal-400 select-none"
-      style={{ fontFamily: 'var(--font-display)' }}
+      className="relative w-full py-3 overflow-hidden select-none"
+      style={{
+        borderRadius: 'var(--radius-md)',
+        border: '2px dashed var(--border-surface)',
+        fontFamily: 'var(--font-display)',
+        fontSize: 'var(--text-sm)',
+        color: 'var(--text-tertiary)',
+        backgroundColor: 'transparent',
+      }}
     >
       <motion.div
-        className="absolute inset-0 bg-charcoal-100"
-        style={{ transformOrigin: 'left' }}
+        className="absolute inset-0"
+        style={{ transformOrigin: 'left', backgroundColor: 'var(--bg-surface-selected)' }}
         animate={{ scaleX: pressing ? 1 : 0 }}
-        transition={pressing
-          ? { duration: HOLD_MS / 1000, ease: 'linear' }
-          : { duration: 0 }
-        }
+        transition={pressing ? { duration: HOLD_MS / 1000, ease: 'linear' } : { duration: 0 }}
       />
-      <span className="relative z-10">⚡ Force Win</span>
+      <span className="relative" style={{ zIndex: 1 }}>⚡ Force Win</span>
     </button>
   )
 }
@@ -59,38 +64,43 @@ export default function PauseOverlay() {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.15 }}
-      className="absolute inset-0 z-50 flex flex-col items-center justify-center gap-6 px-8"
-      style={{ backgroundColor: 'color-mix(in srgb, var(--color-cream-100) 92%, transparent)', backdropFilter: 'blur(6px)' }}
+      className="absolute inset-0 flex flex-col items-center justify-center gap-6 px-8"
+      style={{
+        zIndex: 'var(--z-modal)',
+        backgroundColor: 'color-mix(in srgb, var(--bg-app) 88%, transparent)',
+        backdropFilter: 'blur(8px)',
+      }}
     >
       <motion.div
-        initial={{ scale: 0.9, opacity: 0 }}
+        initial={{ scale: 0.92, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 0.9, opacity: 0 }}
-        transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-        className="flex flex-col items-center gap-6 w-full max-w-xs"
+        exit={{ scale: 0.92, opacity: 0 }}
+        transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+        className="flex flex-col items-center gap-5 w-full max-w-xs"
       >
-        <span className="text-6xl select-none" aria-hidden="true">⏸</span>
+        <span className="text-5xl select-none" aria-hidden="true">⏸</span>
 
         <h2
-          className="text-4xl font-extrabold"
-          style={{ fontFamily: 'var(--font-display)', color: 'var(--color-text-primary)' }}
+          className="text-heading"
+          style={{ fontFamily: 'var(--font-display)', color: 'var(--text-primary)' }}
         >
           Paused
         </h2>
 
-        <button
-          onClick={resume}
-          className="w-full py-5 bg-primary text-white rounded-2xl text-2xl font-extrabold shadow-btn-primary active:translate-y-0.5"
-          style={{ fontFamily: 'var(--font-display)' }}
-          autoFocus
-        >
-          Resume ▶
-        </button>
+        <CTAButton onClick={resume} fullWidth>Resume ▶</CTAButton>
 
         <button
           onClick={handleQuit}
-          className="w-full py-4 border-2 border-charcoal-200 rounded-2xl text-lg font-semibold text-charcoal-600 hover:border-charcoal-400 transition-colors"
-          style={{ fontFamily: 'var(--font-display)' }}
+          className="w-full py-4 transition-opacity active:opacity-70"
+          style={{
+            borderRadius: 'var(--radius-md)',
+            border: '2px solid var(--border-surface)',
+            fontFamily: 'var(--font-display)',
+            fontSize: 'var(--text-md)',
+            color: 'var(--btn-secondary-text)',
+            backgroundColor: 'var(--btn-secondary-bg)',
+          }}
+          autoFocus
         >
           Quit to Home
         </button>

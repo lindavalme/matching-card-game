@@ -1,56 +1,44 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
 import useNavigationStore from '../store/navigationStore.js'
 import useGameStore from '../store/gameStore.js'
 import { selectActiveTheme } from '../config/themes.js'
 import useDynamicThemeCards from '../hooks/useDynamicThemeCards.js'
+import CTAButton from '../components/ui/CTAButton.jsx'
+import IconButton from '../components/ui/IconButton.jsx'
+import SegmentedControl from '../components/ui/SegmentedControl.jsx'
 
-function GridPreview({ cols, rows, selected }) {
+function GridDots({ cols, rows }) {
+  const total = Math.min(cols * rows, 24)
   return (
     <div
-      className="grid gap-1"
-      style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }}
+      style={{
+        display: 'grid',
+        gridTemplateColumns: `repeat(${cols}, 1fr)`,
+        gap: '3px',
+      }}
       aria-hidden="true"
     >
-      {Array.from({ length: cols * rows }).map((_, i) => (
+      {Array.from({ length: total }).map((_, i) => (
         <div
           key={i}
-          className={`w-3 h-3 rounded-sm transition-colors ${
-            selected ? 'bg-secondary' : 'bg-charcoal-200'
-          }`}
+          style={{
+            width: 7,
+            height: 7,
+            borderRadius: '50%',
+            backgroundColor: 'currentColor',
+            opacity: 0.6,
+          }}
         />
       ))}
     </div>
   )
 }
 
-function DifficultyTile({ cols, rows, label, selected, onSelect }) {
-  return (
-    <button
-      onClick={onSelect}
-      className={`flex-1 flex flex-col items-center gap-3 p-4 min-h-28 rounded-2xl border-4 transition-all duration-150 ${
-        selected
-          ? 'border-primary'
-          : 'border-border hover:border-charcoal-300'
-      }`}
-      style={{ backgroundColor: selected ? 'var(--color-primary-bg)' : 'var(--color-bg-surface)' }}
-      aria-pressed={selected}
-    >
-      <div className="flex items-end justify-center h-24">
-        <GridPreview cols={cols} rows={rows} selected={selected} />
-      </div>
-      <span
-        className="text-sm font-semibold"
-        style={{
-          fontFamily: 'var(--font-display)',
-          color: selected ? 'var(--color-primary-emphasis)' : 'var(--color-text-secondary)',
-        }}
-      >
-        {label}
-      </span>
-    </button>
-  )
-}
+const DIFFICULTY_OPTIONS = [
+  { value: 'easy',    label: 'Baby 🐻',  preview: <GridDots cols={3} rows={4} /> },
+  { value: 'hard',    label: 'Mama 🐻',  preview: <GridDots cols={4} rows={4} /> },
+  { value: 'hardest', label: 'Papa 🐻',  preview: <GridDots cols={4} rows={6} /> },
+]
 
 export default function HomeScreen() {
   const { navigate } = useNavigationStore()
@@ -58,6 +46,7 @@ export default function HomeScreen() {
   const theme = useGameStore(selectActiveTheme)
   const { cards: resolvedCards } = useDynamicThemeCards(theme)
   const [selectedDifficulty, setSelectedDifficulty] = useState(settings.defaultDifficulty ?? 'easy')
+
   function handlePlay() {
     startGame(selectedDifficulty, resolvedCards)
     navigate('game')
@@ -65,84 +54,66 @@ export default function HomeScreen() {
 
   return (
     <div
-      className="min-h-screen flex flex-col px-6 py-6"
-      style={{ backgroundColor: 'var(--color-bg-page)' }}
+      className="min-h-screen flex flex-col"
+      style={{
+        backgroundColor: 'var(--bg-app)',
+        padding: 'var(--screen-padding-top) var(--screen-padding-x) var(--screen-padding-bottom)',
+      }}
     >
-      {/* Title + content */}
-      <div className="flex-1 flex flex-col items-center justify-center gap-8 p-6">
+      {/* Top bar */}
+      <div className="flex items-center justify-between">
+        <IconButton icon="🏆" onClick={() => navigate('leaderboard')} aria-label="Leaderboard" />
         <h1
-          className="text-display-lg text-secondary text-center"
-          style={{ fontFamily: 'var(--font-display)' }}
+          style={{
+            fontFamily: 'var(--font-display)',
+            fontSize: 'var(--text-title)',
+            color: 'var(--text-primary)',
+            lineHeight: 1,
+          }}
         >
           Twinzy
         </h1>
+        <IconButton icon="⚙️" onClick={() => navigate('settings')} aria-label="Settings" />
+      </div>
+
+      {/* Main content */}
+      <div className="flex-1 flex flex-col justify-center gap-6 mt-8">
 
         {/* Difficulty selector */}
-        <div className="flex gap-3 w-full">
-          <DifficultyTile
-            cols={3} rows={4}
-            label="Baby 🐻"
-            selected={selectedDifficulty === 'easy'}
-            onSelect={() => setSelectedDifficulty('easy')}
-          />
-          <DifficultyTile
-            cols={4} rows={4}
-            label="Mama 🐻"
-            selected={selectedDifficulty === 'hard'}
-            onSelect={() => setSelectedDifficulty('hard')}
-          />
-          <DifficultyTile
-            cols={4} rows={6}
-            label="Papa 🐻"
-            selected={selectedDifficulty === 'hardest'}
-            onSelect={() => setSelectedDifficulty('hardest')}
+        <div>
+          <p
+            className="text-label mb-3"
+            style={{ color: 'var(--text-secondary)' }}
+          >
+            CHOOSE YOUR LEVEL
+          </p>
+          <SegmentedControl
+            options={DIFFICULTY_OPTIONS}
+            value={selectedDifficulty}
+            onChange={setSelectedDifficulty}
           />
         </div>
 
-        {/* Play button */}
-        <motion.button
-          animate={{ scale: [1, 1.04, 1] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          whileTap={{ scale: 0.96 }}
-          onClick={handlePlay}
-          className="w-full py-6 bg-primary text-white rounded-3xl text-4xl font-extrabold shadow-btn-primary active:translate-y-1"
-          style={{ fontFamily: 'var(--font-display)' }}
-          aria-label="Play"
-        >
+        {/* CTA */}
+        <CTAButton onClick={handlePlay} pulse>
           Play! 🐾
-        </motion.button>
+        </CTAButton>
 
-        {/* Theme selector CTA — outlined secondary button */}
+        {/* Change theme */}
         <button
           onClick={() => navigate('theme-selector')}
-          className="w-full py-4 rounded-2xl border-2 text-lg font-bold transition-colors active:translate-y-0.5"
+          className="flex items-center justify-center gap-2 w-full transition-opacity active:opacity-70"
           style={{
+            padding: '14px 20px',
+            borderRadius: 'var(--radius-md)',
+            backgroundColor: 'var(--btn-secondary-bg)',
+            color: 'var(--btn-secondary-text)',
             fontFamily: 'var(--font-display)',
-            borderColor: 'var(--color-secondary)',
-            color: 'var(--color-secondary)',
+            fontSize: 'var(--text-md)',
           }}
         >
-          Change theme 🎨
-        </button>
-      </div>
-
-      {/* Parent bar — muted, bottom of screen */}
-      <div className="flex justify-center gap-8 py-3">
-        <button
-          onClick={() => navigate('leaderboard')}
-          className="w-11 h-11 flex items-center justify-center transition-colors text-xl"
-          style={{ color: 'var(--color-text-secondary)' }}
-          aria-label="Leaderboard"
-        >
-          🏆
-        </button>
-        <button
-          onClick={() => navigate('settings')}
-          className="w-11 h-11 flex items-center justify-center transition-colors text-xl"
-          style={{ color: 'var(--color-text-secondary)' }}
-          aria-label="Settings"
-        >
-          ⚙️
+          <span aria-hidden="true">{theme.emoji}</span>
+          Change theme
         </button>
       </div>
     </div>

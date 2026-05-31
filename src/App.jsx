@@ -24,29 +24,21 @@ const SCREENS = {
 
 export default function App() {
   const { currentScreen } = useNavigationStore()
-  const { settings, currentThemeId, customColors } = useGameStore()
+  const { settings } = useGameStore()
   const Screen = SCREENS[currentScreen] ?? HomeScreen
   const [splashDone, setSplashDone] = useState(false)
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', settings.darkMode)
-  }, [settings.darkMode])
-
-
-  useEffect(() => {
-    const root = document.documentElement
-    if (currentThemeId === 'custom' && customColors) {
-      root.style.setProperty('--color-card-back',          customColors.secondary)
-      root.style.setProperty('--color-card-active-border', customColors.primary)
+    if (settings.darkMode) {
+      document.documentElement.setAttribute('data-theme', 'dark')
     } else {
-      root.style.removeProperty('--color-card-back')
-      root.style.removeProperty('--color-card-active-border')
+      document.documentElement.removeAttribute('data-theme')
     }
-  }, [currentThemeId, customColors])
+  }, [settings.darkMode])
 
   return (
     <MotionConfig reducedMotion={settings.animations ? 'never' : 'always'}>
-      <div className="min-h-screen" style={{ backgroundColor: 'var(--color-bg-page)' }}>
+      <div className="min-h-screen" style={{ backgroundColor: 'var(--bg-app)' }}>
         <AnimatePresence mode="wait">
           {!splashDone ? (
             <SplashScreen key="splash" onComplete={() => setSplashDone(true)} />
