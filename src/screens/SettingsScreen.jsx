@@ -3,6 +3,7 @@ import useNavigationStore from '../store/navigationStore.js'
 import useGameStore from '../store/gameStore.js'
 import ScreenShell from '../components/ui/ScreenShell.jsx'
 import Toggle from '../components/ui/Toggle.jsx'
+import { DARK_MODE_ENABLED } from '../utils/flags.js'
 
 function SectionLabel({ children }) {
   return (
@@ -147,14 +148,16 @@ export default function SettingsScreen() {
         {/* APPEARANCE */}
         <SectionLabel>APPEARANCE</SectionLabel>
         <SettingsGroup>
-          <ToggleRow
-            id="dark-mode"
-            icon="🌙"
-            label="Dark mode"
-            checked={settings.darkMode}
-            onChange={v => updateSettings({ darkMode: v })}
-            divider
-          />
+          {DARK_MODE_ENABLED && (
+            <ToggleRow
+              id="dark-mode"
+              icon="🌙"
+              label="Dark mode"
+              checked={settings.darkMode}
+              onChange={v => updateSettings({ darkMode: v })}
+              divider
+            />
+          )}
           <ToggleRow
             id="animations"
             icon="✨"
