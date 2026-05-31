@@ -77,7 +77,7 @@ export const nanaboobooTheme = {
 export const ourFamilyTheme = {
   id: 'ourfamily',
   name: 'Our Family',
-  emoji: '👨‍👩🥰',
+  emoji: '🥰',
   faceType: 'image',
   folder: 'family',
   cards: [

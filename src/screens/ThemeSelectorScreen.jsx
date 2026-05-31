@@ -7,10 +7,10 @@ import useDynamicThemeCards from '../hooks/useDynamicThemeCards.js'
 import ScreenShell from '../components/ui/ScreenShell.jsx'
 
 const AVAILABLE_THEMES = [
-  { id: 'animals',    name: 'Animals',    description: 'Furry friends to match', emoji: '🐾', preview: '🐶🐱🐰🐻🦊🐼' },
-  { id: 'food',       name: 'Food',       description: 'Yummy things to find',   emoji: '🍕', preview: '🍕🍔🍟🍦🍩🍪' },
-  { id: 'ourfamily',  name: 'Our Family', description: 'L💜VE.',                  emoji: '🥰', preview: '😍🥰🏠💕' },
-  { id: 'nanabooboo', name: 'NaNaBooBoo', description: 'The wonderful faces of our NaNa', emoji: '👧🏾', preview: '😊🥰🏠💞' },
+  { id: 'animals',    name: 'Animals',    description: '🐶🐱🐰🐻🦊🐼', emoji: '🐾', preview: '' },
+  { id: 'food',       name: 'Food',       description: '🍕🍔🍟🍦🍩🍪',   emoji: '🍕', preview: '' },
+  { id: 'ourfamily',  name: 'Our Family', description: '🥰👩🏻👨🏾‍🦲👧🏾👩🏻‍🦱👨🏻👦🏻👩🏾🐶', emoji: '🥰', preview: '' },
+  { id: 'nanabooboo', name: 'NaNaBooBoo', description: '🧒🏾 ➡️ 👧🏾 🫶 💕', emoji: '👧🏾', preview: '' },
 ]
 
 const COMING_SOON = [
@@ -37,7 +37,7 @@ function ThemeRow({ id, name, description, emoji, preview, selected, onSelect, l
       }}
       aria-pressed={selected && !locked}
     >
-      {/* Mini card grid */}
+      {/* Mini card grid
       <div
         style={{
           display: 'grid',
@@ -62,7 +62,7 @@ function ThemeRow({ id, name, description, emoji, preview, selected, onSelect, l
             {i % 2 === 0 ? <span style={{ color: '#fff', fontSize: 11, fontFamily: 'var(--font-display)' }}>?</span> : dots[i >> 1] ?? ''}
           </div>
         ))}
-      </div>
+      </div> */}
 
       {/* Name + description */}
       <div className="flex-1 min-w-0">
