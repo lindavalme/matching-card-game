@@ -31,7 +31,7 @@ export default function CTAButton({ children, onClick, fullWidth = true, disable
           /* Top highlight border */
           borderTop: '2.5px solid var(--btn-cta-highlight)',
           minHeight: '60px',
-          padding: '10px 24px',
+          padding: '20px 24px',
         }}
       >
         {/* Shine strip */}
