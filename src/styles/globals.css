@@ -334,56 +334,56 @@
    Controlled by the in-app toggle in Settings.
    ══════════════════════════════════════════════════════════════════════════ */
 [data-theme="dark"] {
-  /* Warm neutral family — inverted */
+  /* Warm neutral family — remapped to cool slate-green */
   --color-warm-900: #F5EFE6;
   --color-warm-700: #C4A882;
-  --color-warm-600: #8A7A68;
-  --color-warm-400: #4A3D30;
-  --color-warm-300: #3A2E22;
-  --color-warm-200: #2A2018;
-  --color-warm-100: #1A1410;
+  --color-warm-600: #607870;
+  --color-warm-400: #334038;
+  --color-warm-300: #273028;
+  --color-warm-200: #1E2620;
+  --color-warm-100: #0E1210;
 
   /* Green family — subtle shifts */
-  --color-green-050: #0F2A1A;
+  --color-green-050: #0D2018;
   --color-green-100: #1A4028;
 
   /* Amber — slight brightness reduction */
   --color-amber-300: #E8C830;
 
   /* Semantic backgrounds */
-  --bg-app:              #1A1410;
-  --bg-surface:          #251C14;
-  --bg-surface-alt:      #2A2018;
-  --bg-surface-selected: #0F2A1A;
+  --bg-app:              #0E1210;
+  --bg-surface:          #171D19;
+  --bg-surface-alt:      #1E2620;
+  --bg-surface-selected: #0D2018;
 
   /* Borders */
-  --border-surface:     #3A2E22;
-  --border-surface-alt: #2A2018;
+  --border-surface:     #273028;
+  --border-surface-alt: #1E2620;
 
   /* Text */
-  --text-primary:          #E8F5EE;
-  --text-secondary:        #A89070;
-  --text-tertiary:         #5A4A3A;
-  --text-on-dark:          #E8F5EE;
-  --text-secondary-action: #A89070;
+  --text-primary:          #EEF5F0;
+  --text-secondary:        #7A9485;
+  --text-tertiary:         #3D5045;
+  --text-on-dark:          #EEF5F0;
+  --text-secondary-action: #7A9485;
   --text-destructive:      #E07060;
 
   /* Secondary button */
-  --btn-secondary-bg:   #2A2018;
-  --btn-secondary-text: #A89070;
+  --btn-secondary-bg:   #1E2620;
+  --btn-secondary-text: #7A9485;
 
   /* Icon button */
-  --btn-icon-bg:     #251C14;
-  --btn-icon-border: #3A2E22;
-  --btn-icon-color:  #A89070;
+  --btn-icon-bg:     #171D19;
+  --btn-icon-border: #273028;
+  --btn-icon-color:  #7A9485;
 
   /* Toggle */
-  --toggle-off:        #3A2E22;
-  --toggle-off-border: #4A3D30;
-  --toggle-thumb:      #E8F5EE;
+  --toggle-off:        #273028;
+  --toggle-off-border: #334038;
+  --toggle-thumb:      #EEF5F0;
 
   /* Card — Face Up */
-  --card-faceup-face: #2A2418;
+  --card-faceup-face: #1A2220;
 
   /* Card — Matched */
   --card-matched-bg:     #1A4028;
@@ -391,20 +391,20 @@
   --card-matched-pip:    var(--color-green-400);
 
   /* Card — Mismatched */
-  --card-miss-face:      #2A1814;
-  --card-miss-highlight: #7A3828;
+  --card-miss-face:      #221818;
+  --card-miss-highlight: #6A3030;
 
   /* Selection pip */
-  --pip-selected-border: #1A1410;
+  --pip-selected-border: #0E1210;
 
   /* HUD */
-  --hud-pill-bg:    #2A2018;
-  --hud-pill-label: #8A7A68;
-  --hud-pill-value: #E8F5EE;
+  --hud-pill-bg:    #1E2620;
+  --hud-pill-label: #607870;
+  --hud-pill-value: #EEF5F0;
 
   /* Medal backgrounds in dark */
-  --color-silver-050: #2A2A2A;
-  --color-bronze-050: #2A1E14;
+  --color-silver-050: #1C2020;
+  --color-bronze-050: #1E1A14;
 }
 
 
@@ -414,46 +414,46 @@
    ══════════════════════════════════════════════════════════════════════════ */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg-app:              #1A1410;
-    --bg-surface:          #251C14;
-    --bg-surface-alt:      #2A2018;
-    --bg-surface-selected: #0F2A1A;
+    --bg-app:              #0E1210;
+    --bg-surface:          #171D19;
+    --bg-surface-alt:      #1E2620;
+    --bg-surface-selected: #0D2018;
 
-    --border-surface:     #3A2E22;
-    --border-surface-alt: #2A2018;
+    --border-surface:     #273028;
+    --border-surface-alt: #1E2620;
 
-    --text-primary:          #E8F5EE;
-    --text-secondary:        #A89070;
-    --text-tertiary:         #5A4A3A;
-    --text-secondary-action: #A89070;
+    --text-primary:          #EEF5F0;
+    --text-secondary:        #7A9485;
+    --text-tertiary:         #3D5045;
+    --text-secondary-action: #7A9485;
     --text-destructive:      #E07060;
 
-    --btn-secondary-bg:   #2A2018;
-    --btn-secondary-text: #A89070;
-    --btn-icon-bg:        #251C14;
-    --btn-icon-border:    #3A2E22;
-    --btn-icon-color:     #A89070;
+    --btn-secondary-bg:   #1E2620;
+    --btn-secondary-text: #7A9485;
+    --btn-icon-bg:        #171D19;
+    --btn-icon-border:    #273028;
+    --btn-icon-color:     #7A9485;
 
-    --toggle-off:        #3A2E22;
-    --toggle-off-border: #4A3D30;
-    --toggle-thumb:      #E8F5EE;
+    --toggle-off:        #273028;
+    --toggle-off-border: #334038;
+    --toggle-thumb:      #EEF5F0;
 
-    --card-faceup-face:    #2A2418;
+    --card-faceup-face:    #1A2220;
     --card-matched-bg:     #1A4028;
     --card-matched-border: #2A6040;
     --card-matched-pip:    var(--color-green-400);
-    --card-miss-face:      #2A1814;
-    --card-miss-highlight: #7A3828;
+    --card-miss-face:      #221818;
+    --card-miss-highlight: #6A3030;
 
-    --pip-selected-border: #1A1410;
+    --pip-selected-border: #0E1210;
 
-    --hud-pill-bg:    #2A2018;
-    --hud-pill-label: #8A7A68;
-    --hud-pill-value: #E8F5EE;
+    --hud-pill-bg:    #1E2620;
+    --hud-pill-label: #607870;
+    --hud-pill-value: #EEF5F0;
 
-    --color-silver-050: #2A2A2A;
-    --color-bronze-050: #2A1E14;
-    --color-green-050:  #0F2A1A;
+    --color-silver-050: #1C2020;
+    --color-bronze-050: #1E1A14;
+    --color-green-050:  #0D2018;
     --color-green-100:  #1A4028;
   }
 }
