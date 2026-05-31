@@ -7,11 +7,12 @@ AI-assisted design-to-code workflow.
 
 ## What It Demonstrates
 
-- **AI-assisted design-to-code workflow** — complete design system generated in Figma via Claude MCP, then extracted to React design tokens, Tailwind config, and CSS custom properties
+- **AI-assisted design-to-code workflow** — complete design system generated in Figma via Claude MCP, then extracted to CSS custom properties and a Tailwind v4 token system
+- **Token-driven design system** — single source of truth in `globals.css`; dark mode, light mode, and all semantic aliases live in one file; Storybook for visual documentation
 - **Custom Canvas-based particle physics engine** — gravity simulation, velocity decay, opacity fading, and burst emitters built from scratch (no library)
 - **Adaptive difficulty algorithm** — tracks accuracy, speed, and error streaks across the last 3 sessions and suggests difficulty adjustments non-intrusively
-- **Composable, scalable theme architecture** — Animals theme fully implemented; custom color themes generated dynamically from two user-chosen hex values
-- **Toddler-focused UX design** — accessibility-first, joy-first: no stats bar on Easy mode, tap-to-start instead of countdown, visual difficulty tiers ("Baby Bear / Big Bear")
+- **Composable, scalable theme architecture** — Animals, Food, Our Family, and NaNaBooBoo themes; architecture supports infinite expansion
+- **Toddler-focused UX design** — accessibility-first, joy-first: large tap targets, physical card depth, Fredoka One throughout, visual difficulty tiers ("Baby Bear / Papa Bear")
 - **Real-world user testing and iteration** — UI decisions validated against a 3-year-old test user
 
 ---
@@ -20,12 +21,14 @@ AI-assisted design-to-code workflow.
 
 | Layer | Library |
 |---|---|
-| UI Framework | React 18 (Vite) |
-| Styling | TailwindCSS |
-| State Management | Zustand |
-| Animations | Framer Motion |
+| UI Framework | React 19 (Vite 8) |
+| Styling | Tailwind CSS v4 + CSS custom properties |
+| Component Explorer | Storybook 10 |
+| State Management | Zustand 5 |
+| Animations | Framer Motion 12 |
 | Sound Effects | Web Audio API |
 | Particle System | Canvas API (custom engine) |
+| Backend | Supabase (image storage only) |
 
 ---
 
@@ -40,8 +43,8 @@ npm install
 ### Development
 
 ```bash
-npm run dev
-# Open http://localhost:5173
+npm run dev       # App at http://localhost:5173
+npm run storybook # Component library at http://localhost:6006
 ```
 
 ### Build
@@ -57,104 +60,123 @@ npm run preview
 
 ```
 src/
-├── components/         # React components
-│   ├── Card/           # Card flip animation + 4 states
-│   ├── GameBoard/      # Grid layout + click handling
-│   ├── ParticleCanvas/ # Canvas particle system
-│   ├── ThemeSelector/  # Curated theme picker
-│   ├── ColorPicker/    # Parent-zone custom color picker
-│   ├── Leaderboard/    # Top 10 scores per difficulty
-│   ├── Settings/       # Gameplay / Audio / Display / Danger
-│   └── WinScreen/      # Celebration screen
+├── components/
+│   ├── ui/                   # Shared primitive components
+│   │   ├── CTAButton.jsx     # 3D-extruded primary button
+│   │   ├── IconButton.jsx    # Square icon button (back, trophy, settings)
+│   │   ├── SecondaryButton.jsx
+│   │   ├── HUDPill.jsx       # Stat chip (Moves, Time)
+│   │   ├── SegmentedControl.jsx
+│   │   ├── HighScoreBadge.jsx
+│   │   ├── Toggle.jsx
+│   │   └── ScreenShell.jsx   # Common screen layout
+│   ├── Card.jsx              # Card with 3D extrusion + flip animation
+│   ├── GameBoard.jsx         # Grid layout + game logic connector
+│   ├── PauseOverlay.jsx
+│   ├── MatchBurst.jsx        # Per-match confetti
+│   └── ParticleCanvas.jsx    # Win screen particles
+├── screens/
+│   ├── HomeScreen.jsx
+│   ├── WinScreen.jsx
+│   ├── LeaderboardScreen.jsx
+│   ├── ThemeSelectorScreen.jsx
+│   ├── SettingsScreen.jsx
+│   ├── SplashScreen.jsx
+│   └── ColorPickerScreen.jsx # Behind VITE_CUSTOM_COLORS_ENABLED flag
+├── stories/
+│   ├── foundations/          # Colors, Typography, Elevation stories
+│   └── components/           # Card, UIKit stories
 ├── utils/
-│   ├── gameLogic.js          # Shuffle, match detection, scoring
-│   ├── particleSystem.js     # Custom particle physics engine
-│   ├── adaptiveDifficulty.js # Performance tracking + suggestions
-│   └── audioManager.js       # Web Audio API sound engine
+│   ├── gameLogic.js
+│   ├── adaptiveDifficulty.js
+│   ├── audioManager.js
+│   └── scoreUtils.js
 ├── store/
-│   └── gameStore.js    # Zustand global state
-├── design/
-│   └── tokens.js       # Design tokens (colors, type, spacing, shadows)
+│   ├── gameStore.js          # Zustand — game state, settings, leaderboard
+│   └── navigationStore.js    # Zustand — screen routing
 ├── config/
-│   └── themes.js       # Theme configs + generateCustomTheme()
+│   └── themes.js             # Theme configs + particle colors
+├── hooks/
+│   ├── useDynamicThemeCards.js  # Supabase image loader with caching
+│   └── useImagePreloader.js
 └── styles/
-    └── globals.css     # CSS custom properties + base reset
+    └── globals.css           # Single source of truth for all design tokens
 ```
 
 ---
 
 ## Design System
 
-The design system is fully token-driven and theme-aware:
+The design system is fully token-driven and theme-aware, with `globals.css` as the only source of truth:
 
-- **`src/design/tokens.js`** — single source of truth for all design values: full color primitive scales (coral, indigo, lemon, mint, charcoal 50–900), semantic aliases, 14 typography styles, 13 spacing steps, 7 border radius values, 8 named shadows, and animation timing.
-- **`src/styles/globals.css`** — every token exposed as a CSS custom property on `:root`. Includes dark mode overrides (both `@media (prefers-color-scheme: dark)` and `.dark` class) and a reduced-motion block that collapses all animation durations to `0.01ms`.
-- **`src/config/themes.js`** — Animals theme fully defined with card emojis, colors, particles, and sounds. `generateCustomTheme(primaryHex, secondaryHex)` derives a complete theme from two user-chosen hex values.
-- **`tailwind.config.js`** — extends all tokens to Tailwind utility classes: `bg-coral-500`, `text-charcoal-900`, `shadow-card`, `rounded-2xl`, `duration-celebration`, `ease-spring`, etc.
-- **Full dark mode** via `.dark` class (toggled in Settings).
-- **Full `prefers-reduced-motion` support** via CSS and `.reduce-motion` class override.
+- **`:root {}` block** — all CSS custom properties for the light mode (color primitives, semantic aliases, typography, radius, elevation, spacing, motion, z-index)
+- **`[data-theme="dark"] {}` block** — dark mode overrides; applied via `document.documentElement.setAttribute('data-theme', 'dark')`
+- **`@theme {}` block** — maps tokens to Tailwind utility classes (`bg-green-500`, `rounded-card`, `font-display`, etc.)
+- **`@media (prefers-color-scheme: dark)`** — OS-level fallback when no explicit data-theme is set
+
+**Color brand:** Forest green (#34A36A) primary, warm linen (#FBF6EF) background, coral (error only), amber (celebration only).
+
+**Typography:** Fredoka One for all UI text. System sans-serif for uppercase label annotations only.
+
+**Storybook:** run `npm run storybook` to browse the component library with light/dark mode toggle.
 
 ---
 
 ## Design Decisions (Summary)
 
-- **Visual language** — "Pudding Parade": Coral (primary, warm & energetic), Indigo (secondary, card backs), Lemon (accent, scores), Mint (success, matched cards). Colored drop shadows — not gray — are the signature aesthetic detail.
-- **Typography** — Baloo 2 (display: playful rounded letterforms that rhyme with rounded card shapes), DM Sans (body: clean humanist sans, not Inter), Space Mono (numerics: monospaced so score displays don't jump as digits change).
-- **Toddler-first UX** — no stats bar on Easy mode (3-star progress indicator instead), tap-to-start instead of countdown (countdowns create anxiety), visual difficulty names ("Baby Bear / Big Bear") instead of text labels.
-- **Unambiguous card states** — matched cards use mint fill + checkmark badge; never color alone to communicate state (border weight + fill + optional badge).
-- **Custom particle engine** — Canvas-based physics with gravity, rotation, opacity fade, lifetime expiry, and theme-aware burst colors. No library dependency.
-- **Adaptive difficulty** — evaluates accuracy %, average match time, and error streaks across the last 3 sessions. Suggestions appear on Win screen only; never forced.
-- **Accessibility** — minimum 60×60px tap targets, full keyboard navigation (arrow keys + Space/Enter + Escape), high-contrast mode toggle, reduced-motion support, and `aria-label` on every card.
-- **Composable theme system** — each theme is a self-contained config object (cards, colors, particles, sounds, background). Animals is fully built; Custom Color derives dynamically from two hex inputs.
+- **Visual language** — warm, physical, toylike. Cards have visible 3D depth (base + face + top highlight). Buttons press down on tap. Nothing glows or gradients.
+- **Color** — monotonal green palette (one family, many shades) rather than split-complementary. Coral reserved for error states only. Amber reserved for celebration only.
+- **Typography** — Fredoka One only. Rounded letterforms rhyme with the rounded card shapes.
+- **Card states** — four fully distinct token sets (back, face-up, matched, mismatch). Matched = green-100 fill + ✓ badge; Mismatch = coral tint + ✕ badge + shake animation.
+- **Toddler-first** — visual difficulty names ("Baby / Mama / Papa"), no stats bar complexity, visual dot-grid level selector, no reading required to play.
+- **Unambiguous states** — never color alone. Each card state uses border weight + fill + optional badge.
+- **Adaptive difficulty** — evaluates accuracy % and match speed across the last 3 sessions. Suggestions appear on Win screen only; never forced.
+
+See `DESIGN_DECISIONS.md` for full rationale on every decision.
 
 ---
 
-## Workflow: Design to Code
+## Themes
 
-1. **Brief & research** — defined user constraints (3-year-old primary user, portfolio audience), tech stack, feature scope, and accessibility requirements in `BRIEF.md`.
-2. **Visual design system in Figma** — generated complete design system (color variables, text styles, effect styles, 4 components, 7 screens, annotations) in Figma file `xwxXbl6d3ywRnJUmNyRFkf` using Claude MCP.
-3. **Token extraction** — exported design tokens from Figma to `src/design/tokens.js` and `src/styles/globals.css`.
-4. **Theme & Tailwind config** — built theme architecture (`src/config/themes.js`) and Tailwind config from token values.
-5. **Component implementation** — built React components using Tailwind utility classes derived from design tokens.
-6. **User testing** — iterated on UX with a real 3-year-old user; documented changes in `BRIEF.md`.
-7. **Deployment** — production build deployed to Vercel/Netlify.
+| Theme | Type | Cards |
+|---|---|---|
+| Animals | Emoji | 🐶 🐱 🐰 🐻 🦊 🐼 🐸 🐯 + 4 more |
+| Food | Emoji | 🍕 🍔 🍟 🍦 🍩 🍪 🌮 + 17 more |
+| Our Family | Photos | Supabase storage |
+| NaNaBooBoo | Photos | Supabase storage |
+| Space | Locked | Coming soon |
 
 ---
 
 ## Feature Breakdown
 
-### V1 (This Release)
+### V1 (Shipped)
 
-- Animals theme with 8 animal emojis (🐶 🐱 🐰 🐻 🦊 🐼 🐸 🐯)
-- Single-player gameplay: Easy (3×3) and Hard (4×4) grids
+- 4 playable themes (Animals, Food, Our Family, NaNaBooBoo); Space as locked placeholder
+- Single-player: Baby (3×4), Mama (4×4), Papa (4×6) difficulty levels
+- 3D card flip with dot-pattern back, face-up, matched, and mismatch states
 - Adaptive difficulty suggestions after each game
-- Local leaderboard — top 10 scores per difficulty (fewest moves, then fastest time)
-- Custom color theme support (parent feature, accessible from Settings only)
-- Dark mode toggle
+- Leaderboard — top 10 per difficulty with podium top-3 display
+- Dark mode toggle (warm dark theme)
 - Full keyboard navigation (arrow keys, Space/Enter, Escape)
-- High-contrast mode, reduced-motion support, ARIA labels on all cards
+- Reduced-motion support, ARIA labels on all cards
+- Storybook component library
 
 ### V2 (Planned)
 
-- Additional themes: Space 🚀, Underwater 🐙, Seasonal
-- Custom emoji picker (player selects their own card set)
+- Custom color theme picker (architecture exists, behind feature flag)
+- Additional themes: Space 🚀, Underwater 🐙
+- Custom emoji picker
 - Multiplayer turn-based mode (2 players, same device)
 - Global leaderboard (backend required)
-- Community themes (share and download)
 
 ---
 
-## Testing & Real-World Feedback
+## Testing
 
-Twinzy was tested extensively with a 3-year-old user during development.
-UI/UX decisions reflect real toddler behavior and preferences, from card size
-to animation speed to information hierarchy.
-
----
-
-## Live Demo
-
-[Live link coming soon]
+```bash
+npx playwright test   # E2E behavioral tests (no unit tests)
+```
 
 ---
 
@@ -165,4 +187,4 @@ MIT
 ---
 
 Built with care for toddlers and designed-to-code workflows.
-Questions? Check the design notes in `BRIEF.md` and `DESIGN_DECISIONS.md`.
+Design system in `DESIGN_DECISIONS.md` · Gameplay rules in `GAMEPLAY.md`

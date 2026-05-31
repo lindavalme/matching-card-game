@@ -7,18 +7,20 @@
 - **Backend:** Supabase JS client (storage only, public read — no auth, no DB queries)
 - **Analytics:** Vercel Speed Insights (`<SpeedInsights />` in App.jsx)
 - **E2E Tests:** Playwright (no Jest/Vitest — there is no unit test suite)
+- **Component explorer:** Storybook 10 (`@storybook/react-vite`)
 
 ## Commands
 ```bash
-npm run dev      # Dev server at http://localhost:5173
-npm run build    # Production build → dist/
-npm run preview  # Serve dist/ locally
-``` 
+npm run dev       # Dev server at http://localhost:5173
+npm run build     # Production build → dist/
+npm run preview   # Serve dist/ locally
+npm run storybook # Component library at http://localhost:6006
+```
 
 ## Architecture Constraints
 - All logic is strictly **client-side**. No backend routes, no server functions.
 - **No routing library.** Navigation is a custom Zustand store (`src/store/navigationStore.js`). Use `navigate(screen, params)`, `navigateFresh(screen)` (clears history), `goBack()`. Screen map lives in `App.jsx` as `SCREENS`.
-- Reuse existing **Tailwind design tokens** and components — do not introduce new primitives.
+- Reuse components from `src/components/ui/` before building new primitives. Build new primitives in that folder if one is genuinely missing.
 
 ## Backend: Supabase Storage
 - **URL:** `https://yowhigeaycnkvcqsuhxu.supabase.co`
@@ -29,17 +31,18 @@ npm run preview  # Serve dist/ locally
 
 ## Code Style
 - **Imports:** named for utilities (`import { checkMatch } from '../utils/gameLogic.js'`), default for components and stores (`import Card from './Card.jsx'`).
-- **Styling:** Tailwind utility classes first; CSS custom properties via `style={{ color: 'var(--color-primary)' }}` for dynamic/theme values. Never write per-component CSS files.
+- **Styling:** Tailwind utility classes for layout/raw palette (`rounded-card`, `bg-green-500`); CSS custom properties via `style={{ color: 'var(--text-primary)' }}` for semantic/theme-aware values. Never write per-component CSS files.
 - **No PropTypes.** Components are self-documenting through naming.
 - **Naming:** Components PascalCase, utilities/hooks camelCase, store files camelCase, constants UPPER_SNAKE_CASE.
 
 ## CSS Rules — Critical
 - **Always use `@layer base { ... }` for any `*` or element resets in `globals.css`.** Unlayered resets zero all Tailwind utilities and break the entire UI. This caused a real bug.
-- Dynamic theme colors are applied to `document.documentElement` in `App.jsx` via CSS custom properties. Inspect that file if theme colors aren't updating.
-- Dark mode uses the `.dark` class on the root (not `prefers-color-scheme`). Controlled via `settings.darkMode` in `gameStore`.
+- **`globals.css` is the single source of truth for all design tokens.** `tokens.js` and `tailwind.config.js` have been deleted. All CSS custom properties, the `@theme {}` block, and dark mode overrides live in `globals.css`.
+- Dark mode uses the `[data-theme="dark"]` attribute on `<html>` (not a `.dark` class). Applied via `document.documentElement.setAttribute('data-theme', 'dark')` in `App.jsx`.
+- OS dark mode is respected as a fallback via `@media (prefers-color-scheme: dark)` in `globals.css` — only applies when no `[data-theme]` attribute is set.
 
 ## State Management
-- **`gameStore`** (`src/store/gameStore.js`): persisted to localStorage under key `twinzy-data`. Contains game state machine (`idle | playing | paused | won`), grid, matched pairs, moves, timer, theme, settings (`volume`, `animations`, `darkMode`, `defaultDifficulty`), leaderboard (top 10 per difficulty), and last-20-games performance history for adaptive difficulty.
+- **`gameStore`** (`src/store/gameStore.js`): persisted to localStorage under key `twinzy-data`. Contains game state machine (`idle | playing | paused | won`), grid, matched pairs, moves, timer, theme, settings (`volume`, `animations`, `darkMode`), leaderboard (top 10 per difficulty), and last-20-games performance history for adaptive difficulty.
 - **`navigationStore`** (`src/store/navigationStore.js`): current screen + history stack.
 
 ## Game Architecture
@@ -51,16 +54,29 @@ npm run preview  # Serve dist/ locally
 - **Audio:** Web Audio API synthesizer only — no audio files. `src/utils/audioManager.js`.
 
 ## Themes
-- Defined in `src/config/themes.js`. Each theme: `id`, `name`, emoji pool, `cards[]`, `colors`, `particles`, `sounds`, `background`.
-- Emoji themes: `animalsTheme` (12 emojis), Yummy Food (24 emojis), others.
-- Image themes: `nanabooboo`, `ourFamilyTheme` — load from Supabase via `useDynamicThemeCards`. Default theme is `ourfamily`.
-- Design tokens: `src/design/tokens.js` (color scales, type, spacing). Tailwind config extends these.
+- Defined in `src/config/themes.js`. Each theme: `id`, `name`, emoji, `cards[]`, `particles`, `sounds`, `background`.
+- Available themes: `animals` (12 emojis), `food` (24 emojis), `nanabooboo` (images), `ourfamily` (images). Default theme is `ourfamily`.
+- Image themes load from Supabase via `useDynamicThemeCards`. Space theme is a locked placeholder in the UI only (not in THEMES registry).
+- Custom color theme (`generateCustomTheme`) exists in code but is hidden behind the `VITE_CUSTOM_COLORS_ENABLED` feature flag and not exposed in the UI.
 
 ## Design System
 - Figma file key: `xwxXbl6d3ywRnJUmNyRFkf` (Matching Game — Design System)
-- Color brand: Coral (#F96B3F) primary, Indigo (#3D4FE0) secondary/card-back, Lemon (#FFD53E) accent, Mint (#22D9A0) success.
-- Fonts (preloaded via Google Fonts): Baloo 2 (display/headings), DM Sans (body), Space Mono (scores/timers).
+- **Color brand:** Forest green (#34A36A) primary, warm linen (#FBF6EF) background, coral (#E07060) error-only, amber (#F5D840) celebration.
+- **Font:** Fredoka One for all UI text (preloaded via Google Fonts). System sans-serif for uppercase label annotations only.
+- **Storybook stories:** `src/stories/foundations/` (Colors, Typography, Elevation) and `src/stories/components/` (Card, UIKit).
 - Docs: `BRIEF.md`, `DESIGN_DECISIONS.md`, `GAMEPLAY.md`, `UX_BACKLOG.md` in project root.
+
+## Shared Component Library (`src/components/ui/`)
+- `CTAButton` — 3D-extruded primary action button (Play!, Play Again!, etc.)
+- `SecondaryButton` — sand-fill ghost button
+- `IconButton` — square icon button (back arrow, trophy, settings)
+- `HUDPill` — stat chip used in game board header (Moves, Time)
+- `SegmentedControl` — difficulty/tab selector
+- `HighScoreBadge` — amber pill for new high score
+- `Toggle` — custom toggle for Settings rows
+- `ScreenShell` — common screen layout (header + scrollable content)
+
+All `ui/` components are **prop-only** (no Zustand). Screens are the Zustand-connected layer.
 
 ## Vercel
 - Project: `twinzy-matching` (hobby plan). Linked via `.vercel/project.json`.

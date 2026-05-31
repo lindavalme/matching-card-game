@@ -14,12 +14,12 @@ Twinzy is a single-player memory card game. Cards are placed face-down in a grid
 
 | Level | Name | Grid | Pairs | Stats Shown |
 |---|---|---|---|---|
-| Easy | Baby 🐻 | 3×4 (12 cards) | 6 | Star progress only |
+| Easy | Baby 🐻 | 3×4 (12 cards) | 6 | Moves + Timer |
 | Hard | Mama 🐻 | 4×4 (16 cards) | 8 | Moves + Timer |
 | Hardest | Papa 🐻 | 4×6 (24 cards) | 12 | Moves + Timer |
 
 ### Choosing Difficulty
-Difficulty is selected on the Home Screen before each game via visual grid previews. The last-used difficulty is saved and pre-selected on the next visit.
+Difficulty is selected on the Home Screen before each game via a segmented control with visual dot-grid previews. The selected difficulty persists across sessions.
 
 ---
 
@@ -27,47 +27,41 @@ Difficulty is selected on the Home Screen before each game via visual grid previ
 
 1. Tap (or press Space/Enter) on any face-down card — it flips to reveal its emoji.
 2. Tap a second card.
-   - **Match:** Both cards lock in place with a mint background + ✓ badge. A particle burst fires and a match sound plays.
-   - **Mismatch:** Both cards shake briefly (±8px, 3 cycles) then flip back face-down.
+   - **Match:** Both cards lock in place with a green-tinted background + ✓ badge. A particle burst fires and a match sound plays.
+   - **Mismatch:** Both cards display a coral tint + ✕ badge, shake briefly (±12px, 3 cycles) then flip back face-down.
 3. Each flip attempt — win or lose — counts as 1 move.
 
 ---
 
 ## Progress Indicators
 
-### Easy Mode (Baby)
-No moves or timer shown. Instead, a 3-star progress indicator (★★★) fills at the top:
-- 1st star: 2 pairs matched
-- 2nd star: 4 pairs matched
-- 3rd star: all 6 pairs matched (game complete)
+All difficulty modes show the same two HUD pills in the header:
+- **MOVES** — total flip attempts
+- **TIME** — elapsed seconds (format: `M:SS`)
 
-### Hard and Hardest Modes (Mama / Papa)
-A persistent stats bar shows:
-- Moves counter
-- Elapsed time (starts when grid appears, pauses with Escape, stops on win)
+The timer starts the moment the game begins and pauses with Escape.
 
 ---
 
 ## Timer
 
-The timer counts whole seconds and is stored as an integer in game state.
-
-- **Starts** the moment the grid appears (when the player taps "Let's Go!" on the Tap-to-Start screen) — not on the first card flip.
-- **Pauses** when the player presses Escape; resumes when Escape is pressed again. Paused time is excluded from the total.
+- **Starts** when the game begins (grid appears after tapping Play).
+- **Pauses** when the player presses Escape or taps the pause button; resumes when resumed.
 - **Stops** automatically when the last pair is matched.
 - **Resets** to 0 when a new game begins.
 
-The final elapsed time is used in the score formula and saved to the Leaderboard. The timer is only visible during Hard and Hardest modes — Easy mode (Baby) shows the star progress indicator instead.
+The final elapsed time is saved to the Leaderboard.
 
 ---
 
 ## Leaderboard
 
 - Top 10 entries stored per difficulty level (Baby / Mama / Papa), persisted in localStorage.
-- Sort order: **fewest moves first**, fastest time as tiebreaker. No composite score — Moves and Time are the only metrics.
-- The current session's row is highlighted with a coral left accent bar.
-- Empty state shows a large 🏆 and a "Play Now" prompt.
-- Accessible via the 🏆 icon on the Home Screen (parent zone, small).
+- Sort order: **fewest moves first**, fastest time as tiebreaker. No composite score.
+- **Top 3** displayed as podium-style cards with gold/silver/bronze medal colors.
+- **Entries 4–10** displayed as a compact list below the podium.
+- Empty state shows a large 🏆, "No scores yet", and a "Play Now" CTA.
+- Accessible via the 🏆 icon button on the Home Screen.
 
 ---
 
@@ -78,7 +72,7 @@ After every completed game, Twinzy reviews the last 3 sessions for that difficul
 **Triggers:**
 - **Suggest harder** (Easy or Hard): accuracy > 85% AND average time per match < 8 seconds across the last 3 games
 - **Suggest easier** (Hard or Hardest): accuracy < 50% across the last 3 games
-- **No suggestion**: fewer than 3 sessions recorded for that difficulty, or performance is in the middle range
+- **No suggestion**: fewer than 3 sessions recorded, or performance is in the middle range
 
 **Accuracy** = matched pairs ÷ total flip attempts (how often the second card was the right one).
 **Avg time per match** = total session time ÷ pairs found.
@@ -89,30 +83,28 @@ Suggestions appear only on the Win Screen, never during play, and are never forc
 
 ## Win Screen
 
-Triggered when all pairs are matched. Sequence:
-1. Particle confetti burst fires immediately.
-2. "You Win!" headline and emoji cluster animate in.
-3. After 3 seconds, stat cards (Time / Moves) fade in.
-4. If the result places in the top 10 for that difficulty, a "New High Score! ⭐" pill appears.
-5. Adaptive difficulty suggestion appears if triggered (see above).
+Triggered when all pairs are matched.
+
+**Layout:**
+1. **Green hero zone** — "You Win!" + "Amazing job!" animate in; star illustration bridges the two zones.
+2. **Warm neutral zone** — New High Score badge (if applicable), TIME and MOVES stats, action buttons.
 
 **Win Screen actions:**
-- **Play Again 🎉** — returns to Tap-to-Start with same difficulty
-- **View Scores** — navigates to Leaderboard
-- **Change Theme** — navigates to Theme Selector
+- **Play Again! 🎉** — starts a new game at the same difficulty immediately
+- **Scores 🏆** — navigates to Leaderboard
+- **Home 🏠** — navigates to Home Screen
 
 ---
 
 ## Settings
 
-Accessible via ⚙️ icon (Home Screen, top corner — parent zone).
+Accessible via ⚙️ icon button (Home Screen, top right).
 
 | Section | Controls |
 |---|---|
-| Gameplay | Default difficulty selector |
-| Audio | Volume slider (0–100%) |
-| Display | Dark mode toggle, animations toggle, Custom Theme Colors |
-| Danger | Reset Leaderboard |
+| Gameplay | Sound effects toggle, Vibration toggle |
+| Appearance | Dark mode toggle, Animations toggle |
+| Data | Reset scores (destructive) |
 
 All settings persist across sessions via localStorage.
 
@@ -132,11 +124,17 @@ Focus wraps around grid edges. All cards have `aria-label` descriptions for scre
 
 ## Themes
 
-**Animals (default):** 🐶 🐱 🐰 🐻 🦊 🐼 🐸 🐯
+| Theme | Cards | Source |
+|---|---|---|
+| Animals (default in selector) | 🐶 🐱 🐰 🐻 🦊 🐼 🐸 🐯 🦁 🐵 🐘 🦒 | Emoji |
+| Food | 🍕 🍔 🍟 🍦 🍩 🍪 🌮 🍎 (+ 16 more) | Emoji |
+| Our Family | Photos | Supabase |
+| NaNaBooBoo | Photos | Supabase |
+| Space | Locked placeholder | — |
 
-**Custom Color Theme:** Accessible from Settings → Custom Theme Colors 🎨. Player picks a primary and secondary hex color; the full palette auto-generates from those two values. Card emoji set remains Animals.
+The default active theme is **Our Family**. Theme selection is accessible from the Home Screen ("Change theme" button) and via the Theme Selector screen.
 
-Additional themes (Space, Underwater, etc.) are planned for V2.
+Image themes preload via `useDynamicThemeCards` before the game starts.
 
 ---
 
@@ -149,4 +147,14 @@ Additional themes (Space, Underwater, etc.) are planned for V2.
 | Mismatch | Short descending tone (320 → 180 Hz) |
 | Win | Four-note ascending arpeggio |
 
-Sound uses the Web Audio API (no external library). Volume is adjustable in Settings; can be muted by setting volume to 0. Respects device mute.
+Sound uses the Web Audio API (no external library). Controlled by the Sound effects toggle in Settings (on/off only — no volume slider).
+
+---
+
+## Pause Overlay
+
+Accessible via the ⏸ icon button in the game board header, or the Escape key.
+
+- **Resume** — continues the game; timer resumes.
+- **Quit to Home** — resets the game and navigates to Home.
+- **Force Win** (hold 1.5 seconds) — parent utility that immediately ends the game as a win.

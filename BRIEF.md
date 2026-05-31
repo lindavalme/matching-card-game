@@ -1,5 +1,9 @@
 # Matching Card Game — Project Brief
 
+> **Status note (2026-05-31):** This document is the original project brief and historical spec. It reflects intent at project inception and has been superseded in several areas by iterative design decisions. For current implementation details, see `README.md`, `DESIGN_DECISIONS.md`, and `GAMEPLAY.md`. Key divergences from this brief: design language is now "warm/physical/toylike" (not "Pudding Parade"); fonts are Fredoka One only (not Baloo 2 + DM Sans + Space Mono); 2-player mode and the custom color picker are out of V1 scope; `src/design/tokens.js` and `tailwind.config.js` have been replaced by a CSS-first token system in `globals.css`.
+
+---
+
 ## Project Overview
 A polished, portfolio-worthy matching card game built to showcase an end-to-end 
 AI-assisted design-to-code workflow. Primary test user is a 3-year-old; primary 
