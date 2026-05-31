@@ -3,8 +3,24 @@ import { motion } from 'framer-motion'
 import useGameStore from '../store/gameStore.js'
 import useNavigationStore from '../store/navigationStore.js'
 import CTAButton from './ui/CTAButton.jsx'
+import Toggle from './ui/Toggle.jsx'
 
 const HOLD_MS = 1500
+
+function MiniToggleRow({ icon, label, checked, onChange }) {
+  return (
+    <div className="flex items-center gap-3">
+      <span style={{ fontSize: 16, width: 20, textAlign: 'center' }}>{icon}</span>
+      <span
+        className="flex-1"
+        style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-sm)', color: 'var(--text-primary)' }}
+      >
+        {label}
+      </span>
+      <Toggle checked={checked} onChange={onChange} />
+    </div>
+  )
+}
 
 function ForceWinButton({ onActivate }) {
   const [pressing, setPressing] = useState(false)
@@ -50,7 +66,7 @@ function ForceWinButton({ onActivate }) {
 }
 
 export default function PauseOverlay() {
-  const { resume, resetGame, forceWin } = useGameStore()
+  const { resume, resetGame, forceWin, settings, updateSettings } = useGameStore()
   const { navigate } = useNavigationStore()
 
   function handleQuit() {
@@ -106,6 +122,31 @@ export default function PauseOverlay() {
         </button>
 
         <ForceWinButton onActivate={forceWin} />
+
+        {/* Quick settings */}
+        <div
+          className="w-full flex flex-col gap-3 pt-4"
+          style={{ borderTop: '1px solid var(--border-surface)' }}
+        >
+          <MiniToggleRow
+            icon="🔊"
+            label="Sound"
+            checked={settings.volume > 0}
+            onChange={v => updateSettings({ volume: v ? 80 : 0 })}
+          />
+          <MiniToggleRow
+            icon="🌙"
+            label="Dark mode"
+            checked={settings.darkMode}
+            onChange={v => updateSettings({ darkMode: v })}
+          />
+          <MiniToggleRow
+            icon="✨"
+            label="Animations"
+            checked={settings.animations}
+            onChange={v => updateSettings({ animations: v })}
+          />
+        </div>
       </motion.div>
     </motion.div>
   )
