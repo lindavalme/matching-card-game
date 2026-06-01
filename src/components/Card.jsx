@@ -12,7 +12,6 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
         face:        'var(--card-miss-face)',
         highlight:   'var(--card-miss-stroke)',
         stroke:      'var(--card-miss-stroke)',
-        // shadow:      `0 var(--elevation-card) 0 0 var(--card-miss-base), 0 0 0 var(--elevation-card-stroke) var(--card-miss-stroke)`,
         pip:         'var(--card-miss-pip)',
         pipSymbol:   '✕',
       }
@@ -22,7 +21,6 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
         face:        'var(--card-matched-bg)',
         highlight:   'var(--card-matched-border)',
         stroke:      'var(--card-matched-border)',
-        // shadow:      `0 var(--elevation-card) 0 0 var(--card-matched-border)`,
         pip:         'var(--card-matched-pip)',
         pipSymbol:   '✓',
       }
@@ -66,6 +64,7 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
             boxShadow: `inset 0 3px rgba(255,255,255,0.50), inset 0 -5.5px rgba(0,0,0,0.45)`,
             backfaceVisibility: 'hidden',
             WebkitBackfaceVisibility: 'hidden',
+            containerType: 'size',
           }}
           data-card-index={index}
           onClick={() => onClick(index)}
@@ -81,14 +80,14 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
             style={{ zIndex: 'var(--z-card-dots)' }}
             aria-hidden="true"
           >
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '5px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6cqw' }}>
               {[0, 1, 2, 3, 4, 5, 6, 7, 8].map(d => (
                 <span
                   key={d}
                   style={{
                     display: 'block',
-                    width: '8px',
-                    height: '8px',
+                    width: '9cqw',
+                    height: '9cqw',
                     borderRadius: '50%',
                     backgroundColor: 'rgba(255,255,255,0.3)',
                   }}
