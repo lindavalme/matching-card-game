@@ -106,7 +106,6 @@ export default function HomeScreen() {
             fontFamily: 'var(--font-display)',
             fontSize: 'var(--text-md)',
           }}>
-          {/* <span aria-hidden="true">{theme.emoji}</span> */}
           Change theme
         </button>
 
