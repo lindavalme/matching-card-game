@@ -20,8 +20,8 @@ const BURST_COLORS = ['#34A36A', '#F5D840', '#6AE090', '#80F0B0', '#ffffff'];
 export const animalsTheme = {
   id: 'animals',
   name: 'Animals',
-  emoji: '🐾',
-  cards: ['🐶', '🐱', '🐰', '🐻', '🦊', '🐼', '🐸', '🐯', '🦁', '🐵', '🐘', '🦒'],
+  emoji: '🐶',
+  cards: ['🐶', '🐱', '🐰', '🐻', '🦊', '🐼', '🐸', '🐯', '🦁', '🐵', '🦄', '🐷', '🦀', '🦋', '🐟'],
   particles: {
     type: 'burst',
     colors: BURST_COLORS,
@@ -113,7 +113,7 @@ export const ourFamilyTheme = {
 export const ourFamily2Theme = {
   id: 'ourfamily2',
   name: 'Our Family #2',
-  emoji: '🥰',
+  emoji: '🩷',
   faceType: 'image',
   folder: 'family-2',
   cards: [],
@@ -135,8 +135,8 @@ export const ourFamily2Theme = {
 
 export const foodTheme = {
   id: 'food',
-  name: 'Yummy Food',
-  emoji: '🍕',
+  name: 'Food',
+  emoji: '🍓',
   cards: [
     '🍕', '🍔', '🍟', '🍦', '🍩', '🍪', '🌮', '🍎',
     '🍓', '🍉', '🍋', '🍇', '🥑', '🍣', '🍜', '🍰',

@@ -107,7 +107,7 @@ export default function GameBoard() {
       </header>
 
       {/* Grid */}
-      <main className="flex-1 min-h-0 flex items-center justify-center px-4 py-3">
+      <main className="flex-1 min-h-0 flex items-center justify-center px-4 py-2">
         {grid.length > 0 ? (
           <div
             ref={gridRef}
