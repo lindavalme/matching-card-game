@@ -7,6 +7,7 @@ import ParticleCanvas from '../components/ParticleCanvas.jsx'
 import { getSuggestion } from '../utils/adaptiveDifficulty.js'
 import CTAButton from '../components/ui/CTAButton.jsx'
 import HighScoreBadge from '../components/ui/HighScoreBadge.jsx'
+import useDynamicThemeCards from '../hooks/useDynamicThemeCards.js'
 
 /* Star SVG illustration that "bridges" the hero and neutral zones */
 function StarIllustration() {
@@ -46,6 +47,7 @@ export default function WinScreen() {
   const { lastResult, difficulty, performanceHistory, startGame } = useGameStore()
   const theme = useGameStore(selectActiveTheme)
 
+  const { cards: resolvedCards } = useDynamicThemeCards(theme)
   const result     = lastResult ?? { moves: 0, time: 0, isHighScore: false }
   const suggestion = getSuggestion(performanceHistory, difficulty)
 
@@ -173,7 +175,7 @@ export default function WinScreen() {
           transition={{ delay: 0.6, duration: 0.35 }}
         >
           <CTAButton
-            onClick={() => { startGame(difficulty, theme.cards); navigateFresh('game') }}
+            onClick={() => { startGame(difficulty, resolvedCards); navigateFresh('game') }}
           >
             Play Again! 🎉
           </CTAButton>
