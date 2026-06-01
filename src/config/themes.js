@@ -107,6 +107,29 @@ export const ourFamilyTheme = {
 };
 
 // ---------------------------------------------------------------------------
+// Our Family #2 theme
+// ---------------------------------------------------------------------------
+
+export const ourFamily2Theme = {
+  id: 'ourfamily2',
+  name: 'Our Family #2',
+  emoji: '🥰',
+  faceType: 'image',
+  folder: 'family-2',
+  cards: [],
+  particles: {
+    type: 'burst',
+    colors: ['#F43F5E', '#FB7185', '#F5D840', '#ffffff'],
+  },
+  sounds: {
+    flip:  'flip',
+    match: 'match',
+    win:   'win',
+  },
+  background: '#FBF6EF',
+};
+
+// ---------------------------------------------------------------------------
 // Yummy Food theme
 // ---------------------------------------------------------------------------
 
@@ -166,6 +189,7 @@ export const THEMES = {
   animals:    animalsTheme,
   nanabooboo: nanaboobooTheme,
   ourfamily:  ourFamilyTheme,
+  ourfamily2: ourFamily2Theme,
   food:       foodTheme,
   custom:     customThemeDefaults,
 };
