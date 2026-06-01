@@ -180,12 +180,12 @@
   --card-back-highlight: var(--color-green-200);
   --card-back-shine:     var(--color-green-400);
   --card-back-stroke:    var(--color-green-900);
-  --card-back-dots:      #ffffff;
 
   /* ── SEMANTIC ALIASES — Card: Face Up ───────────────────────────────── */
   --card-faceup-base:   var(--color-green-900);
   --card-faceup-face:   #fffef8;
-  --card-faceup-stroke: var(--color-green-600);
+  --card-faceup-stroke: var(--color-green-700);
+  --card-faceup-shadow: var(--color-green-600);
 
   /* ── SEMANTIC ALIASES — Card: Matched ───────────────────────────────── */
   --card-matched-bg:     var(--color-green-050);
@@ -251,7 +251,7 @@
   --elevation-cta:        10px;
   --elevation-card:       4px;
   --elevation-cta-stroke: 2px;
-  --elevation-card-stroke: 3px;
+  --elevation-card-stroke: 4px;
 
   /* ── SPACING ─────────────────────────────────────────────────────────── */
   --space-1:  4px;
