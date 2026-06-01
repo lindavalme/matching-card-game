@@ -94,20 +94,30 @@ export default function HomeScreen() {
           />
         </div>
 
-        {/* Change theme */}
-        <button
-          onClick={() => navigate('theme-selector')}
-          className="flex items-center justify-center gap-2 w-full transition-opacity active:opacity-70"
-          style={{
-            padding: '20px 20px',
-            borderRadius: 'var(--radius-md)',
-            backgroundColor: 'var(--btn-secondary-bg)',
-            color: 'var(--btn-secondary-text)',
-            fontFamily: 'var(--font-display)',
-            fontSize: 'var(--text-md)',
-          }}>
-          Change theme
-        </button>
+        {/* Theme selector */}
+        <div>
+          <p className="text-label mb-3" style={{ color: 'var(--text-secondary)' }}>
+            THEME
+          </p>
+          <button
+            onClick={() => navigate('theme-selector')}
+            className="flex items-center gap-3 w-full transition-opacity active:opacity-70"
+            style={{
+              padding: '14px 16px',
+              borderRadius: 'var(--radius-md)',
+              backgroundColor: 'var(--btn-secondary-bg)',
+              color: 'var(--btn-secondary-text)',
+              fontFamily: 'var(--font-display)',
+              fontSize: 'var(--text-md)',
+            }}
+          >
+            <span style={{ fontSize: 28, lineHeight: 1 }} aria-hidden="true">
+              {theme.emoji}
+            </span>
+            <span className="flex-1 text-left">{theme.name}</span>
+            <span style={{ opacity: 0.5, fontSize: '1.2em' }} aria-hidden="true">›</span>
+          </button>
+        </div>
 
         {/* CTA */}
         <CTAButton onClick={handlePlay} pulse>
