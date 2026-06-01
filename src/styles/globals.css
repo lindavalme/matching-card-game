@@ -185,10 +185,10 @@
   /* ── SEMANTIC ALIASES — Card: Face Up ───────────────────────────────── */
   --card-faceup-base:   var(--color-green-900);
   --card-faceup-face:   #fffef8;
-  --card-faceup-stroke: var(--color-green-900);
+  --card-faceup-stroke: var(--color-green-600);
 
   /* ── SEMANTIC ALIASES — Card: Matched ───────────────────────────────── */
-  --card-matched-bg:     var(--color-green-100);
+  --card-matched-bg:     var(--color-green-050);
   --card-matched-border: #8ACFAA;
   --card-matched-pip:    var(--color-green-600);
 
@@ -196,7 +196,7 @@
   --card-miss-base:      var(--color-coral-700);
   --card-miss-face:      var(--color-coral-050);
   --card-miss-highlight: var(--color-coral-200);
-  --card-miss-stroke:    var(--color-green-900);
+  --card-miss-stroke:    var(--color-coral-500);
   --card-miss-pip:       var(--color-coral-700);
 
   /* ── SEMANTIC ALIASES — Selection pip ───────────────────────────────── */
@@ -249,9 +249,9 @@
 
   /* ── ELEVATION ───────────────────────────────────────────────────────── */
   --elevation-cta:        10px;
-  --elevation-card:       6px;
+  --elevation-card:       4px;
   --elevation-cta-stroke: 2px;
-  --elevation-card-stroke: 2.5px;
+  --elevation-card-stroke: 3px;
 
   /* ── SPACING ─────────────────────────────────────────────────────────── */
   --space-1:  4px;
