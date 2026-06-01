@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { createNewGame, checkMatch } from '../utils/gameLogic.js'
 import { play, setVolume } from '../utils/audioManager.js'
+import { vibrate, HAPTIC } from '../utils/hapticManager.js'
 
 function detectMatch(grid, i1, i2) {
   return checkMatch(grid[i1], grid[i2])
@@ -32,6 +33,7 @@ const useGameStore = create(
         darkMode:          window?.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false,
 
         defaultDifficulty: 'hardest',
+        vibration:         true,
       },
 
       // ── Leaderboard ───────────────────────────────────────────────────────
@@ -72,6 +74,7 @@ const useGameStore = create(
         const newFlipped = [...flipped, index]
         set({ flipped: newFlipped })
         play('flip')
+        if (get().settings.vibration) vibrate(HAPTIC.flip)
 
         if (newFlipped.length < 2) return
 
@@ -85,6 +88,7 @@ const useGameStore = create(
 
           set({ matched: newMatched, flipped: [], mismatched: [], gameState: won ? 'won' : 'playing' })
           play(won ? 'win' : 'match')
+          if (get().settings.vibration) vibrate(won ? HAPTIC.win : HAPTIC.match)
 
           if (won) {
             const finalTime  = get().timer
@@ -116,6 +120,7 @@ const useGameStore = create(
           }
         } else {
           play('mismatch')
+          if (get().settings.vibration) vibrate(HAPTIC.mismatch)
           set({ mismatched: [i1, i2] })
           setTimeout(() => set({ flipped: [], mismatched: [] }), 800)
         }
