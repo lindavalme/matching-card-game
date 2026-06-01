@@ -99,7 +99,7 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
                       width: '9cqw',
                       height: '9cqw',
                       borderRadius: '50%',
-                      backgroundColor: 'rgba(255,255,255,0.3)',
+                      backgroundColor: 'rgba(255,255,255,0.25)',
                     }}
                   />
                 ))}
