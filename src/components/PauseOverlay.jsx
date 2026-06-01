@@ -119,7 +119,7 @@ export default function PauseOverlay() {
           }}
           autoFocus
         >
-          Quit ❌
+          Quit to Home 🏠
         </button>
 
         <ForceWinButton onActivate={forceWin} />
