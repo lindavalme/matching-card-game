@@ -159,7 +159,7 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
             {/* Emoji or image */}
             {isImageUrl
               ? <img src={emoji} alt="" className="w-4/5 h-4/5 object-contain" draggable={false} />
-              : <span className="text-3xl" style={{ zIndex: 'var(--z-card-content)' }}>{emoji}</span>
+              : <span className="text-7xl" style={{ zIndex: 'var(--z-card-content)' }}>{emoji}</span>
             }
           </div>
 
