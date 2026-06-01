@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion'
 
-const DOT_PATTERN = `radial-gradient(circle, rgba(255,255,255,0.35) 1.2px, transparent 1.2px)`
 
 export default function Card({ emoji, isFlipped, isMatched, isMismatched, index, onClick, onFocus }) {
   const showFront = isFlipped || isMatched
@@ -11,9 +10,9 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
     ? {
         base:        'var(--card-miss-base)',
         face:        'var(--card-miss-face)',
-        highlight:   'var(--card-miss-highlight)',
+        highlight:   'var(--card-miss-stroke)',
         stroke:      'var(--card-miss-stroke)',
-        shadow:      `0 var(--elevation-card) 0 0 var(--card-miss-base), 0 0 0 var(--elevation-card-stroke) var(--card-miss-stroke)`,
+        // shadow:      `0 var(--elevation-card) 0 0 var(--card-miss-base), 0 0 0 var(--elevation-card-stroke) var(--card-miss-stroke)`,
         pip:         'var(--card-miss-pip)',
         pipSymbol:   '✕',
       }
@@ -21,9 +20,9 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
     ? {
         base:        'var(--card-matched-border)',
         face:        'var(--card-matched-bg)',
-        highlight:   'transparent',
+        highlight:   'var(--card-matched-border)',
         stroke:      'var(--card-matched-border)',
-        shadow:      `0 var(--elevation-card) 0 0 var(--card-matched-border)`,
+        // shadow:      `0 var(--elevation-card) 0 0 var(--card-matched-border)`,
         pip:         'var(--card-matched-pip)',
         pipSymbol:   '✓',
       }
@@ -32,7 +31,6 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
         face:        'var(--card-faceup-face)',
         highlight:   'var(--card-faceup-stroke)',
         stroke:      'var(--card-faceup-stroke)',
-        shadow:      `0 var(--elevation-card) 0 0 var(--card-faceup-base), 0 0 0 var(--elevation-card-stroke) var(--card-faceup-stroke)`,
         pip:         null,
         pipSymbol:   null,
       }
@@ -64,11 +62,8 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
           style={{
             borderRadius: 'var(--radius-card)',
             backgroundColor: 'var(--card-back-face)',
-            borderTop:    '2px solid var(--card-back-highlight)',
-            borderLeft:   'var(--elevation-card-stroke) solid var(--card-back-stroke)',
-            borderRight:  'var(--elevation-card-stroke) solid var(--card-back-stroke)',
-            borderBottom: 'var(--elevation-card-stroke) solid var(--card-back-stroke)',
-            boxShadow: `0 var(--elevation-card) 0 0 var(--card-back-base)`,
+            border: 'var(--elevation-card-stroke) solid var(--card-back-stroke)',
+            boxShadow: `inset 0 3px rgba(255,255,255,0.50), inset 0 -5.5px rgba(0,0,0,0.45)`,
             backfaceVisibility: 'hidden',
             WebkitBackfaceVisibility: 'hidden',
           }}
@@ -80,22 +75,33 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
           aria-label={`Card ${index + 1}: face down`}
           aria-hidden={showFront || undefined}
         >
-          {/* Dot pattern */}
+          {/* Center dot grid — 3×3, behind the ? */}
           <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              backgroundImage: DOT_PATTERN,
-              backgroundSize: '10px 10px',
-              zIndex: 'var(--z-card-dots)',
-            }}
+            className="absolute inset-0 pointer-events-none flex items-center justify-center"
+            style={{ zIndex: 'var(--z-card-dots)' }}
             aria-hidden="true"
-          />
+          >
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '5px' }}>
+              {[0, 1, 2, 3, 4, 5, 6, 7, 8].map(d => (
+                <span
+                  key={d}
+                  style={{
+                    display: 'block',
+                    width: '8px',
+                    height: '8px',
+                    borderRadius: '50%',
+                    backgroundColor: 'rgba(255,255,255,0.3)',
+                  }}
+                />
+              ))}
+            </div>
+          </div>
           {/* Shine strip */}
           <div
             className="absolute left-0 right-0 top-0 pointer-events-none"
             style={{
               height: '36%',
-              background: `linear-gradient(to bottom, rgba(255,255,255,0.22) 0%, transparent 100%)`,
+              background: `linear-gradient(to bottom, rgba(255,255,255,0.16) 100%, transparent 100%)`,
               borderRadius: 'var(--radius-card) var(--radius-card) 60% 60% / 30% 30% 60% 60%',
               zIndex: 'var(--z-card-shine)',
             }}
@@ -151,8 +157,8 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
               transition={{ delay: 0.15, duration: 0.3, ease: [0.34, 1.56, 0.64, 1] }}
               className="absolute flex items-center justify-center font-bold select-none"
               style={{
-                top: '6px',
-                right: '6px',
+                top: '2px',
+                right: '2px',
                 width: '18px',
                 height: '18px',
                 borderRadius: '50%',
