@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import useNavigationStore from '../store/navigationStore.js'
 import useGameStore from '../store/gameStore.js'
-import { nanaboobooTheme, ourFamilyTheme } from '../config/themes.js'
+import { nanaboobooTheme, ourFamilyTheme, ourFamily2Theme } from '../config/themes.js'
 import useImagePreloader from '../hooks/useImagePreloader.js'
 import useDynamicThemeCards from '../hooks/useDynamicThemeCards.js'
 import ScreenShell from '../components/ui/ScreenShell.jsx'
@@ -10,7 +10,9 @@ const AVAILABLE_THEMES = [
   { id: 'animals',    name: 'Animals',    description: '🐶🐱🐰🐻🦊🐼', emoji: '🐾', preview: '' },
   { id: 'food',       name: 'Food',       description: '🍕🍔🍟🍦🍩🍪',   emoji: '🍕', preview: '' },
   { id: 'ourfamily',  name: 'Our Family', description: '🥰👩🏻👨🏾‍🦲👧🏾👩🏻‍🦱👨🏻👦🏻👩🏾🐶', emoji: '🥰', preview: '' },
-  { id: 'nanabooboo', name: 'NaNaBooBoo', description: '🧒🏾 ➡️ 👧🏾 🫶 💕', emoji: '👧🏾', preview: '' },
+  { id: 'ourfamily2', name: 'Our Family #2', description: '🥰', emoji: '🥰', preview: '' },
+    { id: 'nanabooboo', name: 'NaNaBooBoo', description: '🧒🏾 ➡️ 👧🏾 🫶 💕', emoji: '👧🏾', preview: '' },
+
 ]
 
 const COMING_SOON = [
@@ -119,7 +121,8 @@ export default function ThemeSelectorScreen() {
   const { currentThemeId, setTheme } = useGameStore()
   const { cards: nanaCards } = useDynamicThemeCards(nanaboobooTheme)
   const { cards: familyCards } = useDynamicThemeCards(ourFamilyTheme)
-  useImagePreloader([...nanaCards, ...familyCards])
+  const { cards: family2Cards } = useDynamicThemeCards(ourFamily2Theme)
+  useImagePreloader([...nanaCards, ...familyCards, ...family2Cards])
 
   function selectAndReturn(id) {
     setTheme(id)
