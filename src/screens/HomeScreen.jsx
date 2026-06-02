@@ -71,7 +71,7 @@ export default function HomeScreen() {
             lineHeight: 1,
           }}
         >
-          My Twinzy
+          Twinzy
         </h1>
         <IconButton icon="⚙️" onClick={() => navigate('settings')} aria-label="Settings" />
       </div>
@@ -85,7 +85,7 @@ export default function HomeScreen() {
             className="text-label mb-3"
             style={{ color: 'var(--text-secondary)' }}
           >
-            CHOOSE YOUR LEVEL
+            SIZE
           </p>
           <SegmentedControl
             options={DIFFICULTY_OPTIONS}
