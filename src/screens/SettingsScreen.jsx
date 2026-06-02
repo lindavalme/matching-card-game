@@ -131,8 +131,8 @@ export default function SettingsScreen() {
             id="sound-effects"
             icon="🔊"
             label="Sound effects"
-            checked={settings.volume > 0}
-            onChange={v => updateSettings({ volume: v ? 80 : 0 })}
+            checked={!!settings.soundEnabled}
+            onChange={v => updateSettings({ soundEnabled: v })}
             divider
           />
           <ToggleRow

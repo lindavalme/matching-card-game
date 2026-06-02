@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { createNewGame, checkMatch } from '../utils/gameLogic.js'
-import { play, setVolume } from '../utils/audioManager.js'
+import { play } from '../utils/audioManager.js'
 import { vibrate, HAPTIC } from '../utils/hapticManager.js'
 
 function detectMatch(grid, i1, i2) {
@@ -28,7 +28,7 @@ const useGameStore = create(
 
       // ── Settings ──────────────────────────────────────────────────────────
       settings: {
-        volume:            80,
+        soundEnabled:      true,
         animations:        true,
         darkMode:          window?.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false,
 
@@ -73,7 +73,7 @@ const useGameStore = create(
 
         const newFlipped = [...flipped, index]
         set({ flipped: newFlipped })
-        play('flip')
+        if (get().settings.soundEnabled) play('flip')
         if (get().settings.vibration) vibrate(HAPTIC.flip)
 
         if (newFlipped.length < 2) return
@@ -87,7 +87,7 @@ const useGameStore = create(
           const won = newMatched.length === grid.length
 
           set({ matched: newMatched, flipped: [], mismatched: [], gameState: won ? 'won' : 'playing' })
-          play(won ? 'win' : 'match')
+          if (get().settings.soundEnabled) play(won ? 'win' : 'match')
           if (get().settings.vibration) vibrate(won ? HAPTIC.win : HAPTIC.match)
 
           if (won) {
@@ -119,7 +119,7 @@ const useGameStore = create(
             })
           }
         } else {
-          play('mismatch')
+          if (get().settings.soundEnabled) play('mismatch')
           if (get().settings.vibration) vibrate(HAPTIC.mismatch)
           set({ mismatched: [i1, i2] })
           setTimeout(() => set({ flipped: [], mismatched: [] }), 800)
@@ -169,11 +169,10 @@ const useGameStore = create(
             performanceHistory: [...state.performanceHistory.slice(-19), perf],
           }
         })
-        play('win')
+        if (get().settings.soundEnabled) play('win')
       },
 
       updateSettings: (patch) => {
-        if (patch.volume !== undefined) setVolume(patch.volume)
         set(state => ({ settings: { ...state.settings, ...patch } }))
       },
 
