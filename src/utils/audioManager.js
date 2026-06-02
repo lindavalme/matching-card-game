@@ -63,13 +63,6 @@ export function play(sound) {
   if (sounds[sound]) sounds[sound]()
 }
 
-export function setVolume(level) {
-  try {
-    const { masterGain: mg } = getCtx()
-    mg.gain.value = Math.max(0, Math.min(1, level / 100))
-  } catch (_) {}
-}
-
 export function resume() {
   if (ctx?.state === 'suspended') ctx.resume()
 }
