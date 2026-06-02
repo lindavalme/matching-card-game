@@ -56,7 +56,7 @@ export default function WinScreen() {
 
       {/* Hero zone — forest green with spotlight effect */}
       <div
-        className="relative flex flex-col items-center justify-end pb-4 pt-12 overflow-hidden"
+        className="relative flex flex-col items-center justify-end pb-4 pt-12"
         style={{
           backgroundColor: 'var(--bg-hero)',
           minHeight: '52%',
@@ -112,10 +112,25 @@ export default function WinScreen() {
           initial={{ scale: 0.5, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.4, type: 'spring', stiffness: 250, damping: 16 }}
-          className="relative z-10 mt-4 -mb-12"
+          className="relative z-20 mt-4 -mb-12"
         >
           <StarIllustration />
         </motion.div>
+
+        {/* Concave SVG wave — paints linen over the bottom edge to soften the cut */}
+        <svg
+          aria-hidden="true"
+          className="absolute bottom-0 left-0 w-full pointer-events-none z-10"
+          style={{ display: 'block', marginBottom: '-1px' }}
+          viewBox="0 0 390 56"
+          preserveAspectRatio="none"
+          height="56"
+        >
+          <path
+            d="M0,56 L0,20 Q195,60 390,20 L390,56 Z"
+            fill="var(--bg-app)"
+          />
+        </svg>
       </div>
 
       {/* Neutral zone — warm linen */}
