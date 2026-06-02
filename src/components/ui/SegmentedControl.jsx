@@ -17,7 +17,7 @@ export default function SegmentedControl({ options, value, onChange }) {
             key={opt.value}
             onClick={() => onChange(opt.value)}
             aria-pressed={selected}
-            className="flex-1 flex flex-col items-center gap-1 py-2 px-1 transition-all"
+            className="relative flex-1 flex flex-col items-center gap-1 py-2 px-1 transition-all"
             style={{
               borderRadius: 'var(--radius-seg)',
               backgroundColor: selected ? 'var(--bg-surface)' : 'transparent',

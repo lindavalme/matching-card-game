@@ -71,7 +71,7 @@ export default function HomeScreen() {
             lineHeight: 1,
           }}
         >
-          Twinzy
+          My Twinzy
         </h1>
         <IconButton icon="⚙️" onClick={() => navigate('settings')} aria-label="Settings" />
       </div>
