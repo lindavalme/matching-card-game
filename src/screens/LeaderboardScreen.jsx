@@ -6,36 +6,22 @@ import { formatTime } from '../utils/scoreUtils.js'
 import ScreenShell from '../components/ui/ScreenShell.jsx'
 import SegmentedControl from '../components/ui/SegmentedControl.jsx'
 import CTAButton from '../components/ui/CTAButton.jsx'
+import CardFan from '../components/ui/CardFan.jsx'
 
 const MEDALS = [
-  {
-    rank: 1,
-    icon: '🥇',
-    label: '1st place',
-    bg:      'var(--color-amber-300)',
-    border:  'var(--color-amber-500)',
-    textPrimary: 'var(--color-amber-700)',
-    iconBg: 'var(--color-amber-300)',
-  },
-  {
-    rank: 2,
-    icon: '🥈',
-    label: '2nd place',
-    bg:      'var(--color-silver-050)',
-    border:  'var(--color-silver-500)',
-    textPrimary: '#666',
-    iconBg: 'var(--color-silver-100)',
-  },
-  {
-    rank: 3,
-    icon: '🥉',
-    label: '3rd place',
-    bg:      'var(--color-bronze-050)',
-    border:  'var(--color-bronze-500)',
-    textPrimary: 'var(--color-bronze-500)',
-    iconBg: 'var(--color-bronze-300)',
-  },
+  { icon: '🥇', label: '1st place', bg: 'var(--medal-gold-bg)',    border: 'var(--color-amber-500)',  text: 'var(--medal-gold-text)' },
+  { icon: '🥈', label: '2nd place', bg: 'var(--color-silver-050)', border: 'var(--color-silver-500)', text: 'var(--medal-silver-text)' },
+  { icon: '🥉', label: '3rd place', bg: 'var(--color-bronze-050)', border: 'var(--color-bronze-500)', text: 'var(--medal-bronze-text)' },
 ]
+
+const TAB_OPTIONS = [
+  { value: 'easy',    label: 'Baby 🐻' },
+  { value: 'hard',    label: 'Mama 🐻' },
+  { value: 'hardest', label: 'Papa 🐻' },
+]
+
+const formatDate = timestamp =>
+  new Date(timestamp).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
 
 function PodiumEntry({ entry, medal, index }) {
   return (
@@ -43,45 +29,37 @@ function PodiumEntry({ entry, medal, index }) {
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.06 }}
-      className="flex items-center gap-3 p-4 rounded-xl"
+      className="flex items-center gap-3 p-4"
       style={{
+        borderRadius: 'var(--radius-md)',
         backgroundColor: medal.bg,
         border: `2px solid ${medal.border}`,
+        color: medal.text,
       }}
     >
-      <div
-        className="flex items-center justify-center text-xl shrink-0"
-        style={{
-          width: 44,
-          height: 44,
-          borderRadius: '50%',
-          backgroundColor: medal.iconBg,
-          border: `2px solid ${medal.border}`,
-        }}
-      >
-        {medal.icon}
-      </div>
-      <div className="flex-1">
-        <p
-          className="text-xxs text-label mb-0.5"
-          style={{ color: medal.textPrimary }}
-        >
-          {medal.label}
-        </p>
-        <p
-          className="text-heading"
-          style={{ color: medal.textPrimary, fontFamily: 'var(--font-display)' }}
-        >
-          {formatTime(entry.time)}
-        </p>
-        <p
-          className="text-xs"
-          style={{ color: medal.textPrimary, fontFamily: 'var(--font-display)', opacity: 0.8 }}
-        >
-          {entry.moves} moves
-        </p>
-      </div>
+      <span className="text-heading" role="img" aria-label={medal.label}>{medal.icon}</span>
+      <span className="text-heading flex-1">{formatTime(entry.time)}</span>
+      <span className="flex flex-col items-end">
+        <span className="text-base">{entry.moves} moves</span>
+        <span className="text-xs">{formatDate(entry.timestamp)}</span>
+      </span>
     </motion.div>
+  )
+}
+
+function EmptyPlace({ medal }) {
+  return (
+    <div
+      className="flex items-center gap-3 p-4"
+      style={{
+        borderRadius: 'var(--radius-md)',
+        border: '2px dashed var(--border-surface)',
+        color: 'var(--text-tertiary)',
+      }}
+    >
+      <span className="text-heading" style={{ filter: 'grayscale(1)', opacity: 0.5 }} aria-hidden="true">{medal.icon}</span>
+      <span className="text-base">Play again to fill {medal.label.replace(' place', '')} place</span>
+    </div>
   )
 }
 
@@ -94,38 +72,24 @@ function ListEntry({ entry, rank, index }) {
       className="flex items-center gap-3 py-3"
       style={{ borderBottom: '1px solid var(--border-surface)' }}
     >
-      <span
-        className="text-sm w-6 shrink-0 text-center"
-        style={{ color: 'var(--text-tertiary)', fontFamily: 'var(--font-display)' }}
-      >
+      <span className="text-sm w-6 shrink-0 text-center" style={{ color: 'var(--text-tertiary)' }}>
         {rank}
       </span>
-      <span
-        className="text-heading flex-1"
-        style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}
-      >
+      <span className="text-lg flex-1" style={{ color: 'var(--text-primary)' }}>
         {formatTime(entry.time)}
       </span>
-      <span
-        className="text-sm"
-        style={{ color: 'var(--text-secondary)', fontFamily: 'var(--font-display)' }}
-      >
-        {entry.moves} moves
+      <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+        {entry.moves} moves · {formatDate(entry.timestamp)}
       </span>
     </motion.div>
   )
 }
 
-const TAB_OPTIONS = [
-  { value: 'easy',    label: 'Baby 🐻' },
-  { value: 'hard',    label: 'Mama 🐻' },
-  { value: 'hardest', label: 'Papa 🐻' },
-]
-
 export default function LeaderboardScreen() {
   const { goBack, navigate } = useNavigationStore()
-  const { leaderboard } = useGameStore()
-  const [tab, setTab] = useState('easy')
+  const { leaderboard, settings } = useGameStore()
+  // Open on the size played last, so a new high score is right there
+  const [tab, setTab] = useState(settings.defaultDifficulty ?? 'easy')
 
   const entries = leaderboard[tab] ?? []
   const podium  = entries.slice(0, 3)
@@ -133,51 +97,35 @@ export default function LeaderboardScreen() {
 
   return (
     <ScreenShell title="Scores" onBack={goBack}>
-      <div className="flex flex-col gap-6 pt-4">
-
-        {/* Difficulty tabs */}
-        <SegmentedControl
-          options={TAB_OPTIONS}
-          value={tab}
-          onChange={setTab}
-        />
+      <div className="flex-1 flex flex-col gap-6 pt-2">
+        <SegmentedControl options={TAB_OPTIONS} value={tab} onChange={setTab} />
 
         {entries.length === 0 ? (
-          <div className="flex flex-col items-center gap-4 py-16">
-            <span className="text-5xl" aria-hidden="true">🏆</span>
-            <p
-              className="text-heading text-center"
-              style={{ color: 'var(--text-tertiary)', fontFamily: 'var(--font-display)' }}
-            >
+          <div className="flex-1 flex flex-col items-center justify-center gap-4 pb-12">
+            <CardFan face="🏆" />
+            <p className="text-heading text-center" style={{ color: 'var(--text-primary)' }}>
               No scores yet
             </p>
-            <p
-              className="text-sm text-center"
-              style={{ color: 'var(--text-tertiary)', fontFamily: 'var(--font-display)' }}
-            >
-              Finish a game to appear here!
+            <p className="text-base text-center" style={{ color: 'var(--text-secondary)' }}>
+              Finish a game on this size to see it here.
             </p>
             <div className="w-full mt-2">
-              <CTAButton onClick={() => navigate('home')}>Play Now</CTAButton>
+              <CTAButton onClick={() => navigate('home')}>Play now</CTAButton>
             </div>
           </div>
         ) : (
           <>
-            {/* Podium — top 3 */}
-            <div className="flex flex-col gap-2" aria-label="Top 3 scores">
-              {podium.map((entry, i) => (
-                <PodiumEntry key={entry.timestamp} entry={entry} medal={MEDALS[i]} index={i} />
-              ))}
+            <div className="flex flex-col gap-3" aria-label="Top 3 scores">
+              {MEDALS.map((medal, i) => podium[i]
+                ? <PodiumEntry key={podium[i].timestamp} entry={podium[i]} medal={medal} index={i} />
+                : <EmptyPlace key={medal.label} medal={medal} />
+              )}
             </div>
 
-            {/* Remaining entries */}
             {rest.length > 0 && (
               <div>
-                <p
-                  className="text-label mb-2"
-                  style={{ color: 'var(--text-secondary)' }}
-                >
-                  PREVIOUS
+                <p className="text-label mb-2" style={{ color: 'var(--text-secondary)' }}>
+                  MORE SCORES
                 </p>
                 {rest.map((entry, i) => (
                   <ListEntry key={entry.timestamp} entry={entry} rank={i + 4} index={i} />

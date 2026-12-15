@@ -1,20 +1,13 @@
 import { useEffect, useRef } from 'react'
 
-const CARD_SIZE = 96
-const CARD_GAP  = 16
-
-function getCardCenter(gridRef, index, cols) {
-  if (!gridRef.current) return { x: window.innerWidth / 2, y: window.innerHeight / 2 }
-  const rect = gridRef.current.getBoundingClientRect()
-  const row = Math.floor(index / cols)
-  const col = index % cols
-  return {
-    x: rect.left + col * (CARD_SIZE + CARD_GAP) + CARD_SIZE / 2,
-    y: rect.top  + row * (CARD_SIZE + CARD_GAP) + CARD_SIZE / 2,
-  }
+function getCardCenter(gridRef, index) {
+  const cell = gridRef.current?.children[index]
+  if (!cell) return { x: window.innerWidth / 2, y: window.innerHeight / 2 }
+  const rect = cell.getBoundingClientRect()
+  return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
 }
 
-export default function MatchBurst({ indices, cols, gridRef, colors, onDone }) {
+export default function MatchBurst({ indices, gridRef, colors, onDone }) {
   const canvasRef = useRef(null)
 
   useEffect(() => {
@@ -29,8 +22,8 @@ export default function MatchBurst({ indices, cols, gridRef, colors, onDone }) {
     canvas.height = window.innerHeight
 
     const [i1, i2] = indices
-    const c1 = getCardCenter(gridRef, i1, cols)
-    const c2 = getCardCenter(gridRef, i2, cols)
+    const c1 = getCardCenter(gridRef, i1)
+    const c2 = getCardCenter(gridRef, i2)
     const cx = (c1.x + c2.x) / 2
     const cy = (c1.y + c2.y) / 2
 

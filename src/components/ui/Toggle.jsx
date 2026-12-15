@@ -1,4 +1,4 @@
-export default function Toggle({ checked, onChange, id }) {
+export default function Toggle({ checked, onChange, id, label }) {
   return (
     <label
       htmlFor={id}
@@ -9,6 +9,7 @@ export default function Toggle({ checked, onChange, id }) {
         id={id}
         type="checkbox"
         className="sr-only"
+        aria-label={label}
         checked={checked}
         onChange={e => onChange(e.target.checked)}
       />

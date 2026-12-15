@@ -175,7 +175,7 @@ export default function SettingsScreen() {
           <DestructiveRow
             icon="🗑️"
             label="Reset scores"
-            sublabel="Clears all saved scores for all players"
+            sublabel="Clears every saved score on this device"
             onClick={handleReset}
           />
         </SettingsGroup>
@@ -185,7 +185,7 @@ export default function SettingsScreen() {
           className="text-center mt-8 text-xxs"
           style={{ color: 'var(--text-tertiary)', fontFamily: 'var(--font-label)' }}
         >
-          Twinzy v1.0.0
+          Scores and settings are saved only on this device.
         </p>
       </motion.div>
     </ScreenShell>

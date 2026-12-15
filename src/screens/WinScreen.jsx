@@ -7,14 +7,14 @@ import ParticleCanvas from '../components/ParticleCanvas.jsx'
 import { getSuggestion } from '../utils/adaptiveDifficulty.js'
 import CTAButton from '../components/ui/CTAButton.jsx'
 import HighScoreBadge from '../components/ui/HighScoreBadge.jsx'
-import useDynamicThemeCards from '../hooks/useDynamicThemeCards.js'
+import SecondaryButton from '../components/ui/SecondaryButton.jsx'
 
 /* Star SVG illustration that "bridges" the hero and neutral zones */
 function StarIllustration() {
   return (
     <svg
-      width="96"
-      height="96"
+      width="128"
+      height="128"
       viewBox="0 0 96 96"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -47,19 +47,17 @@ export default function WinScreen() {
   const { lastResult, difficulty, performanceHistory, startGame } = useGameStore()
   const theme = useGameStore(selectActiveTheme)
 
-  const { cards: resolvedCards } = useDynamicThemeCards(theme)
   const result     = lastResult ?? { moves: 0, time: 0, isHighScore: false }
   const suggestion = getSuggestion(performanceHistory, difficulty)
 
   return (
-    <div className="relative min-h-screen flex flex-col overflow-hidden">
+    <div className="relative min-h-full flex flex-col overflow-hidden">
 
       {/* Hero zone — forest green with spotlight effect */}
       <div
-        className="relative flex flex-col items-center justify-end pb-4 pt-12"
+        className="relative flex-1 flex flex-col items-center justify-end pb-4 pt-12"
         style={{
           backgroundColor: 'var(--bg-hero)',
-          minHeight: '52%',
         }}
       >
         {/* Spotlight radial gradient */}
@@ -85,7 +83,7 @@ export default function WinScreen() {
           aria-hidden="true"
         />
 
-        <ParticleCanvas colors={theme.particles.colors} />
+        <ParticleCanvas colors={theme.particleColors} />
 
         {/* You Win text */}
         <motion.h1
@@ -135,51 +133,39 @@ export default function WinScreen() {
 
       {/* Neutral zone — warm linen */}
       <div
-        className="flex-1 flex flex-col items-center gap-5 pt-16 pb-8"
+        className="flex flex-col items-center gap-5"
         style={{
           backgroundColor: 'var(--bg-app)',
-          padding: '64px var(--screen-padding-x) var(--screen-padding-bottom)',
+          padding: '60px var(--screen-padding-x) var(--screen-padding-bottom)',
         }}
       >
         {/* High score badge */}
         <HighScoreBadge visible={result.isHighScore} />
 
-        {/* Stats row */}
+        {/* Stats */}
         <motion.div
           initial={{ y: 10, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.35 }}
-          className="flex items-center gap-6 w-full justify-center"
+          className="grid grid-cols-2 gap-3 w-full"
         >
-          <div className="flex flex-col items-center gap-0.5">
-            <span
-              className="text-xxs text-label"
-              style={{ color: 'var(--text-secondary)' }}
+          {[
+            { label: 'TIME',  value: formatTime(result.time) },
+            { label: 'MOVES', value: result.moves },
+          ].map(({ label, value }) => (
+            <div
+              key={label}
+              className="flex flex-col items-center py-3"
+              style={{
+                borderRadius: 'var(--radius-md)',
+                backgroundColor: 'var(--bg-surface)',
+                border: '2px solid var(--border-surface)',
+              }}
             >
-              TIME
-            </span>
-            <span
-              className="text-heading"
-              style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}
-            >
-              {formatTime(result.time)}
-            </span>
-          </div>
-          <div style={{ width: 1, height: 32, backgroundColor: 'var(--border-surface)' }} aria-hidden="true" />
-          <div className="flex flex-col items-center gap-0.5">
-            <span
-              className="text-xxs text-label"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              MOVES
-            </span>
-            <span
-              className="text-heading"
-              style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}
-            >
-              {result.moves}
-            </span>
-          </div>
+              <span className="text-label" style={{ color: 'var(--text-secondary)' }}>{label}</span>
+              <span className="text-heading" style={{ color: 'var(--text-primary)' }}>{value}</span>
+            </div>
+          ))}
         </motion.div>
 
         {/* Play Again */}
@@ -190,7 +176,7 @@ export default function WinScreen() {
           transition={{ delay: 0.6, duration: 0.35 }}
         >
           <CTAButton
-            onClick={() => { startGame(difficulty, resolvedCards); navigateFresh('game') }}
+            onClick={() => { startGame(difficulty, theme.cards); navigateFresh('game') }}
           >
             Play Again! 🎉
           </CTAButton>
@@ -233,26 +219,8 @@ export default function WinScreen() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.75, duration: 0.3 }}
         >
-          {[
-            { label: 'Scores 🏆', screen: 'leaderboard' },
-            { label: 'Home 🏠',   screen: 'home' },
-          ].map(({ label, screen }) => (
-            <button
-              key={screen}
-              onClick={() => navigate(screen)}
-              className="flex-1 transition-opacity active:opacity-70"
-              style={{
-                padding: '14px',
-                borderRadius: 'var(--radius-md)',
-                backgroundColor: 'var(--btn-secondary-bg)',
-                color: 'var(--btn-secondary-text)',
-                fontFamily: 'var(--font-display)',
-                fontSize: 'var(--text-md)',
-              }}
-            >
-              {label}
-            </button>
-          ))}
+          <SecondaryButton onClick={() => navigate('leaderboard')}>Scores 🏆</SecondaryButton>
+          <SecondaryButton onClick={() => navigateFresh('home')}>Home 🏠</SecondaryButton>
         </motion.div>
       </div>
     </div>
