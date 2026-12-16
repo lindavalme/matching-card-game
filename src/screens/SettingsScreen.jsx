@@ -3,7 +3,15 @@ import useNavigationStore from '../store/navigationStore.js'
 import useGameStore from '../store/gameStore.js'
 import ScreenShell from '../components/ui/ScreenShell.jsx'
 import Toggle from '../components/ui/Toggle.jsx'
+import SegmentedControl from '../components/ui/SegmentedControl.jsx'
 import { DARK_MODE_ENABLED } from '../utils/flags.js'
+
+const BREAK_OPTIONS = [
+  { value: 0,  label: 'Off' },
+  { value: 3,  label: '3' },
+  { value: 5,  label: '5' },
+  { value: 10, label: '10' },
+]
 
 function SectionLabel({ children }) {
   return (
@@ -124,16 +132,24 @@ export default function SettingsScreen() {
         transition={{ duration: 0.25 }}
         className="flex flex-col pt-4 pb-12"
       >
-        {/* GAMEPLAY */}
-        <SectionLabel>GAMEPLAY</SectionLabel>
+        {/* SOUND */}
+        <SectionLabel>SOUND</SectionLabel>
         <SettingsGroup>
           <ToggleRow
             id="sound-effects"
             icon="🔊"
-            label="Sound effects"
+            label="Sound"
+            sublabel="Turns off effects and voice"
             checked={!!settings.soundEnabled}
             onChange={v => updateSettings({ soundEnabled: v })}
-            divider
+          />
+          <ToggleRow
+            id="voice"
+            icon="🗣️"
+            label="Voice"
+            sublabel="Says card names and cheers"
+            checked={settings.voiceEnabled !== false}
+            onChange={v => updateSettings({ voiceEnabled: v })}
           />
           <ToggleRow
             id="vibration"
@@ -143,6 +159,32 @@ export default function SettingsScreen() {
             onChange={v => updateSettings({ vibration: v })}
             divider={false}
           />
+        </SettingsGroup>
+
+        {/* PLAYING */}
+        <SectionLabel>PLAYING</SectionLabel>
+        <SettingsGroup>
+          <ToggleRow
+            id="show-stats"
+            icon="⏱️"
+            label="Show moves and time"
+            sublabel="Hidden by default while playing. Scores always count them."
+            checked={!!settings.showStats}
+            onChange={v => updateSettings({ showStats: v })}
+          />
+          <div className="py-4 px-4">
+            <p className="text-md" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}>
+              Suggest a break
+            </p>
+            <p className="text-xs mt-0.5 mb-3" style={{ color: 'var(--text-secondary)', fontFamily: 'var(--font-label)' }}>
+              After this many wins in one visit. The next game needs a press and hold.
+            </p>
+            <SegmentedControl
+              options={BREAK_OPTIONS}
+              value={settings.breakAfter ?? 0}
+              onChange={v => updateSettings({ breakAfter: v })}
+            />
+          </div>
         </SettingsGroup>
 
         {/* APPEARANCE */}

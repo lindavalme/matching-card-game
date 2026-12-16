@@ -35,21 +35,22 @@ npm run storybook # Component library at http://localhost:6006
 - OS dark mode is respected as a fallback via `@media (prefers-color-scheme: dark)` in `globals.css` — only applies when no `[data-theme]` attribute is set.
 
 ## State Management
-- **`gameStore`** (`src/store/gameStore.js`): persisted to localStorage under key `twinzy-data`. Contains game state machine (`idle | playing | paused | won`), grid, matched pairs, moves, timer, theme, settings (`volume`, `animations`, `darkMode`), leaderboard (top 10 per difficulty), and last-20-games performance history for adaptive difficulty.
+- **`gameStore`** (`src/store/gameStore.js`): persisted to localStorage under key `twinzy-data`. Contains game state machine (`idle | playing | paused | won`), grid, matched pairs, moves, timer, theme, settings (`soundEnabled`, `voiceEnabled`, `showStats`, `breakAfter`, `vibration`, `animations`, `darkMode`, `defaultDifficulty`), `gamesStarted`, session-only `sessionGames`, leaderboard (top 10 per difficulty), and last-20-games performance history for adaptive difficulty.
 - **`navigationStore`** (`src/store/navigationStore.js`): current screen + history stack.
 
 ## Game Architecture
-- **Difficulty → grid:** easy = 3×4 (6 pairs), hard = 4×4 (8 pairs), hardest = 4×6 (12 pairs).
+- **Difficulty → grid:** tiny = 2×3 (3 pairs, the first level), easy = 3×4 (6), hard = 4×4 (8), hardest = 4×6 (12). Defined once in `DIFFICULTY_LEVELS` in `src/utils/gameLogic.js`.
 - **Layout:** `App.jsx` renders screens inside `.app-frame` (full screen on phones, framed on wide screens). Screens use `min-h-full` / `h-full`, never `min-h-screen` or `100dvh`.
-- **Card data:** `{ id: '0-a', emoji: '🐶', pairId: 0 }` — pairs share the same `pairId`.
-- **Match flow:** `flipCard(index)` → if 2 flipped, `checkMatch()` (pairId equality) → match: add to `matched`; mismatch: shake + reset after 800ms.
+- **Card data:** `{ id: '0-a', face: 'dog', pairId: 0 }`, where `face` is an id in `src/components/ui/cardArt.jsx` (SVG illustration plus spoken name) — pairs share the same `pairId`.
+- **Match flow:** `flipCard(index)` → if 2 flipped, `checkMatch()` (pairId equality) → match: add to `matched`; mismatch: gentle wobble + reset after 800ms.
 - **Leaderboard sort:** moves ascending, then time ascending (`sort((a,b) => a.moves-b.moves || a.time-b.time)`).
 - **MatchBurst** fires per matched pair, not at win. Win celebration is the WinScreen + ParticleCanvas.
 - **Audio:** Web Audio API synthesizer only — no audio files. `src/utils/audioManager.js`.
+- **Voice:** browser speech synthesis in `src/utils/voice.js`. Always check `voiceOn(settings)`; it follows `soundEnabled` and `voiceEnabled`.
 
 ## Themes
-- Defined in `src/config/themes.js`. Each theme: `id`, `name`, `emoji`, `cards[]`, `particleColors`.
-- Available themes: `animals` (default) and `food`, both emoji. Each needs at least 12 cards.
+- Defined in `src/config/themes.js`. Each theme: `id`, `name`, `icon`, `cards[]` (illustration ids), `particleColors`.
+- Available themes: `animals` (default) and `food`, both illustrated. Each needs at least 12 cards.
 
 ## Design System
 - Figma file key: `xwxXbl6d3ywRnJUmNyRFkf` (Matching Game — Design System)

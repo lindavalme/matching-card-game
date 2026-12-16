@@ -1,4 +1,6 @@
-/** Small, non-interactive card. Shows an emoji face, or the "?" back. */
+import CardFace from './CardFace.jsx'
+
+/** Small, non-interactive card. Shows a picture, or the "?" back. */
 export default function MiniCard({ face, width = 48, style }) {
   return (
     <span
@@ -18,7 +20,7 @@ export default function MiniCard({ face, width = 48, style }) {
         ...style,
       }}
     >
-      {face ?? '?'}
+      {face ? <CardFace id={face} size={width * 0.74} /> : '?'}
     </span>
   )
 }

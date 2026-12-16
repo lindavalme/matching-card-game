@@ -390,10 +390,10 @@
   --toggle-thumb:      #EEF5F0;
 
   /* Card — Face Up */
-  --card-faceup-face: #1A2220;
+  --card-faceup-face: #F4EEE3;
 
   /* Card — Matched */
-  --card-matched-bg:     #1A4028;
+  --card-matched-bg:     #D3EBDC;
   --card-matched-border: #2A6040;
   --card-matched-pip:    var(--color-green-400);
 
@@ -449,8 +449,8 @@
     --toggle-off-border: #334038;
     --toggle-thumb:      #EEF5F0;
 
-    --card-faceup-face:    #1A2220;
-    --card-matched-bg:     #1A4028;
+    --card-faceup-face:    #F4EEE3;
+    --card-matched-bg:     #D3EBDC;
     --card-matched-border: #2A6040;
     --card-matched-pip:    var(--color-green-400);
     --card-miss-face:      #221818;

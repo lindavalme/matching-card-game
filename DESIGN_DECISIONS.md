@@ -28,17 +28,29 @@ Cards and buttons have a dark outline, a visible bottom edge and a light top hig
 
 | State | Looks like |
 |---|---|
-| Face down | Green with a "?" and dots |
+| Face down | Green with a single "?" |
 | Face up | Cream with the picture |
 | Match | Pale green with a ✓ |
-| Miss | Pale coral with an ✕, then a shake |
+| Miss | Same as face up, then a gentle wobble and flip back |
 
 ## Designing for a young player
 
-- **Stars for progress.** One per pair, readable without numbers. Moves and time stay, mostly for grown-ups.
+- **Stars for progress.** One per pair, readable without numbers. Moves and time are hidden while playing and can be shown from Settings.
+- **A first level that is easy to win.** Cub has three pairs. The first win matters most.
+- **A wrong guess is not an error.** No red, no ✕, a low soft tone and a small wobble. Many toddlers read a harsh shake as "no."
+- **Voice carries the instructions.** Cards say their name when flipped, a match gets a cheer, and a quiet player gets a spoken nudge. Spoken instructions fade out after five games.
+- **Quiet is one tap away.** A speaker button on Home mutes everything.
 - **Press and hold** for Settings, Restart and Home. A quick tap does nothing. Keyboard and screen reader users can activate these right away.
 - **Short waits.** The win screen follows the last match after about 1.6 seconds, with a wave across the board.
 - **No reading required** to start: one big Play button.
+
+## Illustrations
+
+Cards use flat illustrations on a 100 × 100 grid with the same dark outline and thick shapes. Each picture has its own silhouette and its own main color, so pairs are easy to tell apart at a glance. In dark mode the card faces stay light so the outlines still read.
+
+## For grown-ups
+
+The grown-ups area (press and hold the gear) holds sound, voice, vibration, showing moves and time, and an optional break prompt after a set number of wins. It is separate from play so a child never meets it.
 
 ## Layout
 
