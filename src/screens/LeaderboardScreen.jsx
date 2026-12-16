@@ -1,3 +1,4 @@
+import { MedalIcon, TrophyIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import useNavigationStore from '../store/navigationStore.js'
@@ -10,9 +11,9 @@ import CardFan from '../components/ui/CardFan.jsx'
 import { DIFFICULTY_LEVELS } from '../utils/gameLogic.js'
 
 const MEDALS = [
-  { icon: '🥇', label: '1st place', bg: 'var(--medal-gold-bg)',    border: 'var(--color-amber-500)',  text: 'var(--medal-gold-text)' },
-  { icon: '🥈', label: '2nd place', bg: 'var(--color-silver-050)', border: 'var(--color-silver-500)', text: 'var(--medal-silver-text)' },
-  { icon: '🥉', label: '3rd place', bg: 'var(--color-bronze-050)', border: 'var(--color-bronze-500)', text: 'var(--medal-bronze-text)' },
+  { label: '1st place', bg: 'var(--medal-gold-bg)',    border: 'var(--color-amber-500)',  text: 'var(--medal-gold-text)' },
+  { label: '2nd place', bg: 'var(--color-silver-050)', border: 'var(--color-silver-500)', text: 'var(--medal-silver-text)' },
+  { label: '3rd place', bg: 'var(--color-bronze-050)', border: 'var(--color-bronze-500)', text: 'var(--medal-bronze-text)' },
 ]
 
 const formatDate = timestamp =>
@@ -32,7 +33,7 @@ function PodiumEntry({ entry, medal, index }) {
         color: medal.text,
       }}
     >
-      <span className="text-heading" role="img" aria-label={medal.label}>{medal.icon}</span>
+      <span className="text-heading flex" role="img" aria-label={medal.label}><MedalIcon weight="fill" /></span>
       <span className="text-heading flex-1">{formatTime(entry.time)}</span>
       <span className="flex flex-col items-end">
         <span className="text-base">{entry.moves} moves</span>
@@ -52,7 +53,7 @@ function EmptyPlace({ medal }) {
         color: 'var(--text-tertiary)',
       }}
     >
-      <span className="text-heading" style={{ filter: 'grayscale(1)', opacity: 0.5 }} aria-hidden="true">{medal.icon}</span>
+      <span className="text-heading flex" style={{ opacity: 0.6 }} aria-hidden="true"><MedalIcon weight="fill" /></span>
       <span className="text-base">Play again to fill {medal.label.replace(' place', '')} place</span>
     </div>
   )
@@ -97,7 +98,7 @@ export default function LeaderboardScreen() {
 
         {entries.length === 0 ? (
           <div className="flex-1 flex flex-col items-center justify-center gap-4 pb-12">
-            <CardFan face="🏆" />
+            <CardFan face={<TrophyIcon weight="fill" color="var(--color-amber-500)" />} />
             <p className="text-heading text-center" style={{ color: 'var(--text-primary)' }}>
               No scores yet
             </p>

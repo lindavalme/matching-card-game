@@ -1,7 +1,7 @@
 let ctx = null
 let masterGain = null
 
-function getCtx() {
+export function getCtx() {
   if (!ctx) {
     ctx = new (window.AudioContext || window.webkitAudioContext)()
     masterGain = ctx.createGain()

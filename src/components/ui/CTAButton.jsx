@@ -49,7 +49,7 @@ export default function CTAButton({ children, onClick, fullWidth = true, disable
         />
         {/* Content */}
         <span
-          className="relative z-10 text-cta"
+          className="relative z-10 text-cta flex items-center justify-center gap-3"
           style={{
             color: 'var(--text-on-cta)',
             fontFamily: 'var(--font-display)',

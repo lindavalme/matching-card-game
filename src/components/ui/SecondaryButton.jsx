@@ -13,7 +13,7 @@ export default function SecondaryButton({ children, onClick, fullWidth = true, i
         minHeight: '52px',
       }}
     >
-      {icon && <span aria-hidden="true">{icon}</span>}
+      {icon && <span className="flex" aria-hidden="true">{icon}</span>}
       {children}
     </button>
   )

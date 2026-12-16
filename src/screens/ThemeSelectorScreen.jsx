@@ -1,3 +1,4 @@
+import { CheckIcon } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
 import useNavigationStore from '../store/navigationStore.js'
 import useGameStore from '../store/gameStore.js'
@@ -35,7 +36,7 @@ function ThemeTile({ theme, selected, onSelect }) {
           }}
           aria-hidden="true"
         >
-          ✓
+          <CheckIcon weight="bold" />
         </span>
       )}
     </button>

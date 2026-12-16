@@ -40,13 +40,17 @@ Cards and buttons have a dark outline, a visible bottom edge and a light top hig
 - **A wrong guess is not an error.** No red, no ✕, a low soft tone and a small wobble. Many toddlers read a harsh shake as "no."
 - **Voice carries the instructions.** Cards say their name when flipped, a match gets a cheer, and a quiet player gets a spoken nudge. Spoken instructions fade out after five games.
 - **Quiet is one tap away.** A speaker button on Home mutes everything.
-- **Press and hold** for Settings, Restart and Home. A quick tap does nothing. Keyboard and screen reader users can activate these right away.
+- **Press and hold** for Settings, Restart and Home. A ring fills around the button while it is held, and a quick tap shows a "press and hold" hint. Keyboard and screen reader users can activate these right away.
 - **Short waits.** The win screen follows the last match after about 1.6 seconds, with a wave across the board.
 - **No reading required** to start: one big Play button.
 
 ## Illustrations
 
 Cards use flat illustrations on a 100 × 100 grid with the same dark outline and thick shapes. Each picture has its own silhouette and its own main color, so pairs are easy to tell apart at a glance. In dark mode the card faces stay light so the outlines still read.
+
+## Icons
+
+Interface icons come from [Phosphor](https://phosphoricons.com) (`@phosphor-icons/react`). Things you tap use the fill weight so they read at a glance; arrows and check marks use bold. Card pictures and the bear size names are my own content and stay as they are.
 
 ## For grown-ups
 

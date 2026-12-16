@@ -45,8 +45,8 @@ npm run storybook # Component library at http://localhost:6006
 - **Match flow:** `flipCard(index)` → if 2 flipped, `checkMatch()` (pairId equality) → match: add to `matched`; mismatch: gentle wobble + reset after 800ms.
 - **Leaderboard sort:** moves ascending, then time ascending (`sort((a,b) => a.moves-b.moves || a.time-b.time)`).
 - **MatchBurst** fires per matched pair, not at win. Win celebration is the WinScreen + ParticleCanvas.
-- **Audio:** Web Audio API synthesizer only — no audio files. `src/utils/audioManager.js`.
-- **Voice:** browser speech synthesis in `src/utils/voice.js`. Always check `voiceOn(settings)`; it follows `soundEnabled` and `voiceEnabled`.
+- **Audio:** sound effects use the Web Audio API synthesizer, no effect files. `src/utils/audioManager.js`.
+- **Voice:** recorded clips in `public/voice/` (Kokoro `af_heart`), with browser speech synthesis as fallback, in `src/utils/voice.js`. A new line or card needs a clip: run `scripts/generate-voice.py`. Always check `voiceOn(settings)`; it follows `soundEnabled` and `voiceEnabled`.
 
 ## Themes
 - Defined in `src/config/themes.js`. Each theme: `id`, `name`, `icon`, `cards[]` (illustration ids), `particleColors`.

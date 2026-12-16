@@ -1,3 +1,4 @@
+import { ConfettiIcon, PawPrintIcon } from '@phosphor-icons/react'
 import CTAButton from '../../components/ui/CTAButton.jsx'
 
 function CardExtrusion({ label, faceColor, baseColor, highlight, stroke }) {
@@ -76,8 +77,8 @@ export const CardStates = () => (
 
 export const CTAButtonStory = () => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 320, padding: 8 }}>
-    <CTAButton onClick={() => {}}>Play! 🐾</CTAButton>
-    <CTAButton onClick={() => {}}>Play Again! 🎉</CTAButton>
+    <CTAButton onClick={() => {}}>Play! <PawPrintIcon weight="fill" /></CTAButton>
+    <CTAButton onClick={() => {}}>Play Again! <ConfettiIcon weight="fill" /></CTAButton>
     <CTAButton onClick={() => {}} disabled>Disabled</CTAButton>
   </div>
 )

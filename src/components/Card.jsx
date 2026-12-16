@@ -1,3 +1,4 @@
+import { CheckIcon } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
 import CardFace from './ui/CardFace.jsx'
 import { cardName } from './ui/cardArt.jsx'
@@ -20,7 +21,7 @@ export default function Card({ face, isFlipped, isMatched, isMismatched, index, 
         highlight: 'var(--card-matched-border)',
         stroke:    'var(--card-matched-border)',
         pip:       'var(--card-matched-pip)',
-        pipSymbol: '✓',
+        pipSymbol: <CheckIcon weight="bold" />,
       }
     : {
         face:      'var(--card-faceup-face)',

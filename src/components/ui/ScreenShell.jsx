@@ -1,3 +1,4 @@
+import { ArrowLeftIcon } from '@phosphor-icons/react'
 import IconButton from './IconButton.jsx'
 
 export default function ScreenShell({ title, onBack, rightAction, children }) {
@@ -15,7 +16,7 @@ export default function ScreenShell({ title, onBack, rightAction, children }) {
       >
         {onBack && (
           <IconButton
-            icon="←"
+            icon={<ArrowLeftIcon weight="bold" />}
             onClick={onBack}
             aria-label="Go back"
           />
