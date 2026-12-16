@@ -1,3 +1,4 @@
+import { StarIcon } from '@phosphor-icons/react'
 import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import CardFan from '../components/ui/CardFan.jsx'
@@ -23,7 +24,7 @@ export default function SplashScreen({ onComplete }) {
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 260, damping: 16 }}
       >
-        <CardFan face="⭐" width={84} />
+        <CardFan face={<StarIcon weight="fill" color="var(--color-amber-500)" />} width={84} />
       </motion.div>
       <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 56, color: 'var(--text-on-dark)', lineHeight: 1 }}>
         Twinzy

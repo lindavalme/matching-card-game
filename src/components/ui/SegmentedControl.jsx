@@ -44,7 +44,7 @@ export default function SegmentedControl({ options, value, onChange }) {
                 }}
                 aria-hidden="true"
               >
-                ✓
+                <CheckIcon weight="bold" />
               </span>
             )}
             <span className="relative">{opt.label}</span>
@@ -56,4 +56,5 @@ export default function SegmentedControl({ options, value, onChange }) {
       })}
     </div>
   )
-}
+}import { CheckIcon } from '@phosphor-icons/react'
+

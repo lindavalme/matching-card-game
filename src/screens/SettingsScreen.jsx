@@ -1,3 +1,4 @@
+import { CaretRightIcon, MoonIcon, SparkleIcon, SpeakerHighIcon, TimerIcon, TrashIcon, UserSoundIcon, VibrateIcon } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
 import useNavigationStore from '../store/navigationStore.js'
 import useGameStore from '../store/gameStore.js'
@@ -49,6 +50,7 @@ function ToggleRow({ icon, label, sublabel, checked, onChange, id, divider = tru
           height: 36,
           borderRadius: 'var(--radius-xs)',
           backgroundColor: 'var(--bg-surface-selected)',
+          color: 'var(--text-primary)',
         }}
         aria-hidden="true"
       >
@@ -88,6 +90,7 @@ function DestructiveRow({ icon, label, sublabel, onClick }) {
           height: 36,
           borderRadius: 'var(--radius-xs)',
           backgroundColor: 'var(--color-coral-050)',
+          color: 'var(--text-destructive)',
         }}
         aria-hidden="true"
       >
@@ -109,7 +112,7 @@ function DestructiveRow({ icon, label, sublabel, onClick }) {
           </p>
         )}
       </div>
-      <span style={{ color: 'var(--text-destructive)', fontSize: 18 }}>›</span>
+      <CaretRightIcon weight="bold" size={18} color="var(--text-destructive)" aria-hidden="true" />
     </button>
   )
 }
@@ -137,7 +140,7 @@ export default function SettingsScreen() {
         <SettingsGroup>
           <ToggleRow
             id="sound-effects"
-            icon="🔊"
+            icon={<SpeakerHighIcon weight="fill" />}
             label="Sound"
             sublabel="Turns off effects and voice"
             checked={!!settings.soundEnabled}
@@ -145,7 +148,7 @@ export default function SettingsScreen() {
           />
           <ToggleRow
             id="voice"
-            icon="🗣️"
+            icon={<UserSoundIcon weight="fill" />}
             label="Voice"
             sublabel="Says card names and cheers"
             checked={settings.voiceEnabled !== false}
@@ -153,7 +156,7 @@ export default function SettingsScreen() {
           />
           <ToggleRow
             id="vibration"
-            icon="📳"
+            icon={<VibrateIcon weight="fill" />}
             label="Vibration"
             checked={!!settings.vibration}
             onChange={v => updateSettings({ vibration: v })}
@@ -166,7 +169,7 @@ export default function SettingsScreen() {
         <SettingsGroup>
           <ToggleRow
             id="show-stats"
-            icon="⏱️"
+            icon={<TimerIcon weight="fill" />}
             label="Show moves and time"
             sublabel="Hidden by default while playing. Scores always count them."
             checked={!!settings.showStats}
@@ -193,7 +196,7 @@ export default function SettingsScreen() {
           {DARK_MODE_ENABLED && (
             <ToggleRow
               id="dark-mode"
-              icon="🌙"
+              icon={<MoonIcon weight="fill" />}
               label="Dark mode"
               checked={settings.darkMode}
               onChange={v => updateSettings({ darkMode: v })}
@@ -202,7 +205,7 @@ export default function SettingsScreen() {
           )}
           <ToggleRow
             id="animations"
-            icon="✨"
+            icon={<SparkleIcon weight="fill" />}
             label="Animations"
             sublabel="Turn off for a simpler experience"
             checked={settings.animations}
@@ -215,7 +218,7 @@ export default function SettingsScreen() {
         <SectionLabel>DATA</SectionLabel>
         <SettingsGroup>
           <DestructiveRow
-            icon="🗑️"
+            icon={<TrashIcon weight="fill" />}
             label="Reset scores"
             sublabel="Clears every saved score on this device"
             onClick={handleReset}

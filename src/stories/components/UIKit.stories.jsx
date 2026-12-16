@@ -1,3 +1,4 @@
+import { ArrowLeftIcon, GearSixIcon, PaletteIcon, PawPrintIcon, TrophyIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import IconButton from '../../components/ui/IconButton.jsx'
 import CTAButton from '../../components/ui/CTAButton.jsx'
@@ -11,12 +12,12 @@ export default { title: 'Components/UI Kit' }
 
 export const Buttons = () => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 320 }}>
-    <CTAButton onClick={() => {}}>Play! 🐾</CTAButton>
-    <SecondaryButton onClick={() => {}}>Change theme 🎨</SecondaryButton>
+    <CTAButton onClick={() => {}}>Play! <PawPrintIcon weight="fill" /></CTAButton>
+    <SecondaryButton onClick={() => {}} icon={<PaletteIcon weight="fill" />}>Change theme</SecondaryButton>
     <div style={{ display: 'flex', gap: 8 }}>
-      <IconButton icon="←" aria-label="Back" onClick={() => {}} />
-      <IconButton icon="🏆" aria-label="Leaderboard" onClick={() => {}} />
-      <IconButton icon="⚙️" aria-label="Settings" onClick={() => {}} />
+      <IconButton icon={<ArrowLeftIcon weight="bold" />} aria-label="Back" onClick={() => {}} />
+      <IconButton icon={<TrophyIcon weight="fill" />} aria-label="Leaderboard" onClick={() => {}} />
+      <IconButton icon={<GearSixIcon weight="fill" />} aria-label="Settings" onClick={() => {}} />
     </div>
   </div>
 )

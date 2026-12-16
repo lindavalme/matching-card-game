@@ -1,3 +1,4 @@
+import { CaretRightIcon, GearSixIcon, PawPrintIcon, SpeakerHighIcon, SpeakerSlashIcon, TrophyIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import useNavigationStore from '../store/navigationStore.js'
 import useGameStore from '../store/gameStore.js'
@@ -54,10 +55,10 @@ export default function HomeScreen() {
     >
       {/* Top bar */}
       <div className="flex items-center justify-between">
-        <IconButton icon="🏆" onClick={() => navigate('leaderboard')} aria-label="Scores" />
+        <IconButton icon={<TrophyIcon weight="fill" />} onClick={() => navigate('leaderboard')} aria-label="Scores" />
         <div className="flex items-center gap-2">
         <IconButton
-          icon={settings.soundEnabled ? '🔊' : '🔇'}
+          icon={settings.soundEnabled ? <SpeakerHighIcon weight="fill" /> : <SpeakerSlashIcon weight="fill" />}
           onClick={() => updateSettings({ soundEnabled: !settings.soundEnabled })}
           aria-label={settings.soundEnabled ? 'Sound on. Tap to mute' : 'Sound off. Tap to unmute'}
         />
@@ -71,9 +72,10 @@ export default function HomeScreen() {
             backgroundColor: 'var(--btn-icon-bg)',
             border: 'var(--icon-btn-border)',
             fontSize: 'var(--icon-btn-icon-size)',
+            color: 'var(--btn-icon-color)',
           }}
         >
-          ⚙️
+          <GearSixIcon weight="fill" />
         </HoldButton>
         </div>
       </div>
@@ -119,12 +121,12 @@ export default function HomeScreen() {
               {theme.cards.slice(0, 3).map(face => <MiniCard key={face} face={face} width={32} />)}
             </span>
             <span className="flex-1 text-left">{theme.name}</span>
-            <span style={{ color: 'var(--text-secondary)', fontSize: '1.4em' }} aria-hidden="true">›</span>
+            <span style={{ color: 'var(--text-secondary)', fontSize: '1.4em' }} aria-hidden="true"><CaretRightIcon weight="bold" /></span>
           </button>
         </div>
 
         <CTAButton onClick={handlePlay} pulse>
-          Play! 🐾
+          Play! <PawPrintIcon weight="fill" />
         </CTAButton>
       </div>
     </div>

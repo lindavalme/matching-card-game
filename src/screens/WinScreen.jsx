@@ -1,3 +1,4 @@
+import { ConfettiIcon, HandWavingIcon, HouseIcon, TrophyIcon } from '@phosphor-icons/react'
 import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import useNavigationStore from '../store/navigationStore.js'
@@ -193,7 +194,7 @@ export default function WinScreen() {
               <p className="text-center text-lg" style={{ fontFamily: 'var(--font-display)', color: 'var(--text-primary)' }}>
                 Time for a little break?
               </p>
-              <CTAButton onClick={() => navigateFresh('home')}>All done! 👋</CTAButton>
+              <CTAButton onClick={() => navigateFresh('home')}>All done! <HandWavingIcon weight="fill" /></CTAButton>
               <HoldButton
                 onActivate={() => { startGame(difficulty, theme.cards); navigateFresh('game') }}
                 className="w-full py-3"
@@ -214,7 +215,7 @@ export default function WinScreen() {
             <CTAButton
               onClick={() => { startGame(difficulty, theme.cards); navigateFresh('game') }}
             >
-              Play Again! 🎉
+              Play Again! <ConfettiIcon weight="fill" />
             </CTAButton>
           )}
         </motion.div>
@@ -252,8 +253,8 @@ export default function WinScreen() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.75, duration: 0.3 }}
         >
-          <SecondaryButton onClick={() => navigate('leaderboard')}>Scores 🏆</SecondaryButton>
-          <SecondaryButton onClick={() => navigateFresh('home')}>Home 🏠</SecondaryButton>
+          <SecondaryButton onClick={() => navigate('leaderboard')} icon={<TrophyIcon weight="fill" />}>Scores</SecondaryButton>
+          <SecondaryButton onClick={() => navigateFresh('home')} icon={<HouseIcon weight="fill" />}>Home</SecondaryButton>
         </motion.div>
       </div>
     </div>

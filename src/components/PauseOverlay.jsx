@@ -1,3 +1,4 @@
+import { ArrowClockwiseIcon, HouseIcon, MoonIcon, PlayIcon, SparkleIcon, SpeakerHighIcon } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
 import useGameStore from '../store/gameStore.js'
 import useNavigationStore from '../store/navigationStore.js'
@@ -20,7 +21,7 @@ const HOLD_STYLE = {
 function MiniToggleRow({ icon, label, checked, onChange }) {
   return (
     <div className="flex items-center gap-3">
-      <span style={{ fontSize: 18, width: 24, textAlign: 'center' }} aria-hidden="true">{icon}</span>
+      <span className="flex justify-center" style={{ fontSize: 20, width: 24, color: 'var(--text-primary)' }} aria-hidden="true">{icon}</span>
       <span
         className="flex-1"
         style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-base)', color: 'var(--text-primary)' }}
@@ -84,15 +85,15 @@ export default function PauseOverlay() {
           </p>
         </div>
 
-        <CTAButton onClick={resume} autoFocus>Resume ▶</CTAButton>
+        <CTAButton onClick={resume} autoFocus>Resume <PlayIcon weight="fill" /></CTAButton>
 
         <div className="w-full flex flex-col gap-2">
           <div className="grid grid-cols-2 gap-3">
             <HoldButton onActivate={() => startGame(difficulty, theme.cards)} className="py-4" style={HOLD_STYLE}>
-              Restart 🔄
+              Restart <ArrowClockwiseIcon weight="bold" />
             </HoldButton>
             <HoldButton onActivate={handleQuit} className="py-4" style={HOLD_STYLE}>
-              Home 🏠
+              Home <HouseIcon weight="fill" />
             </HoldButton>
           </div>
           <p className="text-center text-xs" style={{ color: 'var(--text-tertiary)' }}>
@@ -105,21 +106,21 @@ export default function PauseOverlay() {
           style={{ borderTop: '1px solid var(--border-surface)' }}
         >
           <MiniToggleRow
-            icon="🔊"
+            icon={<SpeakerHighIcon weight="fill" />}
             label="Sound"
             checked={settings.soundEnabled}
             onChange={v => updateSettings({ soundEnabled: v })}
           />
           {DARK_MODE_ENABLED && (
             <MiniToggleRow
-              icon="🌙"
+              icon={<MoonIcon weight="fill" />}
               label="Dark mode"
               checked={settings.darkMode}
               onChange={v => updateSettings({ darkMode: v })}
             />
           )}
           <MiniToggleRow
-            icon="✨"
+            icon={<SparkleIcon weight="fill" />}
             label="Animations"
             checked={settings.animations}
             onChange={v => updateSettings({ animations: v })}

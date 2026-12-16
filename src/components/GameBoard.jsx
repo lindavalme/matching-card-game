@@ -1,3 +1,4 @@
+import { PauseIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -101,7 +102,7 @@ export default function GameBoard() {
         className="flex items-center justify-between shrink-0"
         style={{ padding: '16px 16px 8px', zIndex: 'var(--z-hud)' }}
       >
-        <IconButton icon="⏸" onClick={pause} aria-label="Pause" />
+        <IconButton icon={<PauseIcon weight="fill" />} onClick={pause} aria-label="Pause" />
 
         {/* Moves and time are grown-up information, off by default (Settings) */}
         {settings.showStats && (

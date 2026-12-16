@@ -1,3 +1,4 @@
+import { StarIcon } from '@phosphor-icons/react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 export default function HighScoreBadge({ visible }) {
@@ -19,7 +20,7 @@ export default function HighScoreBadge({ visible }) {
             fontSize: 'var(--text-sm)',
           }}
         >
-          <span aria-hidden="true">⭐</span>
+          <span className="flex" aria-hidden="true"><StarIcon weight="fill" /></span>
           New High Score!
         </motion.div>
       )}
