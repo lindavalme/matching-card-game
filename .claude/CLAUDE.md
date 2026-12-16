@@ -4,9 +4,9 @@
 - **Styling:** Tailwind CSS v4 (via `@tailwindcss/vite` plugin) + CSS custom properties
 - **Animation:** Framer Motion 12
 - **State:** Zustand 5 (two stores: `gameStore`, `navigationStore`)
-- **Backend:** Supabase JS client (storage only, public read — no auth, no DB queries)
+- **Backend:** none. Scores and settings are stored in localStorage.
 - **Analytics:** Vercel Speed Insights (`<SpeedInsights />` in App.jsx)
-- **E2E Tests:** Playwright (no Jest/Vitest — there is no unit test suite)
+- **Tests:** none yet (Playwright is installed; no spec files, no unit suite)
 - **Component explorer:** Storybook 10 (`@storybook/react-vite`)
 
 ## Commands
@@ -21,13 +21,6 @@ npm run storybook # Component library at http://localhost:6006
 - All logic is strictly **client-side**. No backend routes, no server functions.
 - **No routing library.** Navigation is a custom Zustand store (`src/store/navigationStore.js`). Use `navigate(screen, params)`, `navigateFresh(screen)` (clears history), `goBack()`. Screen map lives in `App.jsx` as `SCREENS`.
 - Reuse components from `src/components/ui/` before building new primitives. Build new primitives in that folder if one is genuinely missing.
-
-## Backend: Supabase Storage
-- **URL:** `https://yowhigeaycnkvcqsuhxu.supabase.co`
-- **Anon Key:** `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlvd2hpZ2VheWNua3ZjcXN1aHh1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAwNjQzODgsImV4cCI6MjA5NTY0MDM4OH0.dknB8a8Pa4Zuw_GierA1ndca75bKBJT3XTGnr1ns2qM`
-- **Bucket:** `card-faces` (public). Folder structure: `card-faces/<theme-id>/face-01.png`
-- Client singleton: `src/lib/supabaseClient.js`
-- Image fetching: `src/hooks/useDynamicThemeCards.js` — lists folder, builds public URLs, caches in a module-level `Map` to avoid redundant requests.
 
 ## Code Style
 - **Imports:** named for utilities (`import { checkMatch } from '../utils/gameLogic.js'`), default for components and stores (`import Card from './Card.jsx'`).
@@ -47,6 +40,7 @@ npm run storybook # Component library at http://localhost:6006
 
 ## Game Architecture
 - **Difficulty → grid:** easy = 3×4 (6 pairs), hard = 4×4 (8 pairs), hardest = 4×6 (12 pairs).
+- **Layout:** `App.jsx` renders screens inside `.app-frame` (full screen on phones, framed on wide screens). Screens use `min-h-full` / `h-full`, never `min-h-screen` or `100dvh`.
 - **Card data:** `{ id: '0-a', emoji: '🐶', pairId: 0 }` — pairs share the same `pairId`.
 - **Match flow:** `flipCard(index)` → if 2 flipped, `checkMatch()` (pairId equality) → match: add to `matched`; mismatch: shake + reset after 800ms.
 - **Leaderboard sort:** moves ascending, then time ascending (`sort((a,b) => a.moves-b.moves || a.time-b.time)`).
@@ -54,16 +48,15 @@ npm run storybook # Component library at http://localhost:6006
 - **Audio:** Web Audio API synthesizer only — no audio files. `src/utils/audioManager.js`.
 
 ## Themes
-- Defined in `src/config/themes.js`. Each theme: `id`, `name`, emoji, `cards[]`, `particles`, `sounds`, `background`.
-- Available themes: `animals` (12 emojis), `food` (24 emojis), `nanabooboo` (images), `ourfamily` (images). Default theme is `ourfamily`.
-- Image themes load from Supabase via `useDynamicThemeCards`. Space theme is a locked placeholder in the UI only (not in THEMES registry).
-- Custom color theme (`generateCustomTheme`) exists in code but is hidden behind the `VITE_CUSTOM_COLORS_ENABLED` feature flag and not exposed in the UI.
+- Defined in `src/config/themes.js`. Each theme: `id`, `name`, `emoji`, `cards[]`, `particleColors`.
+- Available themes: `animals` (default) and `food`, both emoji. Each needs at least 12 cards.
 
 ## Design System
 - Figma file key: `xwxXbl6d3ywRnJUmNyRFkf` (Matching Game — Design System)
 - **Color brand:** Forest green (#34A36A) primary, warm linen (#FBF6EF) background, coral (#E07060) error-only, amber (#F5D840) celebration.
 - **Font:** Fredoka One for all UI text (preloaded via Google Fonts). System sans-serif for uppercase label annotations only.
 - **Storybook stories:** `src/stories/foundations/` (Colors, Typography, Elevation) and `src/stories/components/` (Card, UIKit).
+- Portfolio-facing writing (README, `docs/CASE_STUDY.md`, design and gameplay docs) is plain, grounded, first-person language using standard case study headings.
 - Docs: `BRIEF.md`, `DESIGN_DECISIONS.md`, `GAMEPLAY.md`, `UX_BACKLOG.md` in project root.
 
 ## Shared Component Library (`src/components/ui/`)
@@ -75,9 +68,12 @@ npm run storybook # Component library at http://localhost:6006
 - `HighScoreBadge` — amber pill for new high score
 - `Toggle` — custom toggle for Settings rows
 - `ScreenShell` — common screen layout (header + scrollable content)
+- `HoldButton` — press-and-hold grown-ups button (Settings, Restart, Home)
+- `PairStars` — one star per pair, progress indicator
+- `MiniCard` / `CardFan` — small decorative cards
 
 All `ui/` components are **prop-only** (no Zustand). Screens are the Zustand-connected layer.
 
 ## Vercel
 - Project: `twinzy-matching` (hobby plan). Linked via `.vercel/project.json`.
-- Feature flags via `VITE_CUSTOM_COLORS_ENABLED` env var.
+- Feature flag: `VITE_DARK_MODE_ENABLED`.

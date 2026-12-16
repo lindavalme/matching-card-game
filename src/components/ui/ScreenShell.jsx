@@ -3,7 +3,7 @@ import IconButton from './IconButton.jsx'
 export default function ScreenShell({ title, onBack, rightAction, children }) {
   return (
     <div
-      className="min-h-screen flex flex-col"
+      className="min-h-full flex flex-col"
       style={{ backgroundColor: 'var(--bg-app)' }}
     >
       {/* Header */}
@@ -34,9 +34,8 @@ export default function ScreenShell({ title, onBack, rightAction, children }) {
         )}
       </header>
 
-      {/* Scrollable content */}
       <main
-        className="flex-1 overflow-y-auto"
+        className="flex-1 flex flex-col"
         style={{ padding: '0 var(--screen-padding-x) var(--screen-padding-bottom)' }}
       >
         {children}

@@ -17,7 +17,7 @@ export default function SegmentedControl({ options, value, onChange }) {
             key={opt.value}
             onClick={() => onChange(opt.value)}
             aria-pressed={selected}
-            className="relative flex-1 flex flex-col items-center gap-1 py-2 px-1 transition-all"
+            className="relative flex-1 flex flex-col items-center justify-end py-2 px-1 transition-all"
             style={{
               borderRadius: 'var(--radius-seg)',
               backgroundColor: selected ? 'var(--bg-surface)' : 'transparent',
@@ -48,6 +48,9 @@ export default function SegmentedControl({ options, value, onChange }) {
               </span>
             )}
             <span className="relative">{opt.label}</span>
+            {opt.hint && (
+              <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>{opt.hint}</span>
+            )}
           </button>
         )
       })}

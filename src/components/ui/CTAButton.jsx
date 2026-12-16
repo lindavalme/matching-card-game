@@ -4,11 +4,12 @@ import { motion } from 'framer-motion'
  * 3D-extruded primary action button.
  * Structure: outer-stroke > base-extrusion > face > shine-strip > content
  */
-export default function CTAButton({ children, onClick, fullWidth = true, disabled = false, pulse = false }) {
+export default function CTAButton({ children, onClick, fullWidth = true, disabled = false, pulse = false, autoFocus = false }) {
   return (
     <motion.button
       onClick={onClick}
       disabled={disabled}
+      autoFocus={autoFocus}
       animate={pulse ? { scale: [1, 1.03, 1] } : {}}
       transition={pulse ? { duration: 2, repeat: Infinity, ease: 'easeInOut' } : {}}
       whileTap={!disabled ? { scale: 0.97 } : {}}

@@ -142,12 +142,12 @@
 
   /* ── SEMANTIC ALIASES — Text ─────────────────────────────────────────── */
   --text-primary:           var(--color-green-700);
-  --text-secondary:         var(--color-warm-600);
-  --text-tertiary:          var(--color-warm-400);
+  --text-secondary:         #6E5542;
+  --text-tertiary:          #7D6450;
   --text-on-dark:           var(--color-warm-100);
   --text-on-cta:            #ffffff;
   --text-outline:           var(--color-green-900);
-  --text-secondary-action:  var(--color-warm-700);
+  --text-secondary-action:  #6E5542;
   --text-destructive:       var(--color-coral-700);
   --text-accent:            var(--color-green-300);
 
@@ -160,12 +160,12 @@
 
   /* ── SEMANTIC ALIASES — Secondary Button ─────────────────────────────── */
   --btn-secondary-bg:   var(--color-warm-200);
-  --btn-secondary-text: var(--color-warm-700);
+  --btn-secondary-text: #6E5542;
 
   /* ── SEMANTIC ALIASES — Icon Button ──────────────────────────────────── */
   --btn-icon-bg:     #ffffff;
   --btn-icon-border: var(--color-warm-300);
-  --btn-icon-color:  var(--color-warm-700);
+  --btn-icon-color:  #6E5542;
 
   /* ── SEMANTIC ALIASES — Toggle ────────────────────────────────────────── */
   --toggle-on:         var(--color-green-600);
@@ -210,7 +210,14 @@
 
   /* ── SEMANTIC ALIASES — HUD ──────────────────────────────────────────── */
   --hud-pill-bg:    var(--color-warm-200);
-  --hud-pill-label: var(--color-warm-600);
+  --hud-pill-label: #6E5542;
+
+  /* ── SEMANTIC ALIASES — Progress stars & medals ──────────────────────── */
+  --star-empty:        var(--color-warm-400);
+  --medal-gold-bg:     var(--color-amber-300);
+  --medal-gold-text:   var(--color-amber-700);
+  --medal-silver-text: #555555;
+  --medal-bronze-text: #85501F;
   --hud-pill-value: var(--color-green-700);
 
   /* ── TYPOGRAPHY ──────────────────────────────────────────────────────── */
@@ -337,7 +344,7 @@
   /* Warm neutral family — remapped to cool slate-green */
   --color-warm-900: #F5EFE6;
   --color-warm-700: #C4A882;
-  --color-warm-600: #607870;
+  --color-warm-600: #8AA597;
   --color-warm-400: #334038;
   --color-warm-300: #273028;
   --color-warm-200: #1E2620;
@@ -362,20 +369,20 @@
 
   /* Text */
   --text-primary:          #EEF5F0;
-  --text-secondary:        #7A9485;
-  --text-tertiary:         #3D5045;
+  --text-secondary:        #9BB5A6;
+  --text-tertiary:         #86A293;
   --text-on-dark:          #EEF5F0;
-  --text-secondary-action: #7A9485;
+  --text-secondary-action: #9BB5A6;
   --text-destructive:      #E07060;
 
   /* Secondary button */
   --btn-secondary-bg:   #1E2620;
-  --btn-secondary-text: #7A9485;
+  --btn-secondary-text: #9BB5A6;
 
   /* Icon button */
   --btn-icon-bg:     #171D19;
   --btn-icon-border: #273028;
-  --btn-icon-color:  #7A9485;
+  --btn-icon-color:  #9BB5A6;
 
   /* Toggle */
   --toggle-off:        #273028;
@@ -399,12 +406,16 @@
 
   /* HUD */
   --hud-pill-bg:    #1E2620;
-  --hud-pill-label: #607870;
+  --hud-pill-label: #8AA597;
   --hud-pill-value: #EEF5F0;
 
   /* Medal backgrounds in dark */
   --color-silver-050: #1C2020;
   --color-bronze-050: #1E1A14;
+  --color-coral-050: #2A1A18;
+  --star-empty: #3D5045;
+  --medal-silver-text: #C8CCCC;
+  --medal-bronze-text: #E8A870;
 }
 
 
@@ -423,16 +434,16 @@
     --border-surface-alt: #1E2620;
 
     --text-primary:          #EEF5F0;
-    --text-secondary:        #7A9485;
-    --text-tertiary:         #3D5045;
-    --text-secondary-action: #7A9485;
+    --text-secondary:        #9BB5A6;
+    --text-tertiary:         #86A293;
+    --text-secondary-action: #9BB5A6;
     --text-destructive:      #E07060;
 
     --btn-secondary-bg:   #1E2620;
-    --btn-secondary-text: #7A9485;
+    --btn-secondary-text: #9BB5A6;
     --btn-icon-bg:        #171D19;
     --btn-icon-border:    #273028;
-    --btn-icon-color:     #7A9485;
+    --btn-icon-color:     #9BB5A6;
 
     --toggle-off:        #273028;
     --toggle-off-border: #334038;
@@ -448,11 +459,15 @@
     --pip-selected-border: #0E1210;
 
     --hud-pill-bg:    #1E2620;
-    --hud-pill-label: #607870;
+    --hud-pill-label: #8AA597;
     --hud-pill-value: #EEF5F0;
 
     --color-silver-050: #1C2020;
     --color-bronze-050: #1E1A14;
+    --color-coral-050: #2A1A18;
+    --star-empty: #3D5045;
+    --medal-silver-text: #C8CCCC;
+    --medal-bronze-text: #E8A870;
     --color-green-050:  #0D2018;
     --color-green-100:  #1A4028;
   }
@@ -528,11 +543,7 @@
   }
 
   #root {
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    max-width: 800px;
-    margin: 0 auto;
+    height: 100dvh;
   }
 
   button,
@@ -551,6 +562,44 @@
   }
 
   img, svg, canvas { display: block; max-width: 100%; }
+}
+
+
+/* ═══ APP SHELL ══════════════════════════════════════════════════════════════
+   Phones: the app fills the screen. Wide screens: a framed play area with a
+   short intro beside it. Screens size themselves to .app-frame.
+   ══════════════════════════════════════════════════════════════════════════ */
+.app-stage { height: 100%; }
+.app-frame {
+  position: relative;
+  height: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.about-panel { display: none; }
+
+@media (min-width: 960px) and (min-height: 600px) {
+  .app-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 72px;
+    padding: 24px;
+    background-color: var(--bg-surface-alt);
+  }
+  .about-panel { display: flex; }
+  .app-frame {
+    width: 420px;
+    height: min(860px, 100%);
+    margin: 0;
+    flex-shrink: 0;
+    border-radius: 40px;
+    border: 3px solid var(--border-surface);
+    background-color: var(--bg-app);
+    box-shadow: 0 24px 60px rgba(7, 31, 16, 0.14);
+  }
 }
 
 

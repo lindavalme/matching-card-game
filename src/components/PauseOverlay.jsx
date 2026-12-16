@@ -1,78 +1,48 @@
-import { useState, useRef } from 'react'
 import { motion } from 'framer-motion'
 import useGameStore from '../store/gameStore.js'
 import useNavigationStore from '../store/navigationStore.js'
+import { selectActiveTheme } from '../config/themes.js'
 import CTAButton from './ui/CTAButton.jsx'
+import HoldButton from './ui/HoldButton.jsx'
+import PairStars from './ui/PairStars.jsx'
 import Toggle from './ui/Toggle.jsx'
 import { DARK_MODE_ENABLED } from '../utils/flags.js'
 
-const HOLD_MS = 1500
+const HOLD_STYLE = {
+  borderRadius: 'var(--radius-md)',
+  border: '2px solid var(--border-surface)',
+  fontFamily: 'var(--font-display)',
+  fontSize: 'var(--text-md)',
+  color: 'var(--btn-secondary-text)',
+  backgroundColor: 'var(--btn-secondary-bg)',
+}
 
 function MiniToggleRow({ icon, label, checked, onChange }) {
   return (
     <div className="flex items-center gap-3">
-      <span style={{ fontSize: 16, width: 20, textAlign: 'center' }}>{icon}</span>
+      <span style={{ fontSize: 18, width: 24, textAlign: 'center' }} aria-hidden="true">{icon}</span>
       <span
         className="flex-1"
-        style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-sm)', color: 'var(--text-primary)' }}
+        style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-base)', color: 'var(--text-primary)' }}
       >
         {label}
       </span>
-      <Toggle checked={checked} onChange={onChange} />
+      <Toggle checked={checked} onChange={onChange} label={label} />
     </div>
   )
 }
 
-function ForceWinButton({ onActivate }) {
-  const [pressing, setPressing] = useState(false)
-  const timerRef = useRef(null)
-
-  function start() {
-    setPressing(true)
-    timerRef.current = setTimeout(() => {
-      setPressing(false)
-      onActivate()
-    }, HOLD_MS)
-  }
-
-  function cancel() {
-    clearTimeout(timerRef.current)
-    setPressing(false)
-  }
-
-  return (
-    <button
-      onPointerDown={start}
-      onPointerUp={cancel}
-      onPointerLeave={cancel}
-      className="relative w-full py-3 overflow-hidden select-none"
-      style={{
-        borderRadius: 'var(--radius-md)',
-        border: '2px dashed var(--border-surface)',
-        fontFamily: 'var(--font-display)',
-        fontSize: 'var(--text-sm)',
-        color: 'var(--text-tertiary)',
-        backgroundColor: 'transparent',
-      }}
-    >
-      <motion.div
-        className="absolute inset-0"
-        style={{ transformOrigin: 'left', backgroundColor: 'var(--bg-surface-selected)' }}
-        animate={{ scaleX: pressing ? 1 : 0 }}
-        transition={pressing ? { duration: HOLD_MS / 1000, ease: 'linear' } : { duration: 0 }}
-      />
-      <span className="relative" style={{ zIndex: 1 }}>⚡ Force Win</span>
-    </button>
-  )
-}
-
 export default function PauseOverlay() {
-  const { resume, resetGame, forceWin, settings, updateSettings } = useGameStore()
-  const { navigate } = useNavigationStore()
+  const { grid, matched, difficulty, resume, resetGame, startGame, settings, updateSettings } = useGameStore()
+  const theme = useGameStore(selectActiveTheme)
+  const { navigateFresh } = useNavigationStore()
+
+  const total = grid.length / 2
+  const found = matched.length / 2
 
   function handleQuit() {
     resetGame()
-    navigate('home')
+    navigateFresh('home')
   }
 
   return (
@@ -81,11 +51,12 @@ export default function PauseOverlay() {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.15 }}
-      className="absolute inset-0 flex flex-col items-center justify-center gap-6 px-8"
+      className="absolute inset-0 flex overflow-y-auto p-5"
       style={{
         zIndex: 'var(--z-modal)',
-        backgroundColor: 'color-mix(in srgb, var(--bg-app) 88%, transparent)',
-        backdropFilter: 'blur(8px)',
+        backgroundColor: 'color-mix(in srgb, var(--bg-app) 70%, transparent)',
+        backdropFilter: 'blur(10px)',
+        WebkitBackdropFilter: 'blur(10px)',
       }}
     >
       <motion.div
@@ -93,38 +64,42 @@ export default function PauseOverlay() {
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.92, opacity: 0 }}
         transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-        className="flex flex-col items-center gap-5 w-full max-w-xs"
+        className="m-auto flex flex-col items-center gap-4 w-full max-w-xs p-5"
+        style={{
+          borderRadius: 'var(--radius-xl)',
+          backgroundColor: 'var(--bg-surface)',
+          border: '2px solid var(--border-surface)',
+        }}
+        role="dialog"
+        aria-label="Game paused"
       >
-        <span className="text-5xl select-none" aria-hidden="true">⏸</span>
-
-        <h2
-          className="text-heading"
-          style={{ fontFamily: 'var(--font-display)', color: 'var(--text-primary)' }}
-        >
+        <h2 className="text-heading" style={{ color: 'var(--text-primary)' }}>
           Paused
         </h2>
 
-        <CTAButton onClick={resume} fullWidth>Resume ▶</CTAButton>
+        <div className="flex flex-col items-center gap-1">
+          <PairStars total={total} found={found} size={20} />
+          <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+            {found} of {total} pairs found
+          </p>
+        </div>
 
-        <button
-          onClick={handleQuit}
-          className="w-full py-4 transition-opacity active:opacity-70"
-          style={{
-            borderRadius: 'var(--radius-md)',
-            border: '2px solid var(--border-surface)',
-            fontFamily: 'var(--font-display)',
-            fontSize: 'var(--text-md)',
-            color: 'var(--btn-secondary-text)',
-            backgroundColor: 'var(--btn-secondary-bg)',
-          }}
-          autoFocus
-        >
-          Quit to Home 🏠
-        </button>
+        <CTAButton onClick={resume} autoFocus>Resume ▶</CTAButton>
 
-        <ForceWinButton onActivate={forceWin} />
+        <div className="w-full flex flex-col gap-2">
+          <div className="grid grid-cols-2 gap-3">
+            <HoldButton onActivate={() => startGame(difficulty, theme.cards)} className="py-4" style={HOLD_STYLE}>
+              Restart 🔄
+            </HoldButton>
+            <HoldButton onActivate={handleQuit} className="py-4" style={HOLD_STYLE}>
+              Home 🏠
+            </HoldButton>
+          </div>
+          <p className="text-center text-xs" style={{ color: 'var(--text-tertiary)' }}>
+            Grown-ups: press and hold
+          </p>
+        </div>
 
-        {/* Quick settings */}
         <div
           className="w-full flex flex-col gap-3 pt-4"
           style={{ borderTop: '1px solid var(--border-surface)' }}
@@ -132,8 +107,8 @@ export default function PauseOverlay() {
           <MiniToggleRow
             icon="🔊"
             label="Sound"
-            checked={settings.volume > 0}
-            onChange={v => updateSettings({ volume: v ? 80 : 0 })}
+            checked={settings.soundEnabled}
+            onChange={v => updateSettings({ soundEnabled: v })}
           />
           {DARK_MODE_ENABLED && (
             <MiniToggleRow

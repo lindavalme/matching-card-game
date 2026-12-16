@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
 import { SpeedInsights } from "@vercel/speed-insights/react"
 import { DARK_MODE_ENABLED } from './utils/flags.js'
@@ -10,8 +10,8 @@ import WinScreen from './screens/WinScreen.jsx'
 import LeaderboardScreen from './screens/LeaderboardScreen.jsx'
 import ThemeSelectorScreen from './screens/ThemeSelectorScreen.jsx'
 import SettingsScreen from './screens/SettingsScreen.jsx'
-import ColorPickerScreen from './screens/ColorPickerScreen.jsx'
 import SplashScreen from './screens/SplashScreen.jsx'
+import AboutPanel from './components/AboutPanel.jsx'
 
 const SCREENS = {
   'home':           HomeScreen,
@@ -20,7 +20,6 @@ const SCREENS = {
   'leaderboard':    LeaderboardScreen,
   'theme-selector': ThemeSelectorScreen,
   'settings':       SettingsScreen,
-  'color-picker':   ColorPickerScreen,
 }
 
 export default function App() {
@@ -28,6 +27,8 @@ export default function App() {
   const { settings } = useGameStore()
   const Screen = SCREENS[currentScreen] ?? HomeScreen
   const [splashDone, setSplashDone] = useState(false)
+  const finishSplash = useCallback(() => setSplashDone(true), [])
+  const frameRef = useRef(null)
 
   useEffect(() => {
     if (DARK_MODE_ENABLED) {
@@ -38,25 +39,30 @@ export default function App() {
   }, [settings.darkMode])
 
   return (
-    <MotionConfig reducedMotion={settings.animations ? 'never' : 'always'}>
-      <div className="min-h-screen" style={{ backgroundColor: 'var(--bg-app)' }}>
-        <AnimatePresence mode="wait">
-          {!splashDone ? (
-            <SplashScreen key="splash" onComplete={() => setSplashDone(true)} />
-          ) : (
-            <motion.div
-              key={currentScreen}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -14 }}
-              transition={{ duration: 0.18 }}
-              className="min-h-screen"
-            >
-              <Screen />
-            </motion.div>
-          )}
-        </AnimatePresence>
+    <MotionConfig reducedMotion={settings.animations ? 'user' : 'always'}>
+      {/* Phones get the app full screen. Wide screens add a short intro beside it. */}
+      <div className="app-stage">
+        <AboutPanel />
+        <div className="app-frame" ref={frameRef}>
+          <AnimatePresence mode="wait" onExitComplete={() => frameRef.current?.scrollTo(0, 0)}>
+            {!splashDone ? (
+              <SplashScreen key="splash" onComplete={finishSplash} />
+            ) : (
+              <motion.div
+                key={currentScreen}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.18 }}
+                className="h-full"
+              >
+                <Screen />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
+      <SpeedInsights />
     </MotionConfig>
   )
 }

@@ -2,91 +2,88 @@ import { useState } from 'react'
 import useNavigationStore from '../store/navigationStore.js'
 import useGameStore from '../store/gameStore.js'
 import { selectActiveTheme } from '../config/themes.js'
-import useDynamicThemeCards from '../hooks/useDynamicThemeCards.js'
 import CTAButton from '../components/ui/CTAButton.jsx'
 import IconButton from '../components/ui/IconButton.jsx'
 import SegmentedControl from '../components/ui/SegmentedControl.jsx'
+import HoldButton from '../components/ui/HoldButton.jsx'
+import CardFan from '../components/ui/CardFan.jsx'
+import MiniCard from '../components/ui/MiniCard.jsx'
 
 function GridDots({ cols, rows }) {
-  const total = Math.min(cols * rows, 24)
   return (
-    <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: `repeat(${cols}, 1fr)`,
-        gap: '3px',
-      }}
+    <span
+      style={{ display: 'grid', gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: '3px' }}
       aria-hidden="true"
     >
-      {Array.from({ length: total }).map((_, i) => (
-        <div
+      {Array.from({ length: cols * rows }).map((_, i) => (
+        <span
           key={i}
-          style={{
-            width: 7,
-            height: 7,
-            borderRadius: '50%',
-            backgroundColor: 'currentColor',
-            opacity: 0.6,
-          }}
+          style={{ width: 7, height: 7, borderRadius: '50%', backgroundColor: 'currentColor', opacity: 0.6 }}
         />
       ))}
-    </div>
+    </span>
   )
 }
 
 const DIFFICULTY_OPTIONS = [
-  { value: 'easy',    label: 'Baby 🐻',  preview: <GridDots cols={3} rows={4} /> },
-  { value: 'hard',    label: 'Mama 🐻',  preview: <GridDots cols={4} rows={4} /> },
-  { value: 'hardest', label: 'Papa 🐻',  preview: <GridDots cols={4} rows={6} /> },
+  { value: 'easy',    label: 'Baby 🐻', hint: '6 pairs',  preview: <GridDots cols={3} rows={4} /> },
+  { value: 'hard',    label: 'Mama 🐻', hint: '8 pairs',  preview: <GridDots cols={4} rows={4} /> },
+  { value: 'hardest', label: 'Papa 🐻', hint: '12 pairs', preview: <GridDots cols={4} rows={6} /> },
 ]
 
 export default function HomeScreen() {
   const { navigate } = useNavigationStore()
   const { settings, startGame } = useGameStore()
   const theme = useGameStore(selectActiveTheme)
-  const { cards: resolvedCards } = useDynamicThemeCards(theme)
   const [selectedDifficulty, setSelectedDifficulty] = useState(settings.defaultDifficulty ?? 'easy')
 
   function handlePlay() {
-    startGame(selectedDifficulty, resolvedCards)
+    startGame(selectedDifficulty, theme.cards)
     navigate('game')
   }
 
   return (
     <div
-      className="min-h-screen flex flex-col"
+      className="min-h-full flex flex-col"
       style={{
         backgroundColor: 'var(--bg-app)',
-        padding: 'var(--screen-padding-top) var(--screen-padding-x) var(--screen-padding-bottom)',
+        padding: '20px var(--screen-padding-x) 28px',
       }}
     >
       {/* Top bar */}
       <div className="flex items-center justify-between">
-        <IconButton icon="🏆" onClick={() => navigate('leaderboard')} aria-label="Leaderboard" />
-        <h1
+        <IconButton icon="🏆" onClick={() => navigate('leaderboard')} aria-label="Scores" />
+        <HoldButton
+          onActivate={() => navigate('settings')}
+          aria-label="Settings (grown-ups, press and hold)"
           style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: 'var(--text-title)',
-            color: 'var(--text-primary)',
-            lineHeight: 1,
+            width: 'var(--icon-btn-size)',
+            height: 'var(--icon-btn-size)',
+            borderRadius: 'var(--radius-icon-btn)',
+            backgroundColor: 'var(--btn-icon-bg)',
+            border: 'var(--icon-btn-border)',
+            fontSize: 'var(--icon-btn-icon-size)',
           }}
         >
-          Twinzy
-        </h1>
-        <IconButton icon="⚙️" onClick={() => navigate('settings')} aria-label="Settings" />
+          ⚙️
+        </HoldButton>
       </div>
 
-      {/* Main content */}
-      <div className="flex-1 flex flex-col justify-center gap-6 mt-8">
+      <div className="flex-1 flex flex-col justify-center gap-5">
 
-        {/* Difficulty selector */}
-        <div>
-          <p
-            className="text-label mb-3"
-            style={{ color: 'var(--text-secondary)' }}
-          >
-            SIZE
+        {/* Title */}
+        <div className="flex flex-col items-center gap-3 mb-1">
+          <CardFan face={theme.emoji} width={76} />
+          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 56, color: 'var(--text-primary)', lineHeight: 1 }}>
+            Twinzy
+          </h1>
+          <p className="text-lg" style={{ color: 'var(--text-secondary)' }}>
+            Find the matching pairs!
           </p>
+        </div>
+
+        <div>
+          <p className="text-label mb-2" style={{ color: 'var(--text-secondary)' }}>SIZE</p>
           <SegmentedControl
             options={DIFFICULTY_OPTIONS}
             value={selectedDifficulty}
@@ -94,37 +91,32 @@ export default function HomeScreen() {
           />
         </div>
 
-        {/* Theme selector */}
         <div>
-          <p className="text-label mb-3" style={{ color: 'var(--text-secondary)' }}>
-            THEME
-          </p>
+          <p className="text-label mb-2" style={{ color: 'var(--text-secondary)' }}>THEME</p>
           <button
             onClick={() => navigate('theme-selector')}
             className="flex items-center gap-3 w-full transition-opacity active:opacity-70"
             style={{
-              padding: '14px 16px',
+              padding: '12px 16px',
               borderRadius: 'var(--radius-md)',
-              backgroundColor: 'var(--btn-secondary-bg)',
-              color: 'var(--btn-secondary-text)',
+              backgroundColor: 'var(--bg-surface)',
+              border: '2px solid var(--border-surface)',
+              color: 'var(--text-primary)',
               fontFamily: 'var(--font-display)',
-              fontSize: 'var(--text-md)',
+              fontSize: 'var(--text-lg)',
             }}
           >
-            <span style={{ fontSize: 28, lineHeight: 1 }} aria-hidden="true">
-              {theme.emoji}
+            <span className="flex gap-1.5" aria-hidden="true">
+              {theme.cards.slice(0, 3).map(face => <MiniCard key={face} face={face} width={32} />)}
             </span>
             <span className="flex-1 text-left">{theme.name}</span>
-            <span style={{ opacity: 0.5, fontSize: '1.2em' }} aria-hidden="true">›</span>
+            <span style={{ color: 'var(--text-secondary)', fontSize: '1.4em' }} aria-hidden="true">›</span>
           </button>
         </div>
 
-        {/* CTA */}
         <CTAButton onClick={handlePlay} pulse>
           Play! 🐾
         </CTAButton>
-
-        
       </div>
     </div>
   )

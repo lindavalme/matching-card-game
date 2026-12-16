@@ -18,7 +18,7 @@ https://github.com/lindavalme/matching-card-game.git
 
 ## Product Summary
 
-Twinzy is a toddler-focused matching card game built with React, Vite, Tailwind CSS v4 tokens, Zustand, Framer Motion, Storybook, and Supabase image storage.
+Twinzy is a toddler-focused matching card game built with React, Vite, Tailwind CSS v4 tokens, Zustand, Framer Motion, and Storybook. It runs entirely in the browser.
 
 Product vibe:
 
@@ -35,7 +35,6 @@ Product vibe:
 - Zustand for app/game state
 - Framer Motion for animations
 - Storybook 10 for component documentation
-- Supabase for photo theme image storage
 
 ## Common Commands
 
@@ -63,12 +62,6 @@ Storybook:
 npm run storybook
 ```
 
-E2E tests, if Playwright is installed/configured:
-
-```bash
-npx playwright test
-```
-
 Note: this server may be memory-constrained. If `npm install` is killed by the OS, check memory and swap before retrying.
 
 ## Project Map
@@ -88,7 +81,6 @@ Likely targets for casual UI/copy requests:
 - `src/screens/WinScreen.jsx` — end-of-game celebration/results screen.
 - `src/screens/LeaderboardScreen.jsx` — scores and leaderboard.
 - `src/screens/SettingsScreen.jsx` — settings UI.
-- `src/screens/ColorPickerScreen.jsx` — custom color picker behind feature flag.
 
 ### Shared components
 
@@ -114,12 +106,9 @@ Likely targets for casual UI/copy requests:
 - `src/store/gameStore.js` — Zustand game state, settings, leaderboard, difficulty, selected theme.
 - `src/store/navigationStore.js` — screen navigation/routing state.
 
-### Themes and images
+### Themes
 
 - `src/config/themes.js` — theme definitions, card sets, theme labels, particle colors.
-- `src/hooks/useDynamicThemeCards.js` — Supabase image loading/caching for photo themes.
-- `src/hooks/useImagePreloader.js` — image preloading.
-- `src/lib/supabaseClient.js` — Supabase client setup.
 
 ### Game logic and helpers
 
@@ -158,7 +147,6 @@ Use these as first-pass lookup hints.
 | "difficulty" | `HomeScreen.jsx`, `gameStore.js`, `adaptiveDifficulty.js`, `GAMEPLAY.md` |
 | "Baby/Mama/Papa" labels | `HomeScreen.jsx`, `gameStore.js`, `GAMEPLAY.md` |
 | "theme picker" | `ThemeSelectorScreen.jsx`, `themes.js` |
-| "family cards" | `themes.js`, `useDynamicThemeCards.js`, Supabase image path/config. |
 | "dark mode" | `SettingsScreen.jsx`, `gameStore.js`, `globals.css` |
 | "font" or "type" | `globals.css`, maybe README/design docs. |
 | "make it cuter" | Clarify desired direction before changing code. |
@@ -173,7 +161,6 @@ Examples that need clarification:
 - "Make the first screen prettier."
 - "Change the green."
 - "Make it cuter."
-- "Fix the family cards."
 - "Make the app feel more polished."
 - "Change the title everywhere."
 - "Update the theme screen" without saying what should change.
@@ -191,7 +178,7 @@ Examples:
 - "Change the Home title from Twinzy to My Twinzy."
 - "Change the Start button to say Play."
 - "Make the settings gear bigger."
-- "Hide the locked Space theme."
+- "Swap a card in the Food theme."
 - "Change Baby Bear to Little Bear."
 
 ## Commit / Push Protocol

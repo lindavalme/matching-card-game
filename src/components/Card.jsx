@@ -9,7 +9,6 @@ const MIDPOINT_DELAY = FLIP_DURATION / 2
 
 export default function Card({ emoji, isFlipped, isMatched, isMismatched, index, onClick, onFocus }) {
   const showFront = isFlipped || isMatched
-  const isImageUrl = typeof emoji === 'string' && emoji.startsWith('http')
 
   // Derive front-face token set based on state
   const faceTokens = isMismatched
@@ -118,8 +117,8 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
             />
             {/* ? mark */}
             <span
-              className="relative text-card-q select-none"
-              style={{ color: '#ffffff', zIndex: 'var(--z-card-content)' }}
+              className="relative select-none"
+              style={{ fontFamily: 'var(--font-display)', fontSize: '46cqmin', lineHeight: 1, color: '#ffffff', zIndex: 'var(--z-card-content)' }}
               aria-hidden="true"
             >
               ?
@@ -148,6 +147,7 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
             borderRight:  `var(--elevation-card-stroke) solid ${faceTokens.stroke}`,
             borderBottom: `var(--elevation-card-stroke) solid ${faceTokens.stroke}`,
             boxShadow: faceTokens.shadow,
+            containerType: 'size',
             backfaceVisibility: 'hidden',
             WebkitBackfaceVisibility: 'hidden',
           }}
@@ -156,11 +156,8 @@ export default function Card({ emoji, isFlipped, isMatched, isMismatched, index,
           aria-hidden={!showFront || undefined}
         >
           <div className="absolute inset-0 flex items-center justify-center overflow-hidden" style={{ borderRadius: 'var(--radius-card)' }}>
-            {/* Emoji or image */}
-            {isImageUrl
-              ? <img src={emoji} alt="" className="w-4/5 h-4/5 object-contain" draggable={false} />
-              : <span className="text-7xl" style={{ zIndex: 'var(--z-card-content)' }}>{emoji}</span>
-            }
+            {/* Emoji scales with the card so it stays big on every board */}
+            <span style={{ fontSize: '60cqmin', lineHeight: 1, zIndex: 'var(--z-card-content)' }}>{emoji}</span>
           </div>
 
           {/* Pip badge — ✓ or ✕ in corner, outside clip wrapper so it's not cut off */}

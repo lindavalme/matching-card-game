@@ -38,15 +38,6 @@ export const Mismatch = () => (
   </Wrapper>
 )
 
-export const ImageCard = () => (
-  <Wrapper>
-    <Card
-      emoji="https://yowhigeaycnkvcqsuhxu.supabase.co/storage/v1/object/public/card-faces/nanabooboo/face-01.png"
-      isFlipped={true} isMatched={false} isMismatched={false} index={0} onClick={() => {}}
-    />
-  </Wrapper>
-)
-
 export const AllStates = () => (
   <div style={{ display: 'flex', gap: 12 }}>
     {[
