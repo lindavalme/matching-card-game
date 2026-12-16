@@ -21,7 +21,7 @@ A memory game designed for a 3-year-old: big cards, bright feedback, and no read
 
 The design system started in Figma, and I built the app with Claude Code. Colors, type and spacing live as tokens in one file, `src/styles/globals.css`.
 
-React 19, Vite, Tailwind CSS v4, Zustand, Framer Motion and Storybook. The sounds are made with the Web Audio API, the voice uses the browser's built-in speech and the confetti is drawn on a canvas, so there are no audio files or particle libraries. It runs entirely in the browser, and scores stay on your device.
+React 19, Vite, Tailwind CSS v4, Zustand, Framer Motion and Storybook. The sound effects are made with the Web Audio API and the confetti is drawn on a canvas, so there are no particle libraries. The voice is a set of short recorded clips that I generated with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0), with the browser's built-in speech as a fallback. It runs entirely in the browser, and scores stay on your device.
 
 ## Run it
 

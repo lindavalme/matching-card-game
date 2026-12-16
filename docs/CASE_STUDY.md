@@ -31,7 +31,7 @@ The second audience is anyone reviewing my work, so it also had to hold up as a 
 
 **Board sizes as a family.** "Cub, Baby, Mama and Papa Bear" means more to a small child than "easy, medium, hard." Dot grids show the size at a glance. Cub has three pairs so a first game ends in a win.
 
-**Voice for the instructions.** A 3-year-old can't read the screen, so the game speaks: each card says its name, a match gets a cheer, and a pause gets a gentle nudge. It uses the browser's built-in speech, so there are no audio files.
+**Voice for the instructions.** A 3-year-old can't read the screen, so the game speaks: each card says its name, a match gets a cheer, and a pause gets a gentle nudge. I started with the browser's built-in speech, but its quality depends on the device, so I switched to short recorded clips made with Kokoro, an open text-to-speech model. The browser voice is still the fallback.
 
 **Friendly type.** Fredoka One has round shapes that match the cards.
 

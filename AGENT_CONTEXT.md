@@ -113,7 +113,7 @@ Likely targets for casual UI/copy requests:
 ### Game logic and helpers
 
 - `src/utils/gameLogic.js` — matching game mechanics.
-- `src/utils/voice.js` — spoken cues (card names, cheers, nudges) via browser speech synthesis.
+- `src/utils/voice.js` — spoken cues (card names, cheers, nudges). Plays clips from `public/voice/`, falls back to browser speech synthesis. Regenerate clips with `scripts/generate-voice.py` when lines or cards change.
 - `src/components/ui/cardArt.jsx` — the 24 card illustrations and their spoken names; `CardFace.jsx` draws one.
 - `src/utils/adaptiveDifficulty.js` — difficulty suggestions based on performance.
 - `src/utils/audioManager.js` — sound effects.
