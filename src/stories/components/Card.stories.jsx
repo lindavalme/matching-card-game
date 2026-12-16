@@ -16,25 +16,25 @@ const Wrapper = ({ children }) => (
 
 export const FaceDown = () => (
   <Wrapper>
-    <Card emoji="🐶" isFlipped={false} isMatched={false} isMismatched={false} index={0} onClick={() => {}} />
+    <Card face="dog" isFlipped={false} isMatched={false} isMismatched={false} index={0} onClick={() => {}} />
   </Wrapper>
 )
 
 export const FaceUp = () => (
   <Wrapper>
-    <Card emoji="🐶" isFlipped={true} isMatched={false} isMismatched={false} index={0} onClick={() => {}} />
+    <Card face="dog" isFlipped={true} isMatched={false} isMismatched={false} index={0} onClick={() => {}} />
   </Wrapper>
 )
 
 export const Matched = () => (
   <Wrapper>
-    <Card emoji="🐶" isFlipped={true} isMatched={true} isMismatched={false} index={0} onClick={() => {}} />
+    <Card face="dog" isFlipped={true} isMatched={true} isMismatched={false} index={0} onClick={() => {}} />
   </Wrapper>
 )
 
 export const Mismatch = () => (
   <Wrapper>
-    <Card emoji="🐶" isFlipped={true} isMatched={false} isMismatched={true} index={0} onClick={() => {}} />
+    <Card face="dog" isFlipped={true} isMatched={false} isMismatched={true} index={0} onClick={() => {}} />
   </Wrapper>
 )
 
@@ -48,7 +48,7 @@ export const AllStates = () => (
     ].map(s => (
       <div key={s.label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
         <div style={{ width: 90, height: 90 }}>
-          <Card emoji="🐶" {...s} index={0} onClick={() => {}} />
+          <Card face="dog" {...s} index={0} onClick={() => {}} />
         </div>
         <span style={{ fontSize: 11, fontFamily: 'var(--font-label)', color: 'var(--text-secondary)' }}>
           {s.label}

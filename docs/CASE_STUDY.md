@@ -27,9 +27,11 @@ The second audience is anyone reviewing my work, so it also had to hold up as a 
 
 **One color family.** Forest green on warm linen. Coral only means "not a match" (or a destructive action), and amber only means "well done."
 
-**Never color alone.** A match gets a new fill and a ✓. A miss gets a coral fill, an ✕ and a shake.
+**Never color alone.** A match gets a new fill and a ✓, and the card shrinks slightly so the remaining cards stand out. A wrong guess is only a wobble, with no red and no ✕, because a harsh "error" signal is the wrong message for a child.
 
-**Board sizes as a family.** "Baby, Mama and Papa Bear" means more to a small child than "easy, medium, hard." Dot grids show the size at a glance.
+**Board sizes as a family.** "Cub, Baby, Mama and Papa Bear" means more to a small child than "easy, medium, hard." Dot grids show the size at a glance. Cub has three pairs so a first game ends in a win.
+
+**Voice for the instructions.** A 3-year-old can't read the screen, so the game speaks: each card says its name, a match gets a cheer, and a pause gets a gentle nudge. It uses the browser's built-in speech, so there are no audio files.
 
 **Friendly type.** Fredoka One has round shapes that match the cards.
 
@@ -49,6 +51,12 @@ I reviewed every screen on a phone and fixed what got in the way.
 | A pause after the last match felt like nothing was happening | Shorter wait, and the cards do a little wave |
 | Home was mostly empty space | Added a card illustration that shows the game at a glance |
 | On desktop it was a stretched phone screen | A framed play area with a short introduction |
+| The smallest board still had 6 pairs | Added Cub, a 3-pair first level |
+| Emoji looked different on every device and were small | Drew a set of 24 flat illustrations with one outline style |
+| A wrong guess turned red with an ✕ and a hard shake | A neutral card, a small wobble and a softer sound |
+| Moves and a running clock sat on screen during play | Hidden by default, with an option for grown-ups |
+| Nothing helped a player who stopped | A spoken nudge after a few seconds, naming the open card |
+| Sound was only reachable from Settings or the pause menu | A mute button on Home, and sound, voice and break options for grown-ups |
 
 **Before and after: Home**
 

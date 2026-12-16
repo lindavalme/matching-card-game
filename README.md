@@ -8,10 +8,12 @@ A memory game designed for a 3-year-old: big cards, bright feedback, and no read
 
 ## What's in it
 
-- Three board sizes: Baby Bear (6 pairs), Mama Bear (8) and Papa Bear (12)
-- Two themes: Animals and Food
+- Four board sizes, starting with Cub (3 pairs, a first win in under a minute), then Baby Bear (6), Mama Bear (8) and Papa Bear (12)
+- Two themes, Animals and Food, with illustrated cards
+- A friendly voice that says each card's name, cheers on a match, and nudges if a player pauses for a while
 - A star for every pair found, so progress makes sense without numbers
 - Press-and-hold for Settings, Restart and Home, so small fingers don't end a game by accident
+- A grown-ups area with sound, voice, a moves-and-time display, and an optional "time for a break" prompt
 - Light and dark mode, keyboard play, and reduced-motion support
 - A gentle nudge to try a bigger or smaller board, based on your last three games
 
@@ -19,7 +21,7 @@ A memory game designed for a 3-year-old: big cards, bright feedback, and no read
 
 The design system started in Figma, and I built the app with Claude Code. Colors, type and spacing live as tokens in one file, `src/styles/globals.css`.
 
-React 19, Vite, Tailwind CSS v4, Zustand, Framer Motion and Storybook. The sounds are made with the Web Audio API and the confetti is drawn on a canvas, so there are no audio files or particle libraries. It runs entirely in the browser, and scores stay on your device.
+React 19, Vite, Tailwind CSS v4, Zustand, Framer Motion and Storybook. The sounds are made with the Web Audio API, the voice uses the browser's built-in speech and the confetti is drawn on a canvas, so there are no audio files or particle libraries. It runs entirely in the browser, and scores stay on your device.
 
 ## Run it
 

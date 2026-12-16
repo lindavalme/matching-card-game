@@ -1,4 +1,17 @@
-const ANIMALS_EMOJIS = ['🐶', '🐱', '🐰', '🐻', '🦊', '🐼', '🐸', '🐯']
+// Board sizes, smallest first. "tiny" is the very first level: three pairs,
+// so a first-time player can win in under a minute.
+export const DIFFICULTY_LEVELS = [
+  { value: 'tiny',    label: 'Cub 🐻',  fullName: 'Cub',       pairs: 3,  cols: 2, rows: 3 },
+  { value: 'easy',    label: 'Baby 🐻', fullName: 'Baby Bear', pairs: 6,  cols: 3, rows: 4 },
+  { value: 'hard',    label: 'Mama 🐻', fullName: 'Mama Bear', pairs: 8,  cols: 4, rows: 4 },
+  { value: 'hardest', label: 'Papa 🐻', fullName: 'Papa Bear', pairs: 12, cols: 4, rows: 6 },
+]
+
+export const FIRST_DIFFICULTY = DIFFICULTY_LEVELS[0].value
+
+export function getLevel(difficulty) {
+  return DIFFICULTY_LEVELS.find(l => l.value === difficulty) ?? DIFFICULTY_LEVELS[1]
+}
 
 export function shuffleCards(cards) {
   const result = [...cards]
@@ -10,16 +23,15 @@ export function shuffleCards(cards) {
 }
 
 export function getGridSize(difficulty) {
-  return difficulty === 'easy' ? 3 : 4
+  return getLevel(difficulty).cols
 }
 
-// Easy → 3×4 grid, 6 pairs (12 cards). Hard → 4×4 grid, 8 pairs (16 cards). Hardest → 4×6 grid, 12 pairs (24 cards).
-export function createNewGame(difficulty, emojiList = ANIMALS_EMOJIS) {
-  const pairCount = difficulty === 'easy' ? 6 : difficulty === 'hard' ? 8 : 12
-  const emojis = shuffleCards(emojiList).slice(0, pairCount)
-  const cards = emojis.flatMap((emoji, i) => [
-    { id: `${i}-a`, emoji, pairId: i },
-    { id: `${i}-b`, emoji, pairId: i },
+// Each card carries the id of its picture (see components/ui/cardArt.jsx).
+export function createNewGame(difficulty, faceList) {
+  const faces = shuffleCards(faceList).slice(0, getLevel(difficulty).pairs)
+  const cards = faces.flatMap((face, i) => [
+    { id: `${i}-a`, face, pairId: i },
+    { id: `${i}-b`, face, pairId: i },
   ])
   return shuffleCards(cards)
 }

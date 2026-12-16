@@ -1,9 +1,14 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { createNewGame, checkMatch } from '../utils/gameLogic.js'
+import { createNewGame, checkMatch, FIRST_DIFFICULTY } from '../utils/gameLogic.js'
 import { THEMES, DEFAULT_THEME_ID } from '../config/themes.js'
 import { play } from '../utils/audioManager.js'
 import { vibrate, HAPTIC } from '../utils/hapticManager.js'
+import { speak, voiceOn, nextPraise } from '../utils/voice.js'
+import { cardName } from '../components/ui/cardArt.jsx'
+
+// Spoken instructions are only needed while a player is learning the game
+const INTRO_GAMES = 5
 
 function detectMatch(grid, i1, i2) {
   return checkMatch(grid[i1], grid[i2])
@@ -20,35 +25,46 @@ const useGameStore = create(
       mismatched: [],
       moves:      0,
       timer:      0,
-      difficulty: 'easy',
+      difficulty: FIRST_DIFFICULTY,
       lastResult: null,
+
+      // Wins since the page was opened. Not saved, so a new visit starts fresh.
+      sessionGames: 0,
+      // Games ever started on this device, used to fade out spoken instructions
+      gamesStarted: 0,
 
       // ── Theme ─────────────────────────────────────────────────────────────
       currentThemeId: DEFAULT_THEME_ID,
 
       // ── Settings ──────────────────────────────────────────────────────────
       settings: {
-        soundEnabled:      true,
+        soundEnabled:      true,   // master switch: effects and voice
+        voiceEnabled:      true,   // says card names and cheers
+        showStats:         false,  // moves and timer while playing (grown-up info)
+        breakAfter:        0,      // suggest a break after this many wins in a visit; 0 = off
         animations:        true,
         darkMode:          window?.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false,
 
-        defaultDifficulty: 'easy',
+        defaultDifficulty: FIRST_DIFFICULTY,
         vibration:         true,
       },
 
       // ── Leaderboard ───────────────────────────────────────────────────────
-      leaderboard: { easy: [], hard: [], hardest: [] },
+      leaderboard: { tiny: [], easy: [], hard: [], hardest: [] },
 
       // ── Performance history (adaptive difficulty) ─────────────────────────
       performanceHistory: [],
 
       // ── Actions ───────────────────────────────────────────────────────────
-      startGame: (difficulty, emojiList) => {
+      startGame: (difficulty, faceList) => {
+        const { gamesStarted, settings } = get()
+        if (gamesStarted < INTRO_GAMES && voiceOn(settings)) speak('Find the matching pairs!')
         set(state => ({
+          gamesStarted: state.gamesStarted + 1,
           // Remember the size so Home and Scores open on it next time
           settings:   { ...state.settings, defaultDifficulty: difficulty },
           gameState:  'playing',
-          grid:       createNewGame(difficulty, emojiList),
+          grid:       createNewGame(difficulty, faceList),
           flipped:    [],
           matched:    [],
           mismatched: [],
@@ -77,6 +93,8 @@ const useGameStore = create(
         set({ flipped: newFlipped })
         if (get().settings.soundEnabled) play('flip')
         if (get().settings.vibration) vibrate(HAPTIC.flip)
+        // Say what is on the card: free vocabulary practice
+        if (voiceOn(get().settings)) speak(cardName(grid[index].face))
 
         if (newFlipped.length < 2) return
 
@@ -91,6 +109,9 @@ const useGameStore = create(
           set({ matched: newMatched, flipped: [], mismatched: [], gameState: won ? 'won' : 'playing' })
           if (get().settings.soundEnabled) play(won ? 'win' : 'match')
           if (get().settings.vibration) vibrate(won ? HAPTIC.win : HAPTIC.match)
+          if (voiceOn(get().settings)) {
+            speak(won ? 'You did it!' : nextPraise(), { interrupt: false })
+          }
 
           if (won) {
             const finalTime  = get().timer
@@ -116,6 +137,7 @@ const useGameStore = create(
               return {
                 leaderboard:        { ...state.leaderboard, [difficulty]: updated },
                 lastResult:         result,
+                sessionGames:       state.sessionGames + 1,
                 performanceHistory: [...state.performanceHistory.slice(-19), perf],
               }
             })
@@ -146,11 +168,11 @@ const useGameStore = create(
       setTheme: (id) => set({ currentThemeId: id }),
 
       resetLeaderboard: () =>
-        set({ leaderboard: { easy: [], hard: [], hardest: [] } }),
+        set({ leaderboard: { tiny: [], easy: [], hard: [], hardest: [] } }),
     }),
     {
       name: 'twinzy-data',
-      version: 1,
+      version: 2,
       // Returning players may have a removed theme or old settings saved
       migrate: (saved) => {
         const { customColors, ...rest } = saved
@@ -158,14 +180,23 @@ const useGameStore = create(
         return {
           ...rest,
           settings,
+          leaderboard: { tiny: [], ...rest.leaderboard },
           currentThemeId: THEMES[rest.currentThemeId] ? rest.currentThemeId : DEFAULT_THEME_ID,
         }
       },
+      // Keep defaults for settings that older saves don't have yet
+      merge: (saved, current) => ({
+        ...current,
+        ...saved,
+        settings:    { ...current.settings, ...saved?.settings },
+        leaderboard: { ...current.leaderboard, ...saved?.leaderboard },
+      }),
       partialize: (state) => ({
         leaderboard:        state.leaderboard,
         settings:           state.settings,
         currentThemeId:     state.currentThemeId,
         performanceHistory: state.performanceHistory,
+        gamesStarted:       state.gamesStarted,
       }),
     }
   )

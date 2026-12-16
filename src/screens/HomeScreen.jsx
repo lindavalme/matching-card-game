@@ -8,6 +8,7 @@ import SegmentedControl from '../components/ui/SegmentedControl.jsx'
 import HoldButton from '../components/ui/HoldButton.jsx'
 import CardFan from '../components/ui/CardFan.jsx'
 import MiniCard from '../components/ui/MiniCard.jsx'
+import { DIFFICULTY_LEVELS, FIRST_DIFFICULTY } from '../utils/gameLogic.js'
 
 function GridDots({ cols, rows }) {
   return (
@@ -25,17 +26,18 @@ function GridDots({ cols, rows }) {
   )
 }
 
-const DIFFICULTY_OPTIONS = [
-  { value: 'easy',    label: 'Baby 🐻', hint: '6 pairs',  preview: <GridDots cols={3} rows={4} /> },
-  { value: 'hard',    label: 'Mama 🐻', hint: '8 pairs',  preview: <GridDots cols={4} rows={4} /> },
-  { value: 'hardest', label: 'Papa 🐻', hint: '12 pairs', preview: <GridDots cols={4} rows={6} /> },
-]
+const DIFFICULTY_OPTIONS = DIFFICULTY_LEVELS.map(l => ({
+  value:   l.value,
+  label:   l.label,
+  hint:    `${l.pairs} pairs`,
+  preview: <GridDots cols={l.cols} rows={l.rows} />,
+}))
 
 export default function HomeScreen() {
   const { navigate } = useNavigationStore()
-  const { settings, startGame } = useGameStore()
+  const { settings, startGame, updateSettings } = useGameStore()
   const theme = useGameStore(selectActiveTheme)
-  const [selectedDifficulty, setSelectedDifficulty] = useState(settings.defaultDifficulty ?? 'easy')
+  const [selectedDifficulty, setSelectedDifficulty] = useState(settings.defaultDifficulty ?? FIRST_DIFFICULTY)
 
   function handlePlay() {
     startGame(selectedDifficulty, theme.cards)
@@ -53,6 +55,12 @@ export default function HomeScreen() {
       {/* Top bar */}
       <div className="flex items-center justify-between">
         <IconButton icon="🏆" onClick={() => navigate('leaderboard')} aria-label="Scores" />
+        <div className="flex items-center gap-2">
+        <IconButton
+          icon={settings.soundEnabled ? '🔊' : '🔇'}
+          onClick={() => updateSettings({ soundEnabled: !settings.soundEnabled })}
+          aria-label={settings.soundEnabled ? 'Sound on. Tap to mute' : 'Sound off. Tap to unmute'}
+        />
         <HoldButton
           onActivate={() => navigate('settings')}
           aria-label="Settings (grown-ups, press and hold)"
@@ -67,13 +75,14 @@ export default function HomeScreen() {
         >
           ⚙️
         </HoldButton>
+        </div>
       </div>
 
       <div className="flex-1 flex flex-col justify-center gap-5">
 
         {/* Title */}
         <div className="flex flex-col items-center gap-3 mb-1">
-          <CardFan face={theme.emoji} width={76} />
+          <CardFan face={theme.icon} width={76} />
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 56, color: 'var(--text-primary)', lineHeight: 1 }}>
             Twinzy
           </h1>

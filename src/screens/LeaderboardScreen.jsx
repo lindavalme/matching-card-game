@@ -7,17 +7,12 @@ import ScreenShell from '../components/ui/ScreenShell.jsx'
 import SegmentedControl from '../components/ui/SegmentedControl.jsx'
 import CTAButton from '../components/ui/CTAButton.jsx'
 import CardFan from '../components/ui/CardFan.jsx'
+import { DIFFICULTY_LEVELS } from '../utils/gameLogic.js'
 
 const MEDALS = [
   { icon: '🥇', label: '1st place', bg: 'var(--medal-gold-bg)',    border: 'var(--color-amber-500)',  text: 'var(--medal-gold-text)' },
   { icon: '🥈', label: '2nd place', bg: 'var(--color-silver-050)', border: 'var(--color-silver-500)', text: 'var(--medal-silver-text)' },
   { icon: '🥉', label: '3rd place', bg: 'var(--color-bronze-050)', border: 'var(--color-bronze-500)', text: 'var(--medal-bronze-text)' },
-]
-
-const TAB_OPTIONS = [
-  { value: 'easy',    label: 'Baby 🐻' },
-  { value: 'hard',    label: 'Mama 🐻' },
-  { value: 'hardest', label: 'Papa 🐻' },
 ]
 
 const formatDate = timestamp =>
@@ -98,7 +93,7 @@ export default function LeaderboardScreen() {
   return (
     <ScreenShell title="Scores" onBack={goBack}>
       <div className="flex-1 flex flex-col gap-6 pt-2">
-        <SegmentedControl options={TAB_OPTIONS} value={tab} onChange={setTab} />
+        <SegmentedControl options={DIFFICULTY_LEVELS} value={tab} onChange={setTab} />
 
         {entries.length === 0 ? (
           <div className="flex-1 flex flex-col items-center justify-center gap-4 pb-12">

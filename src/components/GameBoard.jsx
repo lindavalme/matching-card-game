@@ -6,9 +6,11 @@ import useNavigationStore from '../store/navigationStore.js'
 import Card from './Card.jsx'
 import PauseOverlay from './PauseOverlay.jsx'
 import MatchBurst from './MatchBurst.jsx'
-import { getGridSize } from '../utils/gameLogic.js'
+import { getLevel } from '../utils/gameLogic.js'
 import { formatTime } from '../utils/scoreUtils.js'
 import { selectActiveTheme } from '../config/themes.js'
+import { speak, voiceOn } from '../utils/voice.js'
+import { cardName } from './ui/cardArt.jsx'
 import HUDPill from './ui/HUDPill.jsx'
 import IconButton from './ui/IconButton.jsx'
 import PairStars from './ui/PairStars.jsx'
@@ -19,13 +21,12 @@ const WIN_DELAY_MS = 1600
 export default function GameBoard() {
   const {
     gameState, grid, flipped, matched, mismatched,
-    moves, timer, difficulty, flipCard, tickTimer, pause, resume,
+    moves, timer, difficulty, flipCard, tickTimer, pause, resume, settings,
   } = useGameStore()
   const theme = useGameStore(selectActiveTheme)
   const { navigate } = useNavigationStore()
 
-  const cols = getGridSize(difficulty)
-  const rows = difficulty === 'hardest' ? 6 : 4
+  const { cols, rows } = getLevel(difficulty)
   const gap  = difficulty === 'hardest' ? 8 : 12
   const won  = gameState === 'won'
 
@@ -38,6 +39,24 @@ export default function GameBoard() {
     const id = setInterval(tickTimer, 1000)
     return () => clearInterval(id)
   }, [gameState, tickTimer])
+
+  // Gentle spoken nudge when nothing has happened for a while. It restarts on
+  // every tap, speaks at most twice in a row, and says the name of a flipped
+  // card so the child knows what to look for.
+  useEffect(() => {
+    if (gameState !== 'playing' || !voiceOn(settings)) return
+    let spoken = 0
+    let id
+    const schedule = () => {
+      id = setTimeout(() => {
+        const { flipped: f, grid: g } = useGameStore.getState()
+        speak(f.length === 1 ? `Where is the other ${cardName(g[f[0]].face)}?` : 'Tap a card!')
+        if (++spoken < 2) schedule()
+      }, spoken === 0 ? 8000 : 14000)
+    }
+    schedule()
+    return () => clearTimeout(id)
+  }, [gameState, moves, flipped.length, matched.length, settings])
 
   useEffect(() => {
     if (matched.length > prevMatchedRef.current.length) {
@@ -84,10 +103,13 @@ export default function GameBoard() {
       >
         <IconButton icon="⏸" onClick={pause} aria-label="Pause" />
 
-        <div className="flex gap-2">
-          <HUDPill label="MOVES" value={moves} />
-          <HUDPill label="TIME"  value={formatTime(timer)} />
-        </div>
+        {/* Moves and time are grown-up information, off by default (Settings) */}
+        {settings.showStats && (
+          <div className="flex gap-2">
+            <HUDPill label="MOVES" value={moves} />
+            <HUDPill label="TIME"  value={formatTime(timer)} />
+          </div>
+        )}
       </header>
 
       <div className="shrink-0 px-4">
@@ -116,7 +138,7 @@ export default function GameBoard() {
                 transition={won ? { duration: 0.5, delay: 0.45 + (index % cols + Math.floor(index / cols)) * 0.07 } : { duration: 0 }}
               >
                 <Card
-                  emoji={card.emoji}
+                  face={card.face}
                   isFlipped={flipped.includes(index)}
                   isMatched={matched.includes(index)}
                   isMismatched={mismatched.includes(index)}

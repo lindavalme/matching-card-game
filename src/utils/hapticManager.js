@@ -8,6 +8,6 @@ export function vibrate(pattern) {
 export const HAPTIC = {
   flip:     20,
   match:    [40, 60, 80],
-  mismatch: [80, 50, 80],
+  mismatch: 30,
   win:      [60, 50, 60, 50, 100],
 }
