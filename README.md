@@ -9,7 +9,7 @@ A memory game designed for a 3-year-old: big cards, bright feedback, and no read
 ## What's in it
 
 - Four board sizes, starting with Cub (3 pairs, a first win in under a minute), then Baby Bear (6), Mama Bear (8) and Papa Bear (12)
-- Two themes, Animals and Food, with illustrated cards
+- Three themes, Animals, Food and Vehicles, with illustrated cards
 - A friendly voice that says each card's name, cheers on a match, and nudges if a player pauses for a while
 - A star for every pair found, so progress makes sense without numbers
 - Press-and-hold for Settings, Restart and Home, so small fingers don't end a game by accident

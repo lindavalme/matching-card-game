@@ -30,7 +30,7 @@ After three games on a size, the win screen may suggest a bigger or smaller boar
 
 ## Themes
 
-Animals and Food.
+Animals, Food and Vehicles. Each has 12 illustrated cards, enough for the biggest board.
 
 ## Settings
 

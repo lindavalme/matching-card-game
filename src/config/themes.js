@@ -16,9 +16,18 @@ const foodTheme = {
   particleColors: ['#34A36A', '#F5D840', '#E07060', '#FFD0C8', '#ffffff'],
 }
 
+const vehiclesTheme = {
+  id: 'vehicles',
+  name: 'Vehicles',
+  icon: 'car',
+  cards: ['car', 'bus', 'train', 'plane', 'boat', 'bike', 'truck', 'helicopter', 'rocket', 'tractor', 'balloon', 'digger'],
+  particleColors: ['#34A36A', '#F5D840', '#6EC6F0', '#F4A261', '#ffffff'],
+}
+
 export const THEMES = {
   animals: animalsTheme,
   food:    foodTheme,
+  vehicles: vehiclesTheme,
 }
 
 export const DEFAULT_THEME_ID = 'animals'

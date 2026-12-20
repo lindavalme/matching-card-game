@@ -15,12 +15,13 @@ Resolved items are marked ✅ with a note on what was done. Item numbers are kep
 | # | Item | Screen | Type | Relevance |
 |---|------|--------|------|-----------|
 | 22 | **No per-size leaderboard reset** — only "Reset scores" exists and it clears every size. A parent may want to clear one size without wiping the others. | Settings | Feature | Medium |
-| 25 | **Only two themes** — Animals and Food. A third (vehicles or nature) needs 12+ illustrated cards and voice clips from `scripts/generate-voice.py`. | Themes | Feature | Low |
 | 26 | **Not installable or offline** — no web manifest or service worker, so it can't be added to a phone's home screen or played offline. | Whole app | Feature | Low |
 
 ---
 
 ## Resolved
+
+✅ **25 — Only two themes** — Resolved. Added a Vehicles theme with 12 illustrated cards (car, bus, train, plane, boat, bike, truck, helicopter, rocket, tractor, balloon, digger). Its spoken names use the browser voice until the clips are generated with `scripts/generate-voice.py`. The theme picker now shows each theme's six sample cards in one row so three themes fit on a small phone.
 
 ✅ **23 — No automated tests** — Resolved. `npm test` runs a Playwright smoke test (`tests/smoke.test.mjs`): Home shows four sizes, a Cub game is played to the win screen, and the saved score appears on the leaderboard after a reload.
 

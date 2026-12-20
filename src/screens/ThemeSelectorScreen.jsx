@@ -11,23 +11,23 @@ function ThemeTile({ theme, selected, onSelect }) {
     <button
       onClick={onSelect}
       aria-pressed={selected}
-      className="relative w-full flex flex-col items-center gap-4 p-5"
+      className="relative w-full flex flex-col items-center gap-3 p-4"
       style={{
         borderRadius: 'var(--radius-xl)',
         backgroundColor: selected ? 'var(--bg-surface-selected)' : 'var(--bg-surface)',
         border: `3px solid ${selected ? 'var(--border-selected)' : 'var(--border-surface)'}`,
       }}
     >
-      <span className="grid grid-cols-3 gap-3" aria-hidden="true">
-        {theme.cards.slice(0, 6).map(face => <MiniCard key={face} face={face} width={64} />)}
+      <span className="grid grid-cols-6 gap-2" aria-hidden="true">
+        {theme.cards.slice(0, 6).map(face => <MiniCard key={face} face={face} width={40} />)}
       </span>
       <span className="text-xl" style={{ color: 'var(--text-primary)' }}>{theme.name}</span>
       {selected && (
         <span
           className="absolute flex items-center justify-center text-sm"
           style={{
-            top: 12,
-            right: 12,
+            top: -10,
+            right: 14,
             width: 28,
             height: 28,
             borderRadius: '50%',

@@ -51,7 +51,7 @@ npm test          # Smoke test: plays a Cub game to the win screen
 
 ## Themes
 - Defined in `src/config/themes.js`. Each theme: `id`, `name`, `icon`, `cards[]` (illustration ids), `particleColors`.
-- Available themes: `animals` (default) and `food`, both illustrated. Each needs at least 12 cards.
+- Available themes: `animals` (default), `food` and `vehicles`, all illustrated. Each needs at least 12 cards. A new theme also needs its card art in `cardArt.jsx`, an entry in `themes.js`, and voice clips from `scripts/generate-voice.py`.
 
 ## Design System
 - Figma file key: `xwxXbl6d3ywRnJUmNyRFkf` (Matching Game — Design System)

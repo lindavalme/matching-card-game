@@ -99,3 +99,18 @@ test('the saved score shows on the leaderboard', async () => {
   await page.getByRole('img', { name: '1st place' }).waitFor({ timeout: 10000 })
   assert.equal(await page.getByText(/No scores yet/).count(), 0)
 })
+
+test('the Vehicles theme can be chosen and its cards are used', async () => {
+  await page.goto(URL)
+  await page.getByRole('button', { name: 'Play!' }).waitFor({ timeout: 10000 })
+  await page.getByRole('button', { name: /Animals|Food|Vehicles/ }).first().click({ force: true })
+  await page.getByRole('button', { name: /Vehicles/ }).click({ force: true })
+  await page.getByRole('button', { name: 'Play!' }).waitFor({ timeout: 10000 })
+  assert.ok(await page.getByText('Vehicles').first().isVisible(), 'Home shows the chosen theme')
+
+  await page.getByRole('button', { name: 'Play!' }).click({ force: true })
+  await cards().first().waitFor()
+  const face = await flipAndRead(0)
+  const vehicles = ['Car', 'Bus', 'Train', 'Plane', 'Boat', 'Bike', 'Truck', 'Helicopter', 'Rocket', 'Tractor', 'Balloon', 'Digger']
+  assert.ok(vehicles.includes(face), `${face} is a vehicle`)
+})

@@ -70,7 +70,7 @@ I reviewed every screen on a phone and fixed what got in the way.
 
 <img src="images/desktop-home.png" alt="Twinzy on a desktop screen" width="640">
 
-I also cut back. Early versions had photo themes. The public version ships with Animals and Food only.
+I also cut back. Early versions had photo themes. The public version ships with three illustrated themes: Animals, Food and Vehicles.
 
 ## Accessibility
 

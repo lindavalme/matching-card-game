@@ -290,6 +290,161 @@ const cheese = (
   </g>
 )
 
+// ── Vehicles ───────────────────────────────────────────────────────────────
+const SKY = '#BFE6F5'
+const wheel = (cx, cy, r, hub = '#D9D9D9') => (
+  <g key={`${cx}-${cy}`}>
+    <circle cx={cx} cy={cy} r={r} fill={INK} />
+    <circle cx={cx} cy={cy} r={r * 0.42} fill={hub} stroke="none" />
+  </g>
+)
+
+const car = (
+  <g {...S} transform="translate(-4 -6) scale(1.08)">
+    <path d="M7 66 V56 Q7 50 15 48 L29 46 L39 30 Q41 28 45 28 H67 Q71 28 73 31 L81 46 L89 50 Q94 52 94 58 V66 Z" fill="#E8344E" />
+    <path d="M44 34 L37 46 H53 V34 Z" fill={SKY} />
+    <path d="M58 34 V46 H76 L69 34 Z" fill={SKY} />
+    <rect x="86" y="53" width="7" height="6" rx="2" fill="#FFE27A" strokeWidth="2" />
+    {wheel(28, 68, 11)}{wheel(74, 68, 11)}
+  </g>
+)
+
+const bus = (
+  <g {...S}>
+    <rect x="7" y="22" width="86" height="48" rx="10" fill="#FFC928" />
+    {[14, 32, 50, 68].map(x => <rect key={x} x={x} y="30" width="14" height="15" rx="3" fill={SKY} />)}
+    <path d="M7 56 H93" fill="none" stroke="#E09F00" />
+    <rect x="86" y="58" width="5" height="5" rx="1.5" fill="#fff" strokeWidth="2" />
+    {wheel(27, 72, 10)}{wheel(73, 72, 10)}
+  </g>
+)
+
+const train = (
+  <g {...S}>
+    <path d="M14 40 V26 H26 V40" fill="#2A5DB0" />
+    <circle cx="20" cy="18" r="6" fill="#fff" strokeWidth="2.5" />
+    <circle cx="30" cy="9" r="4.5" fill="#fff" strokeWidth="2.5" />
+    <rect x="40" y="26" width="48" height="40" rx="4" fill="#3B82E0" />
+    <rect x="36" y="20" width="56" height="9" rx="3" fill="#2A5DB0" />
+    <rect x="48" y="34" width="16" height="15" rx="2" fill={SKY} />
+    <rect x="8" y="38" width="42" height="28" rx="13" fill="#3B82E0" />
+    <rect x="5" y="64" width="86" height="8" rx="3" fill="#2A5DB0" />
+    {wheel(22, 77, 8)}{wheel(46, 77, 8)}{wheel(76, 77, 8)}
+  </g>
+)
+
+const plane = (
+  <g {...S} transform="rotate(-14 50 50)">
+    <path d="M48 44 L38 22 H52 L66 44 Z" fill="#4DA3E8" />
+    <path d="M10 52 Q10 42 24 42 H70 Q92 42 95 52 Q92 62 70 62 H24 Q10 62 10 52 Z" fill="#6EC6F0" />
+    <path d="M11 46 L5 26 H22 L30 44 Z" fill="#3A8FD8" />
+    <path d="M46 56 L32 82 H50 L68 58 Z" fill="#3A8FD8" />
+    <path d="M72 44 Q86 44 90 52 H72 Z" fill="#F4F7FB" strokeWidth="2.5" />
+    {[30, 40, 50, 60].map(x => <circle key={x} cx={x} cy="50" r="2.8" fill="#F4F7FB" strokeWidth="2" />)}
+  </g>
+)
+
+const boat = (
+  <g {...S}>
+    <path d="M50 8 V68" fill="none" strokeWidth="4" />
+    <path d="M52 14 Q84 36 86 64 H52 Z" fill="#FFF6EA" />
+    <path d="M46 24 Q22 42 15 64 H46 Z" fill="#F4A261" />
+    <path d="M50 8 L63 12.5 L50 17 Z" fill="#E8344E" strokeWidth="2.5" />
+    <path d="M8 66 H92 L79 85 H21 Z" fill="#1FA39A" />
+    <path d="M6 92 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="#4DA3E8" strokeWidth="3" />
+  </g>
+)
+
+const frame = d => (
+  <g fill="none" strokeLinejoin="round" strokeLinecap="round">
+    <path d={d} stroke={INK} strokeWidth="9" />
+    <path d={d} stroke="#9BCB3B" strokeWidth="4" />
+  </g>
+)
+
+const bike = (
+  <g {...S}>
+    <circle cx="24" cy="66" r="18" fill="#FFF6EA" strokeWidth="5" />
+    <circle cx="76" cy="66" r="18" fill="#FFF6EA" strokeWidth="5" />
+    {frame('M24 66 L50 66 L42 38 L68 40 L50 66 M68 40 L76 66 M68 40 L66 30')}
+    <path d="M42 38 V32" fill="none" strokeWidth="4" />
+    <rect x="32" y="27" width="18" height="6" rx="3" fill={INK} />
+    <path d="M60 30 H74" fill="none" strokeWidth="5" />
+    <circle cx="24" cy="66" r="4" fill={INK} /><circle cx="76" cy="66" r="4" fill={INK} /><circle cx="50" cy="66" r="5" fill="#F5D840" />
+  </g>
+)
+
+const truck = (
+  <g {...S}>
+    <path d="M5 30 H58 V62 H5 Z" fill="#B5703F" />
+    <path d="M18 31 V61 M31 31 V61 M44 31 V61" fill="none" stroke="#8A5230" strokeWidth="2.5" />
+    <path d="M60 36 H78 L93 52 V64 H60 Z" fill="#E8B04A" />
+    <path d="M66 41 H76 L84 52 H66 Z" fill={SKY} />
+    <rect x="5" y="62" width="88" height="8" rx="3" fill="#5A4636" />
+    {wheel(20, 73, 9)}{wheel(42, 73, 9)}{wheel(76, 73, 9)}
+  </g>
+)
+
+const helicopter = (
+  <g {...S}>
+    <rect x="42" y="30" width="5" height="10" fill={INK} />
+    <rect x="6" y="22" width="78" height="7" rx="3.5" fill="#6B3FA8" />
+    <path d="M62 46 L94 40 V52 L62 58 Z" fill="#8E5BD0" />
+    <path d="M88 42 L97 26 H100 L96 44 Z" fill="#6B3FA8" strokeWidth="2.5" />
+    <ellipse cx="42" cy="54" rx="29" ry="20" fill="#8E5BD0" />
+    <path d="M18 56 Q18 44 34 42 H50 V58 H18 Z" fill={SKY} />
+    <path d="M18 80 H66 M28 72 V80 M54 72 V80" fill="none" strokeWidth="4" />
+  </g>
+)
+
+const rocket = (
+  <g {...S} transform="rotate(38 50 50)">
+    <path d="M35 60 L19 84 L39 78 Z" fill="#E8344E" />
+    <path d="M65 60 L81 84 L61 78 Z" fill="#E8344E" />
+    <path d="M40 72 Q50 100 60 72 Z" fill="#FFB020" />
+    <path d="M50 6 Q74 28 69 70 H31 Q26 28 50 6 Z" fill="#F4F0EC" />
+    <path d="M50 6 Q61 16 65 29 H35 Q39 16 50 6 Z" fill="#E8344E" />
+    <circle cx="50" cy="48" r="10" fill="#6EC6F0" />
+    <circle cx="46" cy="44" r="3" fill="#fff" stroke="none" opacity="0.7" />
+    <rect x="31" y="66" width="38" height="7" rx="2" fill="#B8C4D6" />
+  </g>
+)
+
+const tractor = (
+  <g {...S}>
+    <rect x="14" y="24" width="6" height="22" rx="2" fill="#6B6B6B" />
+    <rect x="6" y="44" width="42" height="22" rx="7" fill="#3FA34D" />
+    <path d="M46 26 H78 V66 H46 Z" fill="#3FA34D" />
+    <rect x="52" y="32" width="20" height="19" rx="3" fill={SKY} />
+    <rect x="43" y="20" width="40" height="8" rx="3" fill="#2E7D3A" />
+    {wheel(70, 68, 21, '#F5D840')}{wheel(24, 74, 12, '#F5D840')}
+  </g>
+)
+
+const balloon = (
+  <g {...S}>
+    <path d="M50 6 C12 6 8 50 36 68 H64 C92 50 88 6 50 6 Z" fill="#F26BA7" />
+    <path d="M50 6 C34 14 30 52 40 68 H60 C70 52 66 14 50 6 Z" fill="#FFF1DC" stroke="none" />
+    <path d="M50 6 C12 6 8 50 36 68 H64 C92 50 88 6 50 6 Z" fill="none" />
+    <path d="M38 68 L43 80 M62 68 L57 80" fill="none" strokeWidth="2.5" />
+    <rect x="37" y="80" width="26" height="15" rx="3" fill="#C98B4E" />
+    <path d="M37 87 H63" fill="none" stroke="#8A5230" strokeWidth="2" />
+  </g>
+)
+
+const digger = (
+  <g {...S}>
+    <path d="M52 52 L66 20 L77 26 L63 58 Z" fill="#FF8A1F" />
+    <path d="M71 19 L96 42 L89 52 L65 31 Z" fill="#E67300" />
+    <path d="M86 44 L99 50 Q100 67 88 70 L81 57 Z" fill="#B8C4D6" />
+    <rect x="14" y="48" width="46" height="22" rx="4" fill="#FF8A1F" />
+    <path d="M18 48 V28 H42 L52 48 Z" fill="#FF8A1F" />
+    <path d="M23 33 H40 L46 46 H23 Z" fill={SKY} />
+    <rect x="8" y="68" width="58" height="17" rx="8.5" fill={INK} />
+    {[22, 37, 52].map(x => <circle key={x} cx={x} cy="76.5" r="4" fill="#8A7A6A" stroke="none" />)}
+  </g>
+)
+
 export const CARD_ART = {
   dog:        { name: 'Dog',          art: dog },
   cat:        { name: 'Cat',          art: cat },
@@ -315,6 +470,18 @@ export const CARD_ART = {
   cookie:     { name: 'Cookie',       art: cookie },
   cupcake:    { name: 'Cupcake',      art: cupcake },
   cheese:     { name: 'Cheese',       art: cheese },
+  car:        { name: 'Car',          art: car },
+  bus:        { name: 'Bus',          art: bus },
+  train:      { name: 'Train',        art: train },
+  plane:      { name: 'Plane',        art: plane },
+  boat:       { name: 'Boat',         art: boat },
+  bike:       { name: 'Bike',         art: bike },
+  truck:      { name: 'Truck',        art: truck },
+  helicopter: { name: 'Helicopter',   art: helicopter },
+  rocket:     { name: 'Rocket',       art: rocket },
+  tractor:    { name: 'Tractor',      art: tractor },
+  balloon:    { name: 'Balloon',      art: balloon },
+  digger:     { name: 'Digger',       art: digger },
 }
 
 /** Spoken and screen-reader name for a card. */
