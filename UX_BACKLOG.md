@@ -15,14 +15,16 @@ Resolved items are marked ✅ with a note on what was done. Item numbers are kep
 | # | Item | Screen | Type | Relevance |
 |---|------|--------|------|-----------|
 | 22 | **No per-size leaderboard reset** — only "Reset scores" exists and it clears every size. A parent may want to clear one size without wiping the others. | Settings | Feature | Medium |
-| 23 | **No automated tests** — a smoke test (Home → play a Cub game → win → scores) would catch regressions. Playwright is installed but has no specs. | Whole app | Quality | Medium |
-| 24 | **`package-lock.json` is out of sync** — `npm ci` fails with "Missing: @emnapi/runtime from lock file". Regenerate it with `npm install` and commit. | Tooling | Bug | Medium |
 | 25 | **Only two themes** — Animals and Food. A third (vehicles or nature) needs 12+ illustrated cards and voice clips from `scripts/generate-voice.py`. | Themes | Feature | Low |
 | 26 | **Not installable or offline** — no web manifest or service worker, so it can't be added to a phone's home screen or played offline. | Whole app | Feature | Low |
 
 ---
 
 ## Resolved
+
+✅ **23 — No automated tests** — Resolved. `npm test` runs a Playwright smoke test (`tests/smoke.test.mjs`): Home shows four sizes, a Cub game is played to the win screen, and the saved score appears on the leaderboard after a reload.
+
+✅ **24 — `package-lock.json` out of sync** — Resolved. Lockfile regenerated; `npm ci` installs cleanly.
 
 ✅ **1 — Emoji too small on card face** — Resolved (no longer applies). Cards now show flat SVG illustrations that fill the card face, not emoji.
 

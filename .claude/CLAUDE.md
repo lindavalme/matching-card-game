@@ -6,7 +6,7 @@
 - **State:** Zustand 5 (two stores: `gameStore`, `navigationStore`)
 - **Backend:** none. Scores and settings are stored in localStorage.
 - **Analytics:** Vercel Speed Insights (`<SpeedInsights />` in App.jsx)
-- **Tests:** none yet (Playwright is installed; no spec files, no unit suite)
+- **Tests:** one Playwright smoke test, `tests/smoke.test.mjs`, run with `npm test` (Node's test runner, no extra dependencies; set `CHROMIUM_PATH` to use an existing Chromium). No unit suite.
 - **Component explorer:** Storybook 10 (`@storybook/react-vite`)
 
 ## Commands
@@ -15,6 +15,7 @@ npm run dev       # Dev server at http://localhost:5173
 npm run build     # Production build → dist/
 npm run preview   # Serve dist/ locally
 npm run storybook # Component library at http://localhost:6006
+npm test          # Smoke test: plays a Cub game to the win screen
 ```
 
 ## Architecture Constraints

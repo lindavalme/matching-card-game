@@ -30,7 +30,10 @@ npm install
 npm run dev        # the game, at http://localhost:5173
 npm run storybook  # the component library, at http://localhost:6006
 npm run build
+npm test           # smoke test: plays a Cub game to the win screen
 ```
+
+`npm test` needs a Chromium for Playwright (`npx playwright install chromium`), or set `CHROMIUM_PATH` to an existing one.
 
 ## More
 
