@@ -1,6 +1,8 @@
 # Matching Card Game — Project Brief
 
-> **Status note (2026-05-31):** This document is the original project brief and historical spec. It reflects intent at project inception and has been superseded in several areas by iterative design decisions. For current implementation details, see `README.md`, `DESIGN_DECISIONS.md`, and `GAMEPLAY.md`. Key divergences from this brief: design language is now "warm/physical/toylike" (not "Pudding Parade"); fonts are Fredoka One only (not Baloo 2 + DM Sans + Space Mono); 2-player mode and the custom color picker are out of V1 scope; `src/design/tokens.js` and `tailwind.config.js` have been replaced by a CSS-first token system in `globals.css`.
+> **Status note (2026-12-20):** Since this note was written, cards moved from emoji to flat illustrations, a recorded voice and a Cub (3-pair) size were added, and interface icons moved to Phosphor. Board sizes are now Cub, Baby, Mama and Papa Bear. The emoji, Space theme and volume-slider details below are historical.
+>
+> **Earlier status note (2026-05-31):** This document is the original project brief and historical spec. It reflects intent at project inception and has been superseded in several areas by iterative design decisions. For current implementation details, see `README.md`, `DESIGN_DECISIONS.md`, and `GAMEPLAY.md`. Key divergences from this brief: design language is now "warm/physical/toylike" (not "Pudding Parade"); fonts are Fredoka One only (not Baloo 2 + DM Sans + Space Mono); 2-player mode and the custom color picker are out of V1 scope; `src/design/tokens.js` and `tailwind.config.js` have been replaced by a CSS-first token system in `globals.css`.
 
 ---
 

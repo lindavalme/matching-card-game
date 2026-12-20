@@ -147,7 +147,7 @@ Use these as first-pass lookup hints.
 | "card colors" | `globals.css`, then `Card.jsx` if state-specific. |
 | "buttons" | `CTAButton.jsx`, `SecondaryButton.jsx`, `IconButton.jsx`, `globals.css` |
 | "difficulty" | `HomeScreen.jsx`, `gameStore.js`, `adaptiveDifficulty.js`, `GAMEPLAY.md` |
-| "Baby/Mama/Papa" labels | `HomeScreen.jsx`, `gameStore.js`, `GAMEPLAY.md` |
+| "Cub/Baby/Mama/Papa" labels | `DIFFICULTY_LEVELS` in `gameLogic.js`, `HomeScreen.jsx`, `GAMEPLAY.md`, `README.md` |
 | "theme picker" | `ThemeSelectorScreen.jsx`, `themes.js` |
 | "dark mode" | `SettingsScreen.jsx`, `gameStore.js`, `globals.css` |
 | "font" or "type" | `globals.css`, maybe README/design docs. |
