@@ -16,11 +16,12 @@ Resolved items are marked ✅ with a note on what was done. Item numbers are kep
 |---|------|--------|------|-----------|
 | 28 | **Stickers can't be resized or turned** — they can only be moved. A pinch to resize or a small turn handle would add more play. | Sticker book | Feature | Low |
 | 29 | **Voice clips missing** — "You got a new sticker!", "A new scene!" and the 12 vehicle names use the browser voice until `scripts/generate-voice.py` is run. | Voice | Quality | Medium |
-| 26 | **Not installable or offline** — no web manifest or service worker, so it can't be added to a phone's home screen or played offline. | Whole app | Feature | Low |
 
 ---
 
 ## Resolved
+
+✅ **26 — Not installable or offline** — Resolved. Added a web manifest, icons, and a service worker that saves the app and every voice clip on the first visit. It can be added to a phone's home screen and plays with no connection. `tests/offline.test.mjs` builds the app, goes offline and plays a game.
 
 ✅ **22 — No per-size leaderboard reset** — Resolved (no longer applies). The leaderboard was replaced by a sticker book, so there are no per-size scores. Settings now has "Reset sticker book" and a games-won count.
 

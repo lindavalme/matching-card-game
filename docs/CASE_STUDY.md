@@ -46,6 +46,7 @@ I reviewed every screen on a phone and fixed what got in the way.
 | No way to start over without going Home | Added Restart to the pause menu |
 | The Sound switch in the pause menu did nothing | Connected it to the sound setting |
 | A testing shortcut, "Force Win," was still visible | Removed it |
+| It needed a connection and could not be added to a home screen | A web manifest, icons and a service worker that saves the app and voice clips for offline play |
 | A leaderboard ranked games by moves and time, which a 3-year-old can't read or control | Replaced it with a sticker book: every win earns a sticker to place on a scene |
 | Some light text was as faint as 1.5:1 contrast | Secondary text is now above 4.5:1 |
 | A pause after the last match felt like nothing was happening | Shorter wait, and the cards do a little wave |

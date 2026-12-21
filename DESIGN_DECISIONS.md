@@ -70,6 +70,10 @@ An earlier version had a leaderboard ranked by fewest moves. A 3-year-old can't 
 - **Scenes open with wins.** Meadow at the start, then Beach (3 wins), Night sky (6) and Under the sea (10). Locked scenes show a lock and how many wins are left.
 - **Held stickers float above the fingertip** so a small finger doesn't hide the sticker it is moving.
 
+## Offline and install
+
+Twinzy is often used on a phone in a car, a waiting room or a plane. The app saves itself after the first visit, including every voice clip (about 0.6 MB), so it opens and plays with no connection. It can be added to the home screen and opens full screen. The only things that need a connection are the Google font on the first visit and the analytics script.
+
 ## Board suggestions
 
 After three games on one size, Twinzy may suggest another. Bigger: more than 85% of turns were matches and pairs took under 8 seconds each. Smaller: fewer than 50% of turns were matches. It is only ever a suggestion.

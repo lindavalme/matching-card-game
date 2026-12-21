@@ -122,6 +122,7 @@ Likely targets for casual UI/copy requests:
 - `src/utils/scoreUtils.js` — time formatting.
 - `src/utils/stickers.js` — scenes and unlock rules, which sticker a win earns.
 - `src/utils/flags.js` — feature flags.
+- `public/sw.js`, `public/manifest.webmanifest`, `src/main.jsx` — offline play and home-screen install. `vite.config.js` fills the service worker's file list at build time.
 
 ### Design system and docs
 

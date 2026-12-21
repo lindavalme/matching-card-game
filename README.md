@@ -16,13 +16,14 @@ A memory game designed for a 3-year-old: big cards, bright feedback, and no read
 - Press-and-hold for Settings, Restart and Home, so small fingers don't end a game by accident
 - A grown-ups area with sound, voice, a moves-and-time display, and an optional "time for a break" prompt
 - Light and dark mode, keyboard play, and reduced-motion support
+- Installs to a phone's home screen and plays offline, voice included
 - A gentle nudge to try a bigger or smaller board, based on your last three games
 
 ## How I built it
 
 The design system started in Figma, and I built the app with Claude Code. Colors, type and spacing live as tokens in one file, `src/styles/globals.css`.
 
-React 19, Vite, Tailwind CSS v4, Zustand, Framer Motion and Storybook. The sound effects are made with the Web Audio API and the confetti is drawn on a canvas, so there are no particle libraries. The voice is a set of short recorded clips that I generated with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0), with the browser's built-in speech as a fallback. It runs entirely in the browser, and stickers stay on your device.
+React 19, Vite, Tailwind CSS v4, Zustand, Framer Motion and Storybook. The sound effects are made with the Web Audio API and the confetti is drawn on a canvas, so there are no particle libraries. The voice is a set of short recorded clips that I generated with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0), with the browser's built-in speech as a fallback. It runs entirely in the browser, and stickers stay on your device. A small service worker saves the app and the voice clips after the first visit, so it works without a connection.
 
 ## Run it
 
@@ -31,7 +32,7 @@ npm install
 npm run dev        # the game, at http://localhost:5173
 npm run storybook  # the component library, at http://localhost:6006
 npm run build
-npm test           # smoke test: plays a Cub game to the win screen
+npm test           # smoke tests: a Cub game to the win screen, the sticker book, and offline play
 ```
 
 `npm test` needs a Chromium for Playwright (`npx playwright install chromium`), or set `CHROMIUM_PATH` to an existing one.

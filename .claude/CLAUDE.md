@@ -6,7 +6,8 @@
 - **State:** Zustand 5 (two stores: `gameStore`, `navigationStore`)
 - **Backend:** none. Stickers and settings are stored in localStorage.
 - **Analytics:** Vercel Speed Insights (`<SpeedInsights />` in App.jsx)
-- **Tests:** one Playwright smoke test, `tests/smoke.test.mjs`, run with `npm test` (Node's test runner, no extra dependencies; set `CHROMIUM_PATH` to use an existing Chromium). No unit suite.
+- **Offline / install:** `public/manifest.webmanifest`, icons in `public/`, and a service worker `public/sw.js` registered in `src/main.jsx` (production builds only)
+- **Tests:** two Playwright test files, `tests/smoke.test.mjs` and `tests/offline.test.mjs`, run with `npm test` (Node's test runner, no extra dependencies; set `CHROMIUM_PATH` to use an existing Chromium). No unit suite.
 - **Component explorer:** Storybook 10 (`@storybook/react-vite`)
 
 ## Commands
@@ -15,7 +16,7 @@ npm run dev       # Dev server at http://localhost:5173
 npm run build     # Production build → dist/
 npm run preview   # Serve dist/ locally
 npm run storybook # Component library at http://localhost:6006
-npm test          # Smoke test: plays a Cub game to the win screen
+npm test          # Smoke tests: Cub game to the win screen, sticker book, offline play (builds to node_modules/.cache)
 ```
 
 ## Architecture Constraints
@@ -47,6 +48,7 @@ npm test          # Smoke test: plays a Cub game to the win screen
 - **Stickers:** every win adds one sticker `{ uid, face, gold, scene, x, y }` (`scene` is null while in the tray; `x`, `y` are 0–1 across the page). `pickSticker` in `src/utils/stickers.js` prefers an unowned picture from the game just played. Scenes open by `totalWins` (`SCENES` in the same file). There is no leaderboard.
 - **Sticker book dragging:** `StickerBookScreen` tracks pointer events itself (mouse, touch, pen). Tray stickers use `touch-action: pan-x` so a sideways swipe scrolls the tray and an up or down pull lifts a sticker. Placed stickers also move with arrow keys.
 - **MatchBurst** fires per matched pair, not at win. Win celebration is the WinScreen + ParticleCanvas.
+- **Offline:** `offlineSupport()` in `vite.config.js` runs after every build and writes the file list and a version hash into `dist/sw.js`. Everything in `dist/` (scripts, styles, icons, all voice clips) is saved on install, except `og.png`. The worker serves saved copies first, pages network-first, and Google Fonts stale-while-revalidate. New files in `public/` are picked up automatically. The dev server never registers the worker.
 - **Audio:** sound effects use the Web Audio API synthesizer, no effect files. `src/utils/audioManager.js`.
 - **Voice:** recorded clips in `public/voice/` (Kokoro `af_heart`), with browser speech synthesis as fallback, in `src/utils/voice.js`. A new line or card needs a clip: run `scripts/generate-voice.py`. Always check `voiceOn(settings)`; it follows `soundEnabled` and `voiceEnabled`.
 
