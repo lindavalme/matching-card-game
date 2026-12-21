@@ -156,13 +156,20 @@ const fish = (
 )
 
 const elephant = (
-  <g {...S}>
-    <ellipse cx="17" cy="50" rx="15" ry="23" fill="#A9B4C0" />
-    <ellipse cx="83" cy="50" rx="15" ry="23" fill="#A9B4C0" />
-    <circle cx="50" cy="46" r="29" fill="#BCC6D1" />
-    <path d="M44 62 Q40 92 58 90 Q68 88 66 78" fill="none" strokeWidth="17" stroke={INK} />
-    <path d="M44 62 Q40 92 58 90 Q68 88 66 78" fill="none" strokeWidth="11" stroke="#BCC6D1" />
-    {eye(39, 42)}{eye(61, 42)}
+  <g {...S} transform="translate(9 11) scale(0.82)">
+    <ellipse cx="15" cy="38" rx="14" ry="23" fill="#A9B4C0" />
+    <ellipse cx="85" cy="38" rx="14" ry="23" fill="#A9B4C0" />
+    <ellipse cx="16" cy="40" rx="6.5" ry="14" fill="#F6B8C4" stroke="none" />
+    <ellipse cx="84" cy="40" rx="6.5" ry="14" fill="#F6B8C4" stroke="none" />
+    <circle cx="50" cy="38" r="29" fill="#BCC6D1" />
+    {eye(38, 32)}{eye(62, 32)}
+    <path d="M36 56 Q26 66 34 78" fill="none" stroke={INK} strokeWidth="9" />
+    <path d="M36 56 Q26 66 34 78" fill="none" stroke="#FFF6EA" strokeWidth="4.5" />
+    <path d="M64 56 Q74 66 66 78" fill="none" stroke={INK} strokeWidth="9" />
+    <path d="M64 56 Q74 66 66 78" fill="none" stroke="#FFF6EA" strokeWidth="4.5" />
+    <path d="M50 40 C50 62 47 76 50 85 C52 91 60 90 62 82" fill="none" stroke={INK} strokeWidth="20" />
+    <path d="M50 40 C50 62 47 76 50 85 C52 91 60 90 62 82" fill="none" stroke="#BCC6D1" strokeWidth="14" />
+    <path d="M44 56 H52 M44 65 H51 M45 74 H51" fill="none" stroke="#97A3B0" strokeWidth="2.5" />
   </g>
 )
 

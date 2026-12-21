@@ -14,12 +14,17 @@ Resolved items are marked ✅ with a note on what was done. Item numbers are kep
 
 | # | Item | Screen | Type | Relevance |
 |---|------|--------|------|-----------|
-| 22 | **No per-size leaderboard reset** — only "Reset scores" exists and it clears every size. A parent may want to clear one size without wiping the others. | Settings | Feature | Medium |
+| 28 | **Stickers can't be resized or turned** — they can only be moved. A pinch to resize or a small turn handle would add more play. | Sticker book | Feature | Low |
+| 29 | **Voice clips missing** — "You got a new sticker!", "A new scene!" and the 12 vehicle names use the browser voice until `scripts/generate-voice.py` is run. | Voice | Quality | Medium |
 | 26 | **Not installable or offline** — no web manifest or service worker, so it can't be added to a phone's home screen or played offline. | Whole app | Feature | Low |
 
 ---
 
 ## Resolved
+
+✅ **22 — No per-size leaderboard reset** — Resolved (no longer applies). The leaderboard was replaced by a sticker book, so there are no per-size scores. Settings now has "Reset sticker book" and a games-won count.
+
+✅ **27 — Leaderboard didn't suit a 3-year-old** — Resolved. Replaced with a sticker book: every win earns a sticker to drag onto a scene, and 3, 6 and 10 wins open Beach, Night sky and Under the sea.
 
 ✅ **25 — Only two themes** — Resolved. Added a Vehicles theme with 12 illustrated cards (car, bus, train, plane, boat, bike, truck, helicopter, rocket, tractor, balloon, digger). Its spoken names use the browser voice until the clips are generated with `scripts/generate-voice.py`. The theme picker now shows each theme's six sample cards in one row so three themes fit on a small phone.
 

@@ -12,6 +12,7 @@ A memory game designed for a 3-year-old: big cards, bright feedback, and no read
 - Three themes, Animals, Food and Vehicles, with illustrated cards
 - A friendly voice that says each card's name, cheers on a match, and nudges if a player pauses for a while
 - A star for every pair found, so progress makes sense without numbers
+- A sticker book: every win earns a sticker to drag onto a scene, and more wins open new scenes
 - Press-and-hold for Settings, Restart and Home, so small fingers don't end a game by accident
 - A grown-ups area with sound, voice, a moves-and-time display, and an optional "time for a break" prompt
 - Light and dark mode, keyboard play, and reduced-motion support
@@ -21,7 +22,7 @@ A memory game designed for a 3-year-old: big cards, bright feedback, and no read
 
 The design system started in Figma, and I built the app with Claude Code. Colors, type and spacing live as tokens in one file, `src/styles/globals.css`.
 
-React 19, Vite, Tailwind CSS v4, Zustand, Framer Motion and Storybook. The sound effects are made with the Web Audio API and the confetti is drawn on a canvas, so there are no particle libraries. The voice is a set of short recorded clips that I generated with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0), with the browser's built-in speech as a fallback. It runs entirely in the browser, and scores stay on your device.
+React 19, Vite, Tailwind CSS v4, Zustand, Framer Motion and Storybook. The sound effects are made with the Web Audio API and the confetti is drawn on a canvas, so there are no particle libraries. The voice is a set of short recorded clips that I generated with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0), with the browser's built-in speech as a fallback. It runs entirely in the browser, and stickers stay on your device.
 
 ## Run it
 

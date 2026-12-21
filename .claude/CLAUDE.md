@@ -4,7 +4,7 @@
 - **Styling:** Tailwind CSS v4 (via `@tailwindcss/vite` plugin) + CSS custom properties
 - **Animation:** Framer Motion 12
 - **State:** Zustand 5 (two stores: `gameStore`, `navigationStore`)
-- **Backend:** none. Scores and settings are stored in localStorage.
+- **Backend:** none. Stickers and settings are stored in localStorage.
 - **Analytics:** Vercel Speed Insights (`<SpeedInsights />` in App.jsx)
 - **Tests:** one Playwright smoke test, `tests/smoke.test.mjs`, run with `npm test` (Node's test runner, no extra dependencies; set `CHROMIUM_PATH` to use an existing Chromium). No unit suite.
 - **Component explorer:** Storybook 10 (`@storybook/react-vite`)
@@ -36,7 +36,7 @@ npm test          # Smoke test: plays a Cub game to the win screen
 - OS dark mode is respected as a fallback via `@media (prefers-color-scheme: dark)` in `globals.css` — only applies when no `[data-theme]` attribute is set.
 
 ## State Management
-- **`gameStore`** (`src/store/gameStore.js`): persisted to localStorage under key `twinzy-data`. Contains game state machine (`idle | playing | paused | won`), grid, matched pairs, moves, timer, theme, settings (`soundEnabled`, `voiceEnabled`, `showStats`, `breakAfter`, `vibration`, `animations`, `darkMode`, `defaultDifficulty`), `gamesStarted`, session-only `sessionGames`, leaderboard (top 10 per difficulty), and last-20-games performance history for adaptive difficulty.
+- **`gameStore`** (`src/store/gameStore.js`): persisted to localStorage under key `twinzy-data`. Contains game state machine (`idle | playing | paused | won`), grid, matched pairs, moves, timer, theme, settings (`soundEnabled`, `voiceEnabled`, `showStats`, `breakAfter`, `vibration`, `animations`, `darkMode`, `defaultDifficulty`), `gamesStarted`, session-only `sessionGames`, the sticker book (`stickers`, `totalWins`, `currentSceneId`, session-only `lastWin`), and last-20-games performance history for adaptive difficulty. Save version is 3; version 2 leaderboards are dropped on migrate.
 - **`navigationStore`** (`src/store/navigationStore.js`): current screen + history stack.
 
 ## Game Architecture
@@ -44,7 +44,8 @@ npm test          # Smoke test: plays a Cub game to the win screen
 - **Layout:** `App.jsx` renders screens inside `.app-frame` (full screen on phones, framed on wide screens). Screens use `min-h-full` / `h-full`, never `min-h-screen` or `100dvh`.
 - **Card data:** `{ id: '0-a', face: 'dog', pairId: 0 }`, where `face` is an id in `src/components/ui/cardArt.jsx` (SVG illustration plus spoken name) — pairs share the same `pairId`.
 - **Match flow:** `flipCard(index)` → if 2 flipped, `checkMatch()` (pairId equality) → match: add to `matched`; mismatch: gentle wobble + reset after 800ms.
-- **Leaderboard sort:** moves ascending, then time ascending (`sort((a,b) => a.moves-b.moves || a.time-b.time)`).
+- **Stickers:** every win adds one sticker `{ uid, face, gold, scene, x, y }` (`scene` is null while in the tray; `x`, `y` are 0–1 across the page). `pickSticker` in `src/utils/stickers.js` prefers an unowned picture from the game just played. Scenes open by `totalWins` (`SCENES` in the same file). There is no leaderboard.
+- **Sticker book dragging:** `StickerBookScreen` tracks pointer events itself (mouse, touch, pen). Tray stickers use `touch-action: pan-x` so a sideways swipe scrolls the tray and an up or down pull lifts a sticker. Placed stickers also move with arrow keys.
 - **MatchBurst** fires per matched pair, not at win. Win celebration is the WinScreen + ParticleCanvas.
 - **Audio:** sound effects use the Web Audio API synthesizer, no effect files. `src/utils/audioManager.js`.
 - **Voice:** recorded clips in `public/voice/` (Kokoro `af_heart`), with browser speech synthesis as fallback, in `src/utils/voice.js`. A new line or card needs a clip: run `scripts/generate-voice.py`. Always check `voiceOn(settings)`; it follows `soundEnabled` and `voiceEnabled`.
@@ -64,10 +65,10 @@ npm test          # Smoke test: plays a Cub game to the win screen
 ## Shared Component Library (`src/components/ui/`)
 - `CTAButton` — 3D-extruded primary action button (Play!, Play Again!, etc.)
 - `SecondaryButton` — sand-fill ghost button
-- `IconButton` — square icon button (back arrow, trophy, settings)
+- `IconButton` — square icon button (back arrow, sticker book, settings)
 - `HUDPill` — stat chip used in game board header (Moves, Time)
 - `SegmentedControl` — difficulty/tab selector
-- `HighScoreBadge` — amber pill for new high score
+- `Sticker` — die-cut sticker showing a card picture; `sceneArt.jsx` holds the sticker-book backdrops
 - `Toggle` — custom toggle for Settings rows
 - `ScreenShell` — common screen layout (header + scrollable content)
 - `HoldButton` — press-and-hold grown-ups button (Settings, Restart, Home)

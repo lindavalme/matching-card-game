@@ -1,4 +1,4 @@
-import { CaretRightIcon, GearSixIcon, PawPrintIcon, SpeakerHighIcon, SpeakerSlashIcon, TrophyIcon } from '@phosphor-icons/react'
+import { CaretRightIcon, GearSixIcon, PawPrintIcon, SpeakerHighIcon, SpeakerSlashIcon, StickerIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import useNavigationStore from '../store/navigationStore.js'
 import useGameStore from '../store/gameStore.js'
@@ -36,7 +36,9 @@ const DIFFICULTY_OPTIONS = DIFFICULTY_LEVELS.map(l => ({
 
 export default function HomeScreen() {
   const { navigate } = useNavigationStore()
-  const { settings, startGame, updateSettings } = useGameStore()
+  const { settings, startGame, updateSettings, stickers } = useGameStore()
+  // A dot on the sticker book when there are stickers waiting in the tray
+  const hasNewSticker = stickers.some(s => s.scene === null)
   const theme = useGameStore(selectActiveTheme)
   const [selectedDifficulty, setSelectedDifficulty] = useState(settings.defaultDifficulty ?? FIRST_DIFFICULTY)
 
@@ -55,7 +57,16 @@ export default function HomeScreen() {
     >
       {/* Top bar */}
       <div className="flex items-center justify-between">
-        <IconButton icon={<TrophyIcon weight="fill" />} onClick={() => navigate('leaderboard')} aria-label="Scores" />
+        <span className="relative flex">
+          <IconButton icon={<StickerIcon weight="fill" />} onClick={() => navigate('stickers')} aria-label={hasNewSticker ? 'Sticker book, you have stickers to place' : 'Sticker book'} />
+          {hasNewSticker && (
+            <span
+              aria-hidden="true"
+              className="absolute"
+              style={{ top: -3, right: -3, width: 16, height: 16, borderRadius: '50%', backgroundColor: 'var(--color-amber-300)', border: '2.5px solid var(--bg-app)' }}
+            />
+          )}
+        </span>
         <div className="flex items-center gap-2">
         <IconButton
           icon={settings.soundEnabled ? <SpeakerHighIcon weight="fill" /> : <SpeakerSlashIcon weight="fill" />}

@@ -12,7 +12,7 @@ The direction is warm, physical and toylike: cards you want to pick up, on a cal
 | Sand | `#F0E8DC` | Quieter buttons and tracks |
 | Brown | `#6E5542` | Secondary text |
 | Coral | `#C84830` | Misses and destructive actions only |
-| Amber | `#F5D840` | Celebration only: stars, high score, gold medal |
+| Amber | `#F5D840` | Celebration only: stars, gold stickers |
 
 One green family keeps the screen calm, so the pictures on the cards stand out. Saving amber for rewards helps it feel earned.
 
@@ -60,9 +60,15 @@ The grown-ups area (press and hold the gear) holds sound, voice, vibration, show
 
 On phones the game fills the screen and the board sizes itself to the space left. On wide screens it sits in a frame beside a short introduction.
 
-## Scores
+## Stickers, not scores
 
-Fewest moves first, fastest time breaks ties. Moves reward remembering where things are, which is what the game practices. The top three get medals.
+An earlier version had a leaderboard ranked by fewest moves. A 3-year-old can't read it and can't control it, so I replaced it with a sticker book.
+
+- **Every win counts.** Any finished game earns a sticker, however many moves it took. Nothing is ranked and nothing is lost.
+- **Collecting fits the age.** The stickers are the card pictures, so a child who matched the dog gets the dog.
+- **A page to play with.** Stickers can be dragged onto a scene and moved around. Dragging works with a finger, a mouse and the arrow keys, and a plain tap also places a sticker.
+- **Scenes open with wins.** Meadow at the start, then Beach (3 wins), Night sky (6) and Under the sea (10). Locked scenes show a lock and how many wins are left.
+- **Held stickers float above the fingertip** so a small finger doesn't hide the sticker it is moving.
 
 ## Board suggestions
 

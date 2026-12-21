@@ -1,4 +1,4 @@
-// Smoke test: Home -> play a Cub game to the win screen -> score appears on the leaderboard.
+// Smoke test: Home -> play a Cub game to the win screen -> earn a sticker -> place it in the sticker book.
 // Run with `npm test`. It starts its own Vite dev server on a spare port.
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
@@ -79,7 +79,7 @@ test('home screen offers four board sizes', async () => {
   }
 })
 
-test('a Cub game can be played to a win and the score is saved', { timeout: 90000 }, async () => {
+test('a Cub game can be played to a win and earns a sticker', { timeout: 90000 }, async () => {
   await page.getByRole('button', { name: /Cub/ }).first().click({ force: true })
   await page.getByRole('button', { name: 'Play!' }).click({ force: true })
   await cards().first().waitFor()
@@ -88,16 +88,39 @@ test('a Cub game can be played to a win and the score is saved', { timeout: 9000
   await playToWin()
 
   await page.getByText(/play again/i).first().waitFor({ timeout: 15000 })
+  await page.getByText('New sticker!').waitFor()
 
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('twinzy-data')))
-  assert.equal(saved.state.leaderboard.tiny.length, 1, 'one Cub score is stored')
+  assert.equal(saved.state.totalWins, 1, 'one win is counted')
+  assert.equal(saved.state.stickers.length, 1, 'one sticker is earned')
+  assert.equal(saved.state.stickers[0].scene, null, 'the new sticker waits in the tray')
 })
 
-test('the saved score shows on the leaderboard', async () => {
-  await page.goto(URL) // reload: score must survive from localStorage
-  await page.getByRole('button', { name: 'Scores' }).click({ force: true })
-  await page.getByRole('img', { name: '1st place' }).waitFor({ timeout: 10000 })
-  assert.equal(await page.getByText(/No scores yet/).count(), 0)
+test('the sticker can be dragged onto the page and stays there', async () => {
+  await page.goto(URL) // reload: the sticker must survive from localStorage
+  await page.getByRole('button', { name: /Sticker book/ }).click({ force: true })
+
+  // Only the first scene is open; the others unlock with more wins
+  await page.getByRole('button', { name: /Beach scene, locked/ }).waitFor()
+
+  const sticker = page.getByRole('button', { name: /in your tray/ })
+  assert.equal(await sticker.count(), 1)
+  const from = await sticker.boundingBox()
+  const to = await page.getByRole('group', { name: /Meadow scene/ }).boundingBox()
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 8 })
+  await page.mouse.up()
+
+  await page.getByRole('button', { name: /sticker on the page/ }).waitFor()
+  assert.equal(await sticker.count(), 0, 'the tray is empty')
+  assert.ok(await page.getByText('All your stickers are on the page!').isVisible())
+
+  await page.goto(URL)
+  await page.getByRole('button', { name: /Sticker book/ }).click({ force: true })
+  await page.getByRole('button', { name: /sticker on the page/ }).waitFor()
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('twinzy-data')))
+  assert.equal(saved.state.stickers[0].scene, 'meadow')
 })
 
 test('the Vehicles theme can be chosen and its cards are used', async () => {

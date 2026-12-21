@@ -7,7 +7,7 @@ import useGameStore from './store/gameStore.js'
 import HomeScreen from './screens/HomeScreen.jsx'
 import GameBoard from './components/GameBoard.jsx'
 import WinScreen from './screens/WinScreen.jsx'
-import LeaderboardScreen from './screens/LeaderboardScreen.jsx'
+import StickerBookScreen from './screens/StickerBookScreen.jsx'
 import ThemeSelectorScreen from './screens/ThemeSelectorScreen.jsx'
 import SettingsScreen from './screens/SettingsScreen.jsx'
 import SplashScreen from './screens/SplashScreen.jsx'
@@ -17,7 +17,7 @@ const SCREENS = {
   'home':           HomeScreen,
   'game':           GameBoard,
   'win':            WinScreen,
-  'leaderboard':    LeaderboardScreen,
+  'stickers':       StickerBookScreen,
   'theme-selector': ThemeSelectorScreen,
   'settings':       SettingsScreen,
 }

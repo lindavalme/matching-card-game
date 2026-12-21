@@ -36,6 +36,10 @@ const sounds = {
     tone(659, 0.25, { gain: 0.25, delay: 0.07 })
     tone(784, 0.3,  { gain: 0.2,  delay: 0.14 })
   },
+  pop()       {
+    tone(330, 0.06, { gain: 0.25 })
+    tone(560, 0.1,  { gain: 0.22, delay: 0.04 })
+  },
   mismatch()  {
     try {
       const { ctx: c, masterGain: mg } = getCtx()
