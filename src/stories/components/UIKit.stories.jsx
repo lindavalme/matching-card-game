@@ -1,11 +1,11 @@
-import { ArrowLeftIcon, GearSixIcon, PaletteIcon, PawPrintIcon, TrophyIcon } from '@phosphor-icons/react'
+import { ArrowLeftIcon, GearSixIcon, PaletteIcon, PawPrintIcon, StickerIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
+import Sticker from '../../components/ui/Sticker.jsx'
 import IconButton from '../../components/ui/IconButton.jsx'
 import CTAButton from '../../components/ui/CTAButton.jsx'
 import SecondaryButton from '../../components/ui/SecondaryButton.jsx'
 import HUDPill from '../../components/ui/HUDPill.jsx'
 import SegmentedControl from '../../components/ui/SegmentedControl.jsx'
-import HighScoreBadge from '../../components/ui/HighScoreBadge.jsx'
 import Toggle from '../../components/ui/Toggle.jsx'
 
 export default { title: 'Components/UI Kit' }
@@ -16,7 +16,7 @@ export const Buttons = () => (
     <SecondaryButton onClick={() => {}} icon={<PaletteIcon weight="fill" />}>Change theme</SecondaryButton>
     <div style={{ display: 'flex', gap: 8 }}>
       <IconButton icon={<ArrowLeftIcon weight="bold" />} aria-label="Back" onClick={() => {}} />
-      <IconButton icon={<TrophyIcon weight="fill" />} aria-label="Leaderboard" onClick={() => {}} />
+      <IconButton icon={<StickerIcon weight="fill" />} aria-label="Sticker book" onClick={() => {}} />
       <IconButton icon={<GearSixIcon weight="fill" />} aria-label="Settings" onClick={() => {}} />
     </div>
   </div>
@@ -47,9 +47,12 @@ export const SegControl = () => {
 }
 SegControl.storyName = 'Segmented Control'
 
-export const Badges = () => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'flex-start' }}>
-    <HighScoreBadge visible={true} />
+export const Stickers = () => (
+  <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+    <Sticker face="dog" size={88} />
+    <Sticker face="rocket" size={88} />
+    <Sticker face="pizza" gold size={88} />
+    <Sticker face="elephant" size={88} lifted />
   </div>
 )
 

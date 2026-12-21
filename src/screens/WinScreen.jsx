@@ -1,20 +1,20 @@
-import { ConfettiIcon, HandWavingIcon, HouseIcon, TrophyIcon } from '@phosphor-icons/react'
+import { ConfettiIcon, HandWavingIcon, HouseIcon, StickerIcon } from '@phosphor-icons/react'
 import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import useNavigationStore from '../store/navigationStore.js'
 import useGameStore from '../store/gameStore.js'
 import { selectActiveTheme } from '../config/themes.js'
-import { formatTime } from '../utils/scoreUtils.js'
 import ParticleCanvas from '../components/ParticleCanvas.jsx'
 import { getSuggestion } from '../utils/adaptiveDifficulty.js'
 import CTAButton from '../components/ui/CTAButton.jsx'
-import HighScoreBadge from '../components/ui/HighScoreBadge.jsx'
+import Sticker from '../components/ui/Sticker.jsx'
+import { cardName } from '../components/ui/cardArt.jsx'
 import SecondaryButton from '../components/ui/SecondaryButton.jsx'
 import HoldButton from '../components/ui/HoldButton.jsx'
 import { DIFFICULTY_LEVELS } from '../utils/gameLogic.js'
 import { speak, voiceOn } from '../utils/voice.js'
 
-/* Star SVG illustration that "bridges" the hero and neutral zones */
+/* Fallback star for the hero zone when a win has no sticker (not normally seen) */
 function StarIllustration() {
   return (
     <svg
@@ -49,10 +49,11 @@ function StarIllustration() {
 
 export default function WinScreen() {
   const { navigate, navigateFresh } = useNavigationStore()
-  const { lastResult, difficulty, performanceHistory, startGame, sessionGames, settings } = useGameStore()
+  const { lastWin, difficulty, performanceHistory, startGame, sessionGames, settings } = useGameStore()
   const theme = useGameStore(selectActiveTheme)
 
-  const result     = lastResult ?? { moves: 0, time: 0, isHighScore: false }
+  const sticker       = lastWin?.sticker ?? null
+  const unlockedScene = lastWin?.unlockedScene ?? null
   const suggestion = getSuggestion(performanceHistory, difficulty)
 
   // Grown-ups can ask for a "time for a break?" moment every few wins
@@ -60,9 +61,13 @@ export default function WinScreen() {
   const levelIndex = DIFFICULTY_LEVELS.findIndex(l => l.value === difficulty)
   const suggestedLevel = DIFFICULTY_LEVELS[levelIndex + (suggestion === 'harder' ? 1 : -1)]
 
+  // Say what was earned, after the cheer from the last match
   useEffect(() => {
-    if (onBreak && voiceOn(settings)) speak('That was fun! Time for a little break?', { interrupt: false })
-  }, [onBreak]) // eslint-disable-line react-hooks/exhaustive-deps
+    if (!voiceOn(settings)) return
+    if (sticker) speak('You got a new sticker!', { interrupt: false })
+    if (unlockedScene) speak('A new scene!', { interrupt: false })
+    if (onBreak) speak('That was fun! Time for a little break?', { interrupt: false })
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="relative min-h-full flex flex-col overflow-hidden">
@@ -119,14 +124,16 @@ export default function WinScreen() {
           Amazing job!
         </motion.p>
 
-        {/* Star illustration — overlaps the boundary */}
+        {/* The sticker just earned — overlaps the boundary */}
         <motion.div
-          initial={{ scale: 0.5, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ delay: 0.4, type: 'spring', stiffness: 250, damping: 16 }}
+          initial={{ scale: 0.2, rotate: -25, opacity: 0 }}
+          animate={{ scale: 1, rotate: 0, opacity: 1 }}
+          transition={{ delay: 0.4, type: 'spring', stiffness: 220, damping: 12 }}
           className="relative z-20 mt-4 -mb-12"
         >
-          <StarIllustration />
+          {sticker
+            ? <Sticker face={sticker.face} gold={sticker.gold} size={132} lifted />
+            : <StarIllustration />}
         </motion.div>
 
         {/* Concave SVG wave — paints linen over the bottom edge to soften the cut */}
@@ -153,34 +160,29 @@ export default function WinScreen() {
           padding: '60px var(--screen-padding-x) var(--screen-padding-bottom)',
         }}
       >
-        {/* High score badge */}
-        <HighScoreBadge visible={result.isHighScore} />
-
-        {/* Stats */}
-        <motion.div
-          initial={{ y: 10, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.5, duration: 0.35 }}
-          className="grid grid-cols-2 gap-3 w-full"
-        >
-          {[
-            { label: 'TIME',  value: formatTime(result.time) },
-            { label: 'MOVES', value: result.moves },
-          ].map(({ label, value }) => (
-            <div
-              key={label}
-              className="flex flex-col items-center py-3"
-              style={{
-                borderRadius: 'var(--radius-md)',
-                backgroundColor: 'var(--bg-surface)',
-                border: '2px solid var(--border-surface)',
-              }}
-            >
-              <span className="text-label" style={{ color: 'var(--text-secondary)' }}>{label}</span>
-              <span className="text-heading" style={{ color: 'var(--text-primary)' }}>{value}</span>
-            </div>
-          ))}
-        </motion.div>
+        {/* What was earned */}
+        {sticker && (
+          <motion.div
+            initial={{ y: 10, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.5, duration: 0.35 }}
+            className="flex flex-col items-center gap-1 text-center"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            <p className="text-heading" style={{ color: 'var(--text-primary)' }}>New sticker!</p>
+            <p className="text-md" style={{ color: 'var(--text-secondary)' }}>
+              {sticker.gold ? `A gold ${cardName(sticker.face).toLowerCase()}` : cardName(sticker.face)}
+            </p>
+            {unlockedScene && (
+              <p
+                className="text-md mt-2 px-4 py-1"
+                style={{ color: 'var(--text-primary)', backgroundColor: 'var(--bg-surface-selected)', border: '2px solid var(--border-selected)', borderRadius: 999 }}
+              >
+                New scene: {unlockedScene.name}!
+              </p>
+            )}
+          </motion.div>
+        )}
 
         {/* Play Again */}
         <motion.div
@@ -253,7 +255,7 @@ export default function WinScreen() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.75, duration: 0.3 }}
         >
-          <SecondaryButton onClick={() => navigate('leaderboard')} icon={<TrophyIcon weight="fill" />}>Scores</SecondaryButton>
+          <SecondaryButton onClick={() => navigate('stickers')} icon={<StickerIcon weight="fill" />}>Stickers</SecondaryButton>
           <SecondaryButton onClick={() => navigateFresh('home')} icon={<HouseIcon weight="fill" />}>Home</SecondaryButton>
         </motion.div>
       </div>

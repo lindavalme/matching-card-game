@@ -16,6 +16,7 @@ from kokoro import KPipeline
 PHRASES = [
     "Find the matching pairs!", "Tap a card!", "You did it!",
     "That was fun! Time for a little break?",
+    "You got a new sticker!", "A new scene!",
     "Yay!", "You found it!", "Great job!", "Hooray!", "Well done!",
 ]
 

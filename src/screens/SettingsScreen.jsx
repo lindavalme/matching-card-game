@@ -119,11 +119,11 @@ function DestructiveRow({ icon, label, sublabel, onClick }) {
 
 export default function SettingsScreen() {
   const { goBack } = useNavigationStore()
-  const { settings, updateSettings, resetLeaderboard } = useGameStore()
+  const { settings, updateSettings, resetStickerBook, totalWins } = useGameStore()
 
   function handleReset() {
-    if (window.confirm('Reset all scores? This cannot be undone.')) {
-      resetLeaderboard()
+    if (window.confirm('Remove every sticker and lock the scenes again? This cannot be undone.')) {
+      resetStickerBook()
     }
   }
 
@@ -217,10 +217,14 @@ export default function SettingsScreen() {
         {/* DATA */}
         <SectionLabel>DATA</SectionLabel>
         <SettingsGroup>
+          <div className="flex items-center justify-between py-4 px-4" style={{ borderBottom: '1.5px solid var(--border-surface)' }}>
+            <p className="text-md" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}>Games won</p>
+            <p className="text-md" style={{ color: 'var(--text-secondary)', fontFamily: 'var(--font-display)' }}>{totalWins}</p>
+          </div>
           <DestructiveRow
             icon={<TrashIcon weight="fill" />}
-            label="Reset scores"
-            sublabel="Clears every saved score on this device"
+            label="Reset sticker book"
+            sublabel="Removes every sticker and locks the scenes again"
             onClick={handleReset}
           />
         </SettingsGroup>
@@ -230,7 +234,7 @@ export default function SettingsScreen() {
           className="text-center mt-8 text-xxs"
           style={{ color: 'var(--text-tertiary)', fontFamily: 'var(--font-label)' }}
         >
-          Scores and settings are saved only on this device.
+          Stickers and settings are saved only on this device.
         </p>
       </motion.div>
     </ScreenShell>

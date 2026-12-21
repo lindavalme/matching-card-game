@@ -79,7 +79,7 @@ Likely targets for casual UI/copy requests:
 - `src/screens/HomeScreen.jsx` — main home screen, title, difficulty selector, primary start action.
 - `src/screens/ThemeSelectorScreen.jsx` — theme selection screen.
 - `src/screens/WinScreen.jsx` — end-of-game celebration/results screen.
-- `src/screens/LeaderboardScreen.jsx` — scores and leaderboard.
+- `src/screens/StickerBookScreen.jsx` — sticker book: scene picker, page, tray and dragging.
 - `src/screens/SettingsScreen.jsx` — settings UI.
 
 ### Shared components
@@ -94,16 +94,17 @@ Likely targets for casual UI/copy requests:
 
 - `src/components/ui/CTAButton.jsx` — primary button.
 - `src/components/ui/SecondaryButton.jsx` — secondary button.
-- `src/components/ui/IconButton.jsx` — square icon buttons like back, trophy, settings.
+- `src/components/ui/IconButton.jsx` — square icon buttons like back, sticker book, settings.
 - `src/components/ui/HUDPill.jsx` — stats chips such as moves/time.
-- `src/components/ui/HighScoreBadge.jsx` — high score display.
+- `src/components/ui/Sticker.jsx` — a die-cut sticker showing a card picture (gold for repeats).
+- `src/components/ui/sceneArt.jsx` — backdrops for the sticker book.
 - `src/components/ui/SegmentedControl.jsx` — segmented selectors.
 - `src/components/ui/Toggle.jsx` — toggle control.
 - `src/components/ui/ScreenShell.jsx` — common screen layout shell.
 
 ### State and navigation
 
-- `src/store/gameStore.js` — Zustand game state, settings, leaderboard, difficulty, selected theme.
+- `src/store/gameStore.js` — Zustand game state, settings, stickers, total wins, current scene, difficulty, selected theme.
 - `src/store/navigationStore.js` — screen navigation/routing state.
 
 ### Themes
@@ -114,11 +115,12 @@ Likely targets for casual UI/copy requests:
 
 - `src/utils/gameLogic.js` — matching game mechanics.
 - `src/utils/voice.js` — spoken cues (card names, cheers, nudges). Plays clips from `public/voice/`, falls back to browser speech synthesis. Regenerate clips with `scripts/generate-voice.py` when lines or cards change.
-- `src/components/ui/cardArt.jsx` — the 24 card illustrations and their spoken names; `CardFace.jsx` draws one.
+- `src/components/ui/cardArt.jsx` — the 36 card illustrations and their spoken names; `CardFace.jsx` draws one.
 - `src/utils/adaptiveDifficulty.js` — difficulty suggestions based on performance.
 - `src/utils/audioManager.js` — sound effects.
 - `src/utils/hapticManager.js` — haptics.
-- `src/utils/scoreUtils.js` — scoring/leaderboard helpers.
+- `src/utils/scoreUtils.js` — time formatting.
+- `src/utils/stickers.js` — scenes and unlock rules, which sticker a win earns.
 - `src/utils/flags.js` — feature flags.
 
 ### Design system and docs
@@ -141,13 +143,13 @@ Use these as first-pass lookup hints.
 | "splash screen" | `src/screens/SplashScreen.jsx` |
 | "start button" | `HomeScreen.jsx`, then `CTAButton.jsx` if styling is shared. |
 | "settings gear" | `HomeScreen.jsx`, `SettingsScreen.jsx`, `IconButton.jsx` |
-| "trophy" or "leaderboard button" | `HomeScreen.jsx`, `LeaderboardScreen.jsx`, `IconButton.jsx` |
+| "sticker button" or "sticker book" | `HomeScreen.jsx`, `StickerBookScreen.jsx`, `stickers.js`, `Sticker.jsx` |
 | "win screen" or "celebration" | `WinScreen.jsx`, `ParticleCanvas.jsx`, `MatchBurst.jsx` |
 | "cards" | `Card.jsx`, `GameBoard.jsx`, `themes.js`, `globals.css` |
 | "card colors" | `globals.css`, then `Card.jsx` if state-specific. |
 | "buttons" | `CTAButton.jsx`, `SecondaryButton.jsx`, `IconButton.jsx`, `globals.css` |
 | "difficulty" | `HomeScreen.jsx`, `gameStore.js`, `adaptiveDifficulty.js`, `GAMEPLAY.md` |
-| "Baby/Mama/Papa" labels | `HomeScreen.jsx`, `gameStore.js`, `GAMEPLAY.md` |
+| "Cub/Baby/Mama/Papa" labels | `DIFFICULTY_LEVELS` in `gameLogic.js`, `HomeScreen.jsx`, `GAMEPLAY.md`, `README.md` |
 | "theme picker" | `ThemeSelectorScreen.jsx`, `themes.js` |
 | "dark mode" | `SettingsScreen.jsx`, `gameStore.js`, `globals.css` |
 | "font" or "type" | `globals.css`, maybe README/design docs. |

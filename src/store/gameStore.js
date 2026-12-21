@@ -6,6 +6,7 @@ import { play } from '../utils/audioManager.js'
 import { vibrate, HAPTIC } from '../utils/hapticManager.js'
 import { speak, voiceOn, nextPraise } from '../utils/voice.js'
 import { cardName } from '../components/ui/cardArt.jsx'
+import { DEFAULT_SCENE_ID, newStickerId, pickSticker, sceneUnlockedBy } from '../utils/stickers.js'
 
 // Spoken instructions are only needed while a player is learning the game
 const INTRO_GAMES = 5
@@ -26,7 +27,8 @@ const useGameStore = create(
       moves:      0,
       timer:      0,
       difficulty: FIRST_DIFFICULTY,
-      lastResult: null,
+      // What the last win earned: { sticker, unlockedScene }. Not saved.
+      lastWin: null,
 
       // Wins since the page was opened. Not saved, so a new visit starts fresh.
       sessionGames: 0,
@@ -49,8 +51,12 @@ const useGameStore = create(
         vibration:         true,
       },
 
-      // ── Leaderboard ───────────────────────────────────────────────────────
-      leaderboard: { tiny: [], easy: [], hard: [], hardest: [] },
+      // ── Sticker book ──────────────────────────────────────────────────────
+      // Every win earns a sticker: { uid, face, gold, scene, x, y }.
+      // scene is null while it sits in the tray; x and y are 0–1 across the page.
+      stickers: [],
+      totalWins: 0,
+      currentSceneId: DEFAULT_SCENE_ID,
 
       // ── Performance history (adaptive difficulty) ─────────────────────────
       performanceHistory: [],
@@ -61,7 +67,7 @@ const useGameStore = create(
         if (gamesStarted < INTRO_GAMES && voiceOn(settings)) speak('Find the matching pairs!')
         set(state => ({
           gamesStarted: state.gamesStarted + 1,
-          // Remember the size so Home and Scores open on it next time
+          // Remember the size so Home opens on it next time
           settings:   { ...state.settings, defaultDifficulty: difficulty },
           gameState:  'playing',
           grid:       createNewGame(difficulty, faceList),
@@ -71,7 +77,7 @@ const useGameStore = create(
           moves:      0,
           timer:      0,
           difficulty,
-          lastResult: null,
+          lastWin:    null,
         }))
       },
 
@@ -117,26 +123,25 @@ const useGameStore = create(
             const finalTime  = get().timer
             const difficulty = get().difficulty
             const pairCount  = grid.length / 2
-            const board      = get().leaderboard[difficulty] ?? []
-            const lastEntry  = board[board.length - 1]
-            const isHighScore = board.length < 10 ||
-              newMoves < lastEntry.moves ||
-              (newMoves === lastEntry.moves && finalTime < lastEntry.time)
-            const result     = { moves: newMoves, time: finalTime, timestamp: Date.now(), isHighScore }
             const perf       = {
               difficulty,
               accuracy:        pairCount / newMoves,
               avgTimePerMatch: finalTime / pairCount,
-              timestamp:       result.timestamp,
+              timestamp:       Date.now(),
             }
+            const earned = pickSticker({
+              playedFaces: [...new Set(grid.map(card => card.face))],
+              themeFaces:  (THEMES[get().currentThemeId] ?? THEMES[DEFAULT_THEME_ID]).cards,
+              ownedFaces:  get().stickers.map(st => st.face),
+            })
+            const sticker = { uid: newStickerId(), ...earned, scene: null, x: 0.5, y: 0.5 }
 
             set(state => {
-              const updated = [...(state.leaderboard[difficulty] ?? []), result]
-                .sort((a, b) => a.moves - b.moves || a.time - b.time)
-                .slice(0, 10)
+              const totalWins = state.totalWins + 1
               return {
-                leaderboard:        { ...state.leaderboard, [difficulty]: updated },
-                lastResult:         result,
+                stickers:           [...state.stickers, sticker],
+                totalWins,
+                lastWin:            { sticker, unlockedScene: sceneUnlockedBy(totalWins) },
                 sessionGames:       state.sessionGames + 1,
                 performanceHistory: [...state.performanceHistory.slice(-19), perf],
               }
@@ -167,20 +172,41 @@ const useGameStore = create(
 
       setTheme: (id) => set({ currentThemeId: id }),
 
-      resetLeaderboard: () =>
-        set({ leaderboard: { tiny: [], easy: [], hard: [], hardest: [] } }),
+      // Puts a sticker on a page. It moves to the front of the pile.
+      placeSticker: (uid, scene, x, y) =>
+        set(state => {
+          const found = state.stickers.find(st => st.uid === uid)
+          if (!found) return {}
+          return { stickers: [...state.stickers.filter(st => st.uid !== uid), { ...found, scene, x, y }] }
+        }),
+
+      // Moves a sticker that is already on the page, keeping its place in the pile
+      moveSticker: (uid, x, y) =>
+        set(state => ({ stickers: state.stickers.map(st => (st.uid === uid ? { ...st, x, y } : st)) })),
+
+      // Takes a sticker off the page and back to the tray
+      returnSticker: (uid) =>
+        set(state => ({ stickers: state.stickers.map(st => (st.uid === uid ? { ...st, scene: null } : st)) })),
+
+      setScene: (id) => set({ currentSceneId: id }),
+
+      resetStickerBook: () =>
+        set({ stickers: [], totalWins: 0, currentSceneId: DEFAULT_SCENE_ID, lastWin: null }),
     }),
     {
       name: 'twinzy-data',
-      version: 2,
+      version: 3,
       // Returning players may have a removed theme or old settings saved
       migrate: (saved) => {
-        const { customColors, ...rest } = saved
+        // Version 3 swapped the leaderboard for the sticker book, so old scores are dropped
+        const { customColors, leaderboard, ...rest } = saved
         const { volume, ...settings } = rest.settings ?? {}
         return {
           ...rest,
           settings,
-          leaderboard: { tiny: [], ...rest.leaderboard },
+          stickers: rest.stickers ?? [],
+          totalWins: rest.totalWins ?? 0,
+          currentSceneId: rest.currentSceneId ?? DEFAULT_SCENE_ID,
           currentThemeId: THEMES[rest.currentThemeId] ? rest.currentThemeId : DEFAULT_THEME_ID,
         }
       },
@@ -188,11 +214,12 @@ const useGameStore = create(
       merge: (saved, current) => ({
         ...current,
         ...saved,
-        settings:    { ...current.settings, ...saved?.settings },
-        leaderboard: { ...current.leaderboard, ...saved?.leaderboard },
+        settings: { ...current.settings, ...saved?.settings },
       }),
       partialize: (state) => ({
-        leaderboard:        state.leaderboard,
+        stickers:           state.stickers,
+        totalWins:          state.totalWins,
+        currentSceneId:     state.currentSceneId,
         settings:           state.settings,
         currentThemeId:     state.currentThemeId,
         performanceHistory: state.performanceHistory,

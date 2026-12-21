@@ -46,7 +46,7 @@ I reviewed every screen on a phone and fixed what got in the way.
 | No way to start over without going Home | Added Restart to the pause menu |
 | The Sound switch in the pause menu did nothing | Connected it to the sound setting |
 | A testing shortcut, "Force Win," was still visible | Removed it |
-| Scores always opened on Baby Bear | Opens on the size you just played |
+| A leaderboard ranked games by moves and time, which a 3-year-old can't read or control | Replaced it with a sticker book: every win earns a sticker to place on a scene |
 | Some light text was as faint as 1.5:1 contrast | Secondary text is now above 4.5:1 |
 | A pause after the last match felt like nothing was happening | Shorter wait, and the cards do a little wave |
 | Home was mostly empty space | Added a card illustration that shows the game at a glance |
@@ -70,7 +70,7 @@ I reviewed every screen on a phone and fixed what got in the way.
 
 <img src="images/desktop-home.png" alt="Twinzy on a desktop screen" width="640">
 
-I also cut back. Early versions had photo themes. The public version ships with Animals and Food only.
+I also cut back. Early versions had photo themes. The public version ships with three illustrated themes: Animals, Food and Vehicles.
 
 ## Accessibility
 
