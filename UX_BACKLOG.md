@@ -14,12 +14,14 @@ Resolved items are marked ✅ with a note on what was done. Item numbers are kep
 
 | # | Item | Screen | Type | Relevance |
 |---|------|--------|------|-----------|
-| 28 | **Stickers can't be resized or turned** — they can only be moved. A pinch to resize or a small turn handle would add more play. | Sticker book | Feature | Low |
-| 29 | **Voice clips missing** — "You got a new sticker!", "A new scene!" and the 12 vehicle names use the browser voice until `scripts/generate-voice.py` is run. | Voice | Quality | Medium |
 
 ---
 
 ## Resolved
+
+✅ **28 — Stickers can't be resized or turned** — Resolved. Tapping a sticker on the page shows a toolbar with bigger, smaller, turn left, turn right and put back. Two fingers on a sticker pinch to resize and twist to turn. Plus, minus and R work on the keyboard. Size runs from half to double.
+
+✅ **29 — Voice clips missing** — Resolved. Recorded the 12 vehicle names, their "Where is the other …?" lines, "You got a new sticker!" and "A new scene!" with Kokoro. `scripts/generate-voice.py` now only makes clips that are missing (`--force` redoes all).
 
 ✅ **26 — Not installable or offline** — Resolved. Added a web manifest, icons, and a service worker that saves the app and every voice clip on the first visit. It can be added to a phone's home screen and plays with no connection. `tests/offline.test.mjs` builds the app, goes offline and plays a game.
 

@@ -45,8 +45,8 @@ npm test          # Smoke tests: Cub game to the win screen, sticker book, offli
 - **Layout:** `App.jsx` renders screens inside `.app-frame` (full screen on phones, framed on wide screens). Screens use `min-h-full` / `h-full`, never `min-h-screen` or `100dvh`.
 - **Card data:** `{ id: '0-a', face: 'dog', pairId: 0 }`, where `face` is an id in `src/components/ui/cardArt.jsx` (SVG illustration plus spoken name) — pairs share the same `pairId`.
 - **Match flow:** `flipCard(index)` → if 2 flipped, `checkMatch()` (pairId equality) → match: add to `matched`; mismatch: gentle wobble + reset after 800ms.
-- **Stickers:** every win adds one sticker `{ uid, face, gold, scene, x, y }` (`scene` is null while in the tray; `x`, `y` are 0–1 across the page). `pickSticker` in `src/utils/stickers.js` prefers an unowned picture from the game just played. Scenes open by `totalWins` (`SCENES` in the same file). There is no leaderboard.
-- **Sticker book dragging:** `StickerBookScreen` tracks pointer events itself (mouse, touch, pen). Tray stickers use `touch-action: pan-x` so a sideways swipe scrolls the tray and an up or down pull lifts a sticker. Placed stickers also move with arrow keys.
+- **Stickers:** every win adds one sticker `{ uid, face, gold, scene, x, y, scale, rot }` (`scene` is null while in the tray; `x`, `y` are 0–1 across the page). `pickSticker` in `src/utils/stickers.js` prefers an unowned picture from the game just played. Scenes open by `totalWins` (`SCENES` in the same file). There is no leaderboard.
+- **Sticker book dragging:** `StickerBookScreen` tracks pointer events itself (mouse, touch, pen). Tray stickers use `touch-action: pan-x` so a sideways swipe scrolls the tray and an up or down pull lifts a sticker. Placed stickers also move with arrow keys. Tapping one selects it and shows a toolbar (bigger, smaller, turn, put back); a second finger pinches to resize and twists to turn. Stickers carry `scale` (0.5–2, default 1) and `rot` (degrees, `null` = their own small tilt); returning one to the tray resets both.
 - **MatchBurst** fires per matched pair, not at win. Win celebration is the WinScreen + ParticleCanvas.
 - **Offline:** `offlineSupport()` in `vite.config.js` runs after every build and writes the file list and a version hash into `dist/sw.js`. Everything in `dist/` (scripts, styles, icons, all voice clips) is saved on install, except `og.png`. The worker serves saved copies first, pages network-first, and Google Fonts stale-while-revalidate. New files in `public/` are picked up automatically. The dev server never registers the worker.
 - **Audio:** sound effects use the Web Audio API synthesizer, no effect files. `src/utils/audioManager.js`.
@@ -54,7 +54,7 @@ npm test          # Smoke tests: Cub game to the win screen, sticker book, offli
 
 ## Themes
 - Defined in `src/config/themes.js`. Each theme: `id`, `name`, `icon`, `cards[]` (illustration ids), `particleColors`.
-- Available themes: `animals` (default), `food` and `vehicles`, all illustrated. Each needs at least 12 cards. A new theme also needs its card art in `cardArt.jsx`, an entry in `themes.js`, and voice clips from `scripts/generate-voice.py`.
+- Available themes: `animals` (default), `food` and `vehicles`, all illustrated. Each needs at least 12 cards. A new theme also needs its card art in `cardArt.jsx`, an entry in `themes.js`, and voice clips from `scripts/generate-voice.py` (which only makes clips that are missing).
 
 ## Design System
 - Figma file key: `xwxXbl6d3ywRnJUmNyRFkf` (Matching Game — Design System)

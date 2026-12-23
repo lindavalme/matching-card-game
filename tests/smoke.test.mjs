@@ -116,11 +116,18 @@ test('the sticker can be dragged onto the page and stays there', async () => {
   assert.equal(await sticker.count(), 0, 'the tray is empty')
   assert.ok(await page.getByText('All your stickers are on the page!').isVisible())
 
+  // A sticker that has just been placed shows its toolbar: bigger and turn
+  await page.getByRole('toolbar').waitFor()
+  await page.getByRole('button', { name: 'Make it bigger' }).click()
+  await page.getByRole('button', { name: 'Turn it right' }).click()
+
   await page.goto(URL)
   await page.getByRole('button', { name: /Sticker book/ }).click({ force: true })
   await page.getByRole('button', { name: /sticker on the page/ }).waitFor()
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('twinzy-data')))
   assert.equal(saved.state.stickers[0].scene, 'meadow')
+  assert.ok(Math.abs(saved.state.stickers[0].scale - 1.2) < 0.001, 'the bigger size is saved')
+  assert.equal(typeof saved.state.stickers[0].rot, 'number', 'the turn is saved')
 })
 
 test('the Vehicles theme can be chosen and its cards are used', async () => {

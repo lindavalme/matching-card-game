@@ -6,7 +6,7 @@ import { play } from '../utils/audioManager.js'
 import { vibrate, HAPTIC } from '../utils/hapticManager.js'
 import { speak, voiceOn, nextPraise } from '../utils/voice.js'
 import { cardName } from '../components/ui/cardArt.jsx'
-import { DEFAULT_SCENE_ID, newStickerId, pickSticker, sceneUnlockedBy } from '../utils/stickers.js'
+import { DEFAULT_SCENE_ID, MAX_SCALE, MIN_SCALE, newStickerId, pickSticker, sceneUnlockedBy } from '../utils/stickers.js'
 
 // Spoken instructions are only needed while a player is learning the game
 const INTRO_GAMES = 5
@@ -52,7 +52,7 @@ const useGameStore = create(
       },
 
       // ── Sticker book ──────────────────────────────────────────────────────
-      // Every win earns a sticker: { uid, face, gold, scene, x, y }.
+      // Every win earns a sticker: { uid, face, gold, scene, x, y, scale, rot }.
       // scene is null while it sits in the tray; x and y are 0–1 across the page.
       stickers: [],
       totalWins: 0,
@@ -134,7 +134,7 @@ const useGameStore = create(
               themeFaces:  (THEMES[get().currentThemeId] ?? THEMES[DEFAULT_THEME_ID]).cards,
               ownedFaces:  get().stickers.map(st => st.face),
             })
-            const sticker = { uid: newStickerId(), ...earned, scene: null, x: 0.5, y: 0.5 }
+            const sticker = { uid: newStickerId(), ...earned, scene: null, x: 0.5, y: 0.5, scale: 1, rot: null }
 
             set(state => {
               const totalWins = state.totalWins + 1
@@ -184,9 +184,23 @@ const useGameStore = create(
       moveSticker: (uid, x, y) =>
         set(state => ({ stickers: state.stickers.map(st => (st.uid === uid ? { ...st, x, y } : st)) })),
 
-      // Takes a sticker off the page and back to the tray
+      // Makes a sticker on the page bigger, smaller or turned. scale is 1 by default; rot is
+      // in degrees, and null means the sticker's own small tilt.
+      adjustSticker: (uid, { scale, rot }) =>
+        set(state => ({
+          stickers: state.stickers.map(st => {
+            if (st.uid !== uid) return st
+            return {
+              ...st,
+              ...(scale !== undefined && { scale: Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale)) }),
+              ...(rot !== undefined && { rot }),
+            }
+          }),
+        })),
+
+      // Takes a sticker off the page and back to the tray, as good as new
       returnSticker: (uid) =>
-        set(state => ({ stickers: state.stickers.map(st => (st.uid === uid ? { ...st, scene: null } : st)) })),
+        set(state => ({ stickers: state.stickers.map(st => (st.uid === uid ? { ...st, scene: null, scale: 1, rot: null } : st)) })),
 
       setScene: (id) => set({ currentSceneId: id }),
 

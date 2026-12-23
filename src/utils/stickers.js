@@ -9,6 +9,12 @@ export const SCENES = [
 
 export const DEFAULT_SCENE_ID = SCENES[0].id
 
+// How far a sticker can be resized, and how much each button press changes it
+export const MIN_SCALE = 0.5
+export const MAX_SCALE = 2
+export const SCALE_STEP = 1.2
+export const TURN_STEP = 15
+
 export function getScene(id) {
   return SCENES.find(s => s.id === id) ?? SCENES[0]
 }

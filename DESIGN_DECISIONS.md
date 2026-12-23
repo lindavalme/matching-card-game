@@ -68,6 +68,7 @@ An earlier version had a leaderboard ranked by fewest moves. A 3-year-old can't 
 - **Collecting fits the age.** The stickers are the card pictures, so a child who matched the dog gets the dog.
 - **A page to play with.** Stickers can be dragged onto a scene and moved around. Dragging works with a finger, a mouse and the arrow keys, and a plain tap also places a sticker.
 - **Scenes open with wins.** Meadow at the start, then Beach (3 wins), Night sky (6) and Under the sea (10). Locked scenes show a lock and how many wins are left.
+- **Big buttons first, gestures second.** A 3-year-old can't pinch reliably, so tapping a sticker shows large size and turn buttons. The two-finger pinch and twist is there for grown-ups.
 - **Held stickers float above the fingertip** so a small finger doesn't hide the sticker it is moving.
 
 ## Offline and install
